@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 concurrency:
   group: apk-build-${{ github.ref }}
@@ -21,36 +20,28 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Report build start
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - name: Publish running status
+        if: github.ref == 'refs/heads/master'
+        continue-on-error: true
         run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           {
-            echo '## Build started'
+            echo '# Build status'
             echo ''
             echo '| Field | Value |'
             echo '|---|---|'
+            echo '| State | running |'
             echo '| Commit | `${{ github.sha }}` |'
             echo '| Ref | `${{ github.ref_name }}` |'
             echo '| Trigger | ${{ github.event_name }} |'
-            echo '| Live log | [Open this run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) |'
-          } >> $GITHUB_STEP_SUMMARY
-          NUM=$(gh issue list --state open --search 'Build status in:title' --json number --jq '.[0].number // empty')
-          if [ -z "$NUM" ]; then
-            URL=$(gh issue create --title 'Build status' --body 'Live build status for Masum Screen Reader. Every run adds a comment with its result and failure cause.')
-            NUM=${URL##*/}
-          fi
-          echo "ISSUE_NUMBER=$NUM" >> $GITHUB_ENV
-          {
-            echo '## Build started'
-            echo ''
-            echo '- Commit: ${{ github.sha }}'
-            echo '- Ref: ${{ github.ref_name }}'
-            echo '- Trigger: ${{ github.event_name }}'
-            echo '- Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
-          } > start.md
-          gh issue comment "$NUM" --body-file start.md
+            echo '| Updated (UTC) |' $(date -u +%Y-%m-%dT%H:%M:%SZ) '|'
+            echo '| Run | https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} |'
+          } > build-status.md
+          git add build-status.md
+          git commit -m 'Build status: running [skip ci]' || true
+          git pull --rebase origin master
+          git push origin HEAD:master
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -66,15 +57,6 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Report toolchain ready
-        run: |
-          {
-            echo '### Toolchain ready'
-            echo '- Java: 17 (temurin)'
-            echo '- Gradle: 8.13'
-            echo '- Android SDK: installed'
-          } >> $GITHUB_STEP_SUMMARY
-
       - name: Build debug APK
         id: build
         shell: bash
@@ -82,48 +64,60 @@ jobs:
           set -o pipefail
           export ANDROID_SDK=$ANDROID_HOME
           chmod +x build.sh
-          echo '### Building APK...' >> $GITHUB_STEP_SUMMARY
           bash build.sh 2>&1 | tee build.log
 
-      - name: Report build success
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - name: Publish success status
+        if: success() && github.ref == 'refs/heads/master'
+        continue-on-error: true
         shell: bash
         run: |
           APK=$(find . -name '*.apk' -type f | head -n 1)
           {
-            echo '## Build succeeded'
+            echo '# Build status'
             echo ''
-            echo '- APK: `'$APK'`'
-            echo '- Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
-          } > success.md
-          cat success.md >> $GITHUB_STEP_SUMMARY
-          if [ -n "$ISSUE_NUMBER" ]; then gh issue comment "$ISSUE_NUMBER" --body-file success.md; fi
+            echo '| Field | Value |'
+            echo '|---|---|'
+            echo '| State | succeeded |'
+            echo '| Commit | `${{ github.sha }}` |'
+            echo '| APK | `'${APK:-not found}'` |'
+            echo '| Release | v1.0.${{ github.run_number }} |'
+            echo '| Updated (UTC) |' $(date -u +%Y-%m-%dT%H:%M:%SZ) '|'
+            echo '| Run | https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} |'
+          } > build-status.md
+          git add build-status.md
+          git commit -m 'Build status: succeeded [skip ci]' || true
+          git pull --rebase origin master
+          git push origin HEAD:master
 
-      - name: Explain build failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - name: Publish failure status
+        if: failure() && github.ref == 'refs/heads/master'
+        continue-on-error: true
         shell: bash
         run: |
           {
-            echo '## Build failed'
+            echo '# Build status'
             echo ''
-            echo '### Likely cause'
+            echo '| Field | Value |'
+            echo '|---|---|'
+            echo '| State | failed |'
+            echo '| Commit | `${{ github.sha }}` |'
+            echo '| Updated (UTC) |' $(date -u +%Y-%m-%dT%H:%M:%SZ) '|'
+            echo '| Run | https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} |'
+            echo ''
+            echo '## Likely cause'
             echo '```text'
-            if [ -f build.log ]; then grep -E 'FAILURE:|What went wrong:|error:|Caused by:|Execution failed|A problem occurred|Could not|not found|Unsupported|requires|SDK|license' build.log | tail -n 100 || true; else echo 'build.log was not created'; fi
+            if [ -f build.log ]; then grep -E 'FAILURE:|What went wrong:|error:|Caused by:|Execution failed|A problem occurred|Could not|not found|Unsupported|requires|SDK|license' build.log | tail -n 60 || true; else echo 'build.log was not created'; fi
             echo '```'
             echo ''
-            echo '### Last lines of build log'
+            echo '## Last lines'
             echo '```text'
-            if [ -f build.log ]; then tail -n 120 build.log || true; else echo 'no log'; fi
+            if [ -f build.log ]; then tail -n 80 build.log || true; else echo 'no log'; fi
             echo '```'
-          } > failure.md
-          cat failure.md >> $GITHUB_STEP_SUMMARY
-          if [ -n "$ISSUE_NUMBER" ]; then gh issue comment "$ISSUE_NUMBER" --body-file failure.md; fi
+          } > build-status.md
+          git add build-status.md
+          git commit -m 'Build status: failed [skip ci]' || true
+          git pull --rebase origin master
+          git push origin HEAD:master
 
       - name: Upload failure log
         if: failure()
@@ -149,13 +143,3 @@ jobs:
           name: Masum Screen Reader ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}
           files: '**/*.apk'
           generate_release_notes: true
-
-      - name: Report final status
-        if: always()
-        shell: bash
-        run: |
-          {
-            echo ''
-            echo '---'
-            echo '**Final status:** ${{ job.status }}'
-          } >> $GITHUB_STEP_SUMMARY

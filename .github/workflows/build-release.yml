@@ -145,6 +145,7 @@ jobs:
           files: |
             **/*.apk
             LICENSE
+            NOTICE
           generate_release_notes: true
 
       - name: Delete previous releases

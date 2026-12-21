@@ -1,0 +1,17 @@
+Masum Screen Reader
+Copyright 2026 Masum
+
+This product includes software developed by Google as part of TalkBack
+(https://github.com/google/talkback), licensed under the Apache License,
+Version 2.0.
+
+Original TalkBack copyright, patent, trademark, and attribution notices are
+retained in the source files. The original license text is included in the
+LICENSE.txt file next to this notice.
+
+Modifications for Masum Screen Reader include:
+- Rebranding and user-facing name changes.
+- Application ID set to com.masum.screenreader.
+- Accessibility service class declaration corrected.
+- Automated APK build and release workflow.
+- Removal of previous releases after a successful new release.

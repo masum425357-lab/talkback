@@ -60,6 +60,8 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
+          export ANDROID_SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="$ANDROID_SDK"
           chmod +x build.sh
           bash build.sh 2>&1 | tee build.log
 
@@ -90,8 +92,6 @@ jobs:
         if: failure() && github.ref == 'refs/heads/master'
         continue-on-error: true
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           {
             echo '# Build status'
@@ -111,7 +111,7 @@ jobs:
             echo ''
             echo '## Build log tail'
             echo '```text'
-            if [ -f build.log ]; then tail -n 120 build.log || true; else echo 'build.log was not created'; fi
+            if [ -f build.log ]; then tail -n 150 build.log || true; else echo 'build.log was not created'; fi
             echo '```'
           } > build-status.md
           git add build-status.md

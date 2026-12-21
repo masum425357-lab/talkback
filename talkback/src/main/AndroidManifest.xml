@@ -72,7 +72,7 @@
             android:icon="@drawable/icon"
             android:name="com.google.android.marvin.talkback.TalkBackService"
             android:exported="true"
-            android:label="@string/talkback_title"
+            android:label="Masum Screen Reader"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:settingsActivity="com.android.talkback.TalkBackPreferencesActivity"
             android:directBootAware="true">
@@ -94,7 +94,7 @@
             android:name="com.google.android.accessibility.talkback.ipc.IpcService"
             android:enabled="true"
             android:exported="false"
-            android:label="TalkBackIpcService" />
+            android:label="Masum Screen Reader IPC" />
 
         <!-- TalkBack Preferences -->
         <activity

@@ -36,7 +36,7 @@ jobs:
             echo '| Trigger | ${{ github.event_name }} |'
             echo '| Live log | [Open this run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) |'
           } >> $GITHUB_STEP_SUMMARY
-          NUM=$(gh issue list --state open --search 'Build status in:title' --json number --jq '.[0].number')
+          NUM=$(gh issue list --state open --search 'Build status in:title' --json number --jq '.[0].number // empty')
           if [ -z "$NUM" ]; then
             URL=$(gh issue create --title 'Build status' --body 'Live build status for Masum Screen Reader. Every run adds a comment with its result and failure cause.')
             NUM=${URL##*/}

@@ -2,24 +2,9 @@
 
 | Field | Value |
 |---|---|
-| State | failed |
-| Commit | `2ce2e156fd716814b4b1e7a06a72fb8ade47836a` |
-| Updated (UTC) | 2026-12-21T22:45:19Z |
-| Run | https://github.com/masum425357-lab/talkback/actions/runs/50917620209 |
-
-## Step outcomes
-- checkout: success
-- java: success
-- sdk: failure
-- gradle: skipped
-- build: skipped
-
-## Failed step log
-```text
-run 50917620209 is still in progress; logs will be available when it is complete
-```
-
-## Build log tail
-```text
-build.log was not created
-```
+| State | running |
+| Commit | `2d68e46d6c5b74e0a031cd801946a38e4bc31493` |
+| Ref | `master` |
+| Trigger | push |
+| Updated (UTC) | 2026-12-21T22:46:36Z |
+| Run | https://github.com/masum425357-lab/talkback/actions/runs/50917869056 |

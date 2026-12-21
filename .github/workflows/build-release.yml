@@ -9,10 +9,30 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: apk-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Report build start
+        run: |
+          {
+            echo '## Build started'
+            echo ''
+            echo '| Field | Value |'
+            echo '|---|---|'
+            echo '| Commit | `${{ github.sha }}` |'
+            echo '| Ref | `${{ github.ref_name }}` |'
+            echo '| Trigger | ${{ github.event_name }} |'
+            echo -n '| Started (UTC) | '
+            date -u +%Y-%m-%dT%H:%M:%SZ
+            echo ' |'
+            echo '| Live log | [Open this run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) |'
+          } >> $GITHUB_STEP_SUMMARY
+
       - name: Check out repository
         uses: actions/checkout@v4
 
@@ -30,14 +50,39 @@ jobs:
         with:
           gradle-version: '8.13'
 
+      - name: Report toolchain ready
+        run: |
+          {
+            echo '### Toolchain ready'
+            echo '- Java: 17 (temurin)'
+            echo '- Gradle: 8.13'
+            echo '- Android SDK: installed'
+            echo -n '- Time (UTC): '
+            date -u +%Y-%m-%dT%H:%M:%SZ
+          } >> $GITHUB_STEP_SUMMARY
+
       - name: Build debug APK
         id: build
         shell: bash
         run: |
           set -o pipefail
-          export ANDROID_SDK="$ANDROID_HOME"
+          export ANDROID_SDK=$ANDROID_HOME
           chmod +x build.sh
+          echo '### Building APK...' >> $GITHUB_STEP_SUMMARY
           bash build.sh 2>&1 | tee build.log
+
+      - name: Report build success
+        if: success()
+        shell: bash
+        run: |
+          APK=$(find . -name '*.apk' -type f | head -n 1)
+          {
+            echo '## Build succeeded'
+            echo ''
+            echo '- APK: `'$APK'`'
+            echo -n '- Finished (UTC): '
+            date -u +%Y-%m-%dT%H:%M:%SZ
+          } >> $GITHUB_STEP_SUMMARY
 
       - name: Explain build failure
         if: failure()
@@ -55,7 +100,7 @@ jobs:
             echo '```text'
             tail -n 120 build.log || true
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          } >> $GITHUB_STEP_SUMMARY
 
       - name: Upload failure log
         if: failure()
@@ -73,9 +118,23 @@ jobs:
           path: '**/*.apk'
           if-no-files-found: error
 
-      - name: Create GitHub release
-        if: startsWith(github.ref, 'refs/tags/v') && success()
+      - name: Create automatic release
+        if: success()
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}
+          name: Masum Screen Reader ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}
           files: '**/*.apk'
           generate_release_notes: true
+
+      - name: Report final status
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo ''
+            echo '---'
+            echo '**Final status:** ${{ job.status }}'
+            echo -n 'Finished (UTC): '
+            date -u +%Y-%m-%dT%H:%M:%SZ
+          } >> $GITHUB_STEP_SUMMARY

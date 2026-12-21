@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Publish running status
@@ -44,25 +45,25 @@ jobs:
           git push origin HEAD:master
 
       - name: Set up Java 17
+        id: java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Android SDK
+        id: sdk
         uses: android-actions/setup-android@v3
 
       - name: Set up Gradle
+        id: gradle
         uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.13'
 
       - name: Build debug APK
         id: build
         shell: bash
         run: |
           set -o pipefail
-          export ANDROID_SDK=$ANDROID_HOME
           chmod +x build.sh
           bash build.sh 2>&1 | tee build.log
 
@@ -93,6 +94,8 @@ jobs:
         if: failure() && github.ref == 'refs/heads/master'
         continue-on-error: true
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           {
             echo '# Build status'
@@ -104,14 +107,21 @@ jobs:
             echo '| Updated (UTC) |' $(date -u +%Y-%m-%dT%H:%M:%SZ) '|'
             echo '| Run | https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} |'
             echo ''
-            echo '## Likely cause'
+            echo '## Step outcomes'
+            echo '- checkout: ${{ steps.checkout.outcome }}'
+            echo '- java: ${{ steps.java.outcome }}'
+            echo '- sdk: ${{ steps.sdk.outcome }}'
+            echo '- gradle: ${{ steps.gradle.outcome }}'
+            echo '- build: ${{ steps.build.outcome }}'
+            echo ''
+            echo '## Failed step log'
             echo '```text'
-            if [ -f build.log ]; then grep -E 'FAILURE:|What went wrong:|error:|Caused by:|Execution failed|A problem occurred|Could not|not found|Unsupported|requires|SDK|license' build.log | tail -n 60 || true; else echo 'build.log was not created'; fi
+            gh run view ${{ github.run_id }} --log-failed 2>&1 | tail -n 120 || true
             echo '```'
             echo ''
-            echo '## Last lines'
+            echo '## Build log tail'
             echo '```text'
-            if [ -f build.log ]; then tail -n 80 build.log || true; else echo 'no log'; fi
+            if [ -f build.log ]; then tail -n 80 build.log || true; else echo 'build.log was not created'; fi
             echo '```'
           } > build-status.md
           git add build-status.md

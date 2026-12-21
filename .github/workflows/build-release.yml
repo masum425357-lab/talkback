@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: apk-build-${{ github.ref }}
@@ -18,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Report build start
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           {
             echo '## Build started'
@@ -27,11 +30,23 @@ jobs:
             echo '| Commit | `${{ github.sha }}` |'
             echo '| Ref | `${{ github.ref_name }}` |'
             echo '| Trigger | ${{ github.event_name }} |'
-            echo -n '| Started (UTC) | '
-            date -u +%Y-%m-%dT%H:%M:%SZ
-            echo ' |'
             echo '| Live log | [Open this run](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) |'
           } >> $GITHUB_STEP_SUMMARY
+          NUM=$(gh issue list --state open --search 'Build status in:title' --json number --jq '.[0].number' || true)
+          if [ -z "$NUM" ]; then
+            URL=$(gh issue create --title 'Build status' --body 'Live build status for Masum Screen Reader. Every run adds a comment with its result and failure cause.')
+            NUM=${URL##*/}
+          fi
+          echo "ISSUE_NUMBER=$NUM" >> $GITHUB_ENV
+          {
+            echo '## Build started'
+            echo ''
+            echo '- Commit: ${{ github.sha }}'
+            echo '- Ref: ${{ github.ref_name }}'
+            echo '- Trigger: ${{ github.event_name }}'
+            echo '- Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+          } > start.md
+          gh issue comment "$NUM" --body-file start.md
 
       - name: Check out repository
         uses: actions/checkout@v4
@@ -57,8 +72,6 @@ jobs:
             echo '- Java: 17 (temurin)'
             echo '- Gradle: 8.13'
             echo '- Android SDK: installed'
-            echo -n '- Time (UTC): '
-            date -u +%Y-%m-%dT%H:%M:%SZ
           } >> $GITHUB_STEP_SUMMARY
 
       - name: Build debug APK
@@ -73,6 +86,8 @@ jobs:
 
       - name: Report build success
         if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           APK=$(find . -name '*.apk' -type f | head -n 1)
@@ -80,12 +95,15 @@ jobs:
             echo '## Build succeeded'
             echo ''
             echo '- APK: `'$APK'`'
-            echo -n '- Finished (UTC): '
-            date -u +%Y-%m-%dT%H:%M:%SZ
-          } >> $GITHUB_STEP_SUMMARY
+            echo '- Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+          } > success.md
+          cat success.md >> $GITHUB_STEP_SUMMARY
+          if [ -n "$ISSUE_NUMBER" ]; then gh issue comment "$ISSUE_NUMBER" --body-file success.md; fi
 
       - name: Explain build failure
         if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           {
@@ -93,14 +111,16 @@ jobs:
             echo ''
             echo '### Likely cause'
             echo '```text'
-            grep -E 'FAILURE:|What went wrong:|error:|Caused by:|Execution failed|A problem occurred|Could not|not found|Unsupported|requires|SDK|license' build.log | tail -n 100 || true
+            if [ -f build.log ]; then grep -E 'FAILURE:|What went wrong:|error:|Caused by:|Execution failed|A problem occurred|Could not|not found|Unsupported|requires|SDK|license' build.log | tail -n 100 || true; else echo 'build.log was not created'; fi
             echo '```'
             echo ''
             echo '### Last lines of build log'
             echo '```text'
-            tail -n 120 build.log || true
+            if [ -f build.log ]; then tail -n 120 build.log || true; else echo 'no log'; fi
             echo '```'
-          } >> $GITHUB_STEP_SUMMARY
+          } > failure.md
+          cat failure.md >> $GITHUB_STEP_SUMMARY
+          if [ -n "$ISSUE_NUMBER" ]; then gh issue comment "$ISSUE_NUMBER" --body-file failure.md; fi
 
       - name: Upload failure log
         if: failure()
@@ -135,6 +155,4 @@ jobs:
             echo ''
             echo '---'
             echo '**Final status:** ${{ job.status }}'
-            echo -n 'Finished (UTC): '
-            date -u +%Y-%m-%dT%H:%M:%SZ
           } >> $GITHUB_STEP_SUMMARY

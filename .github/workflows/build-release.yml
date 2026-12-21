@@ -142,7 +142,9 @@ jobs:
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}
           name: Masum Screen Reader ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}
-          files: '**/*.apk'
+          files: |
+            **/*.apk
+            LICENSE
           generate_release_notes: true
 
       - name: Delete previous releases

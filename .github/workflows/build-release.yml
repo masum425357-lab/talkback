@@ -51,10 +51,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        id: sdk
-        uses: android-actions/setup-android@v3
-
       - name: Set up Gradle
         id: gradle
         uses: gradle/actions/setup-gradle@v3
@@ -110,18 +106,12 @@ jobs:
             echo '## Step outcomes'
             echo '- checkout: ${{ steps.checkout.outcome }}'
             echo '- java: ${{ steps.java.outcome }}'
-            echo '- sdk: ${{ steps.sdk.outcome }}'
             echo '- gradle: ${{ steps.gradle.outcome }}'
             echo '- build: ${{ steps.build.outcome }}'
             echo ''
-            echo '## Failed step log'
-            echo '```text'
-            gh run view ${{ github.run_id }} --log-failed 2>&1 | tail -n 120 || true
-            echo '```'
-            echo ''
             echo '## Build log tail'
             echo '```text'
-            if [ -f build.log ]; then tail -n 80 build.log || true; else echo 'build.log was not created'; fi
+            if [ -f build.log ]; then tail -n 120 build.log || true; else echo 'build.log was not created'; fi
             echo '```'
           } > build-status.md
           git add build-status.md

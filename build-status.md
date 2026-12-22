@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `571e8eeafbb309dea72d76e4520951ad5f30a40a` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T06:27:10Z |
+| Updated (UTC) | 2026-12-22T06:27:37Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50989870901 |
 
 ## What is happening
@@ -14,13 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:69:31: note: expanded from macro 'SERIAL_DEFAULT_PARITY'
-C/C++: #define SERIAL_DEFAULT_PARITY SERIAL_PARITY_NONE
-C/C++:                               ^~~~~~~~~~~~~~~~~~
-C/C++: 2 warnings generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3337:21: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
-C/C++:             .baud = brl->data->protocol->serialBaud,
-C/C++:                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3336:13: note: previous initialization is here
 C/C++:             SERIAL_DEFAULT_PARAMETERS,
 C/C++:             ^~~~~~~~~~~~~~~~~~~~~~~~~
@@ -134,4 +127,11 @@ w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/and
 w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 
 > Task :mergeExtDexPhoneRelease
+> Task :braillebrltty:mergePhoneReleaseJniLibFolders
+
+> Task :utils:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
 ```

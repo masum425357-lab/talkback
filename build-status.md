@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `1b5bb6d4a81baec4a912938ceab1109f69e8915c` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T10:27:35Z |
+| Updated (UTC) | 2026-12-22T10:28:02Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51033320355 |
 
 ## What is happening
@@ -14,62 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :utils:preparePhoneReleaseArtProfile
-> Task :materialflags:bundleLibRuntimeToJarPhoneRelease
-> Task :braillebrltty:mergePhoneReleaseShaders
-> Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
-> Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
-> Task :braillebrltty:mergePhoneReleaseAssets
-> Task :braillecommon:mergePhoneReleaseShaders
-> Task :braillecommon:compilePhoneReleaseShaders NO-SOURCE
-> Task :braillecommon:generatePhoneReleaseAssets UP-TO-DATE
-> Task :braillecommon:mergePhoneReleaseAssets
-> Task :brailledisplay:mergePhoneReleaseShaders
-> Task :brailledisplay:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailledisplay:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailledisplay:mergePhoneReleaseAssets
-> Task :brailledisplayanalytics:mergePhoneReleaseShaders
-> Task :brailledisplayanalytics:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailledisplayanalytics:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailledisplayanalytics:mergePhoneReleaseAssets
-> Task :brailleime:mergePhoneReleaseShaders
-> Task :brailleime:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailleime:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailleime:mergePhoneReleaseAssets
-> Task :brailleimeanalytics:mergePhoneReleaseShaders
-> Task :brailleimeanalytics:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailleimeanalytics:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailleimeanalytics:mergePhoneReleaseAssets
-> Task :brailleinterfaces:mergePhoneReleaseShaders
-> Task :brailleinterfaces:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailleinterfaces:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailleinterfaces:mergePhoneReleaseAssets
-> Task :brailletranslate:mergePhoneReleaseShaders
-> Task :brailletranslate:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailletranslate:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailletranslate:mergePhoneReleaseAssets
-> Task :materialflags:mergePhoneReleaseShaders
-> Task :materialflags:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialflags:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialflags:mergePhoneReleaseAssets
-> Task :materialpreference:mergePhoneReleaseShaders
-> Task :materialpreference:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialpreference:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialpreference:mergePhoneReleaseAssets
-> Task :materialpreferencecompose:mergePhoneReleaseShaders
-> Task :materialpreferencecompose:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialpreferencecompose:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialpreferencecompose:mergePhoneReleaseAssets
-> Task :talkback:mergePhoneReleaseShaders
-> Task :talkback:compilePhoneReleaseShaders NO-SOURCE
-> Task :talkback:generatePhoneReleaseAssets UP-TO-DATE
-> Task :talkback:mergePhoneReleaseAssets
-> Task :utils:mergePhoneReleaseShaders
-> Task :utils:compilePhoneReleaseShaders NO-SOURCE
-> Task :utils:generatePhoneReleaseAssets UP-TO-DATE
-> Task :utils:mergePhoneReleaseAssets
-> Task :materialflags:processPhoneReleaseJavaRes
-> Task :braillebrltty:stripPhoneReleaseDebugSymbols
 > Task :braillebrltty:copyPhoneReleaseJniLibsProjectAndLocalJars
 > Task :braillebrltty:extractDeepLinksForAarPhoneRelease
 > Task :braillebrltty:prepareLintJarForPublish
@@ -134,4 +78,60 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :processPhoneReleaseResources
 > Task :mergeExtDexPhoneRelease
+> Task :brailletranslate:bundleLibRuntimeToJarPhoneRelease
+> Task :brailleinterfaces:bundleLibRuntimeToJarPhoneRelease
+> Task :utils:bundleLibRuntimeToJarPhoneRelease
+> Task :braillecommon:bundleLibCompileToJarPhoneRelease
+> Task :braillecommon:bundleLibRuntimeToDirPhoneRelease
+> Task :braillecommon:bundleLibRuntimeToJarPhoneRelease
+> Task :brailledisplayanalytics:compilePhoneReleaseJavaWithJavac
+> Task :brailledisplayanalytics:bundleLibCompileToJarPhoneRelease
+> Task :brailleimeanalytics:compilePhoneReleaseJavaWithJavac
+> Task :brailledisplayanalytics:bundleLibRuntimeToDirPhoneRelease
+> Task :brailleimeanalytics:bundleLibCompileToJarPhoneRelease
+> Task :brailleimeanalytics:bundleLibRuntimeToDirPhoneRelease
+
+> Task :braillebrltty:compilePhoneReleaseJavaWithJavac
+Note: /home/runner/work/talkback/talkback/braille/brltty/src/phone/java/com/google/android/accessibility/braille/brltty/BluetoothConnection.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :brailleimeanalytics:bundleLibRuntimeToJarPhoneRelease
+> Task :brailledisplayanalytics:bundleLibRuntimeToJarPhoneRelease
+> Task :braillebrltty:bundleLibCompileToJarPhoneRelease
+> Task :braillebrltty:bundleLibRuntimeToDirPhoneRelease
+> Task :mergePhoneReleaseArtProfile
+> Task :braillebrltty:bundleLibRuntimeToJarPhoneRelease
+
+> Task :brailleime:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :brailleime:bundleLibCompileToJarPhoneRelease
+> Task :brailleime:bundleLibRuntimeToDirPhoneRelease
+> Task :brailleime:bundleLibRuntimeToJarPhoneRelease
+> Task :mergePhoneReleaseShaders
+> Task :compilePhoneReleaseShaders NO-SOURCE
+> Task :generatePhoneReleaseAssets UP-TO-DATE
+
+> Task :brailledisplay:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :mergePhoneReleaseAssets
+> Task :compressPhoneReleaseAssets
+> Task :brailledisplay:bundleLibCompileToJarPhoneRelease
+> Task :extractPhoneReleaseVersionControlInfo
+> Task :brailledisplay:bundleLibRuntimeToDirPhoneRelease
+> Task :brailledisplay:bundleLibRuntimeToJarPhoneRelease
+> Task :braillebrltty:processPhoneReleaseJavaRes
+> Task :braillecommon:processPhoneReleaseJavaRes
+> Task :brailledisplay:processPhoneReleaseJavaRes
+> Task :brailledisplayanalytics:processPhoneReleaseJavaRes
+> Task :brailleime:processPhoneReleaseJavaRes
+> Task :brailleimeanalytics:processPhoneReleaseJavaRes
+> Task :brailleinterfaces:processPhoneReleaseJavaRes
+> Task :brailletranslate:processPhoneReleaseJavaRes
+> Task :materialpreference:processPhoneReleaseJavaRes
+> Task :utils:processPhoneReleaseJavaRes
+> Task :collectPhoneReleaseDependencies
 ```

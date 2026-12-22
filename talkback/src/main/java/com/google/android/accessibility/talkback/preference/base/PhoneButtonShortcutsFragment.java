@@ -11,7 +11,15 @@ import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import com.google.android.accessibility.talkback.R;
 
-/** Isolated settings for assigning physical phone buttons to screen-reader actions. */
+/**
+ * DEPRECATED: old Phone button shortcuts screen kept only as a deletion reminder.
+ *
+ * <p>It is no longer linked from Settings. The replacement is MasumKeyShortcutsFragment. Delete
+ * this class and res/xml/phone_button_shortcuts_preferences.xml once the new six-key screen has
+ * been verified on a phone. Do not delete the shared preference file: the new service still reads
+ * the saved key codes from "phone_button_shortcuts".
+ */
+@Deprecated
 public class PhoneButtonShortcutsFragment extends TalkbackBaseFragment {
   private static final String PREFS_NAME = "phone_button_shortcuts";
   private static final String ENABLED_KEY = "phone_button_shortcuts_enabled";
@@ -30,7 +38,7 @@ public class PhoneButtonShortcutsFragment extends TalkbackBaseFragment {
 
   @Override
   public CharSequence getTitle() {
-    return "Phone button shortcuts";
+    return "Phone button shortcuts (deprecated)";
   }
 
   @Override

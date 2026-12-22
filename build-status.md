@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `686b7095a052cb81c9cb4ae05b82c7291ba5f4c4` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T21:30:24Z |
+| Updated (UTC) | 2026-12-22T21:30:51Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51173779142 |
 
 ## What is happening
@@ -14,124 +14,124 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :brailleimeanalytics:compilePhoneReleaseLibraryResources
-> Task :brailleinterfaces:compilePhoneReleaseLibraryResources
-> Task :brailletranslate:compilePhoneReleaseLibraryResources
-> Task :materialflags:compilePhoneReleaseLibraryResources
-> Task :materialpreference:compilePhoneReleaseLibraryResources
-> Task :materialpreferencecompose:compilePhoneReleaseLibraryResources
-> Task :talkback:compilePhoneReleaseLibraryResources
-> Task :utils:compilePhoneReleaseLibraryResources
-> Task :talkback:bundleLibCompileToJarPhoneRelease
-> Task :desugarPhoneReleaseFileDependencies
-> Task :mergePhoneReleaseStartupProfile
-> Task :processPhoneReleaseResources
-> Task :mergeExtDexPhoneRelease
-> Task :braillebrltty:preparePhoneReleaseArtProfile
-> Task :compilePhoneReleaseJavaWithJavac
-> Task :dexBuilderPhoneRelease
-> Task :braillecommon:preparePhoneReleaseArtProfile
-> Task :brailledisplay:preparePhoneReleaseArtProfile
-> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
-> Task :brailleime:preparePhoneReleaseArtProfile
-> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
-> Task :brailleinterfaces:preparePhoneReleaseArtProfile
-> Task :brailletranslate:preparePhoneReleaseArtProfile
-> Task :materialflags:preparePhoneReleaseArtProfile
-> Task :materialpreference:preparePhoneReleaseArtProfile
-> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
-> Task :talkback:preparePhoneReleaseArtProfile
-> Task :utils:preparePhoneReleaseArtProfile
-> Task :mergePhoneReleaseArtProfile
-> Task :talkback:bundleLibRuntimeToJarPhoneRelease
-> Task :brailleime:bundleLibRuntimeToJarPhoneRelease
-> Task :mergeDexPhoneRelease
-> Task :brailledisplay:bundleLibRuntimeToJarPhoneRelease
-> Task :brailleimeanalytics:bundleLibRuntimeToJarPhoneRelease
-> Task :braillebrltty:bundleLibRuntimeToJarPhoneRelease
-> Task :brailledisplayanalytics:bundleLibRuntimeToJarPhoneRelease
-> Task :braillecommon:bundleLibRuntimeToJarPhoneRelease
-> Task :brailletranslate:bundleLibRuntimeToJarPhoneRelease
-> Task :brailleinterfaces:bundleLibRuntimeToJarPhoneRelease
-> Task :materialpreference:bundleLibRuntimeToJarPhoneRelease
-> Task :utils:bundleLibRuntimeToJarPhoneRelease
-> Task :materialpreferencecompose:bundleLibRuntimeToJarPhoneRelease
-> Task :materialflags:bundleLibRuntimeToJarPhoneRelease
-> Task :mergePhoneReleaseShaders
-> Task :compilePhoneReleaseShaders NO-SOURCE
-> Task :generatePhoneReleaseAssets UP-TO-DATE
-> Task :braillebrltty:mergePhoneReleaseShaders
-> Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
-> Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
-> Task :braillebrltty:mergePhoneReleaseAssets
-> Task :braillecommon:mergePhoneReleaseShaders
-> Task :braillecommon:compilePhoneReleaseShaders NO-SOURCE
-> Task :braillecommon:generatePhoneReleaseAssets UP-TO-DATE
-> Task :braillecommon:mergePhoneReleaseAssets
-> Task :brailledisplay:mergePhoneReleaseShaders
-> Task :brailledisplay:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailledisplay:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailledisplay:mergePhoneReleaseAssets
-> Task :brailledisplayanalytics:mergePhoneReleaseShaders
-> Task :brailledisplayanalytics:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailledisplayanalytics:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailledisplayanalytics:mergePhoneReleaseAssets
-> Task :brailleime:mergePhoneReleaseShaders
-> Task :brailleime:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailleime:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailleime:mergePhoneReleaseAssets
-> Task :brailleimeanalytics:mergePhoneReleaseShaders
-> Task :brailleimeanalytics:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailleimeanalytics:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailleimeanalytics:mergePhoneReleaseAssets
-> Task :brailleinterfaces:mergePhoneReleaseShaders
-> Task :brailleinterfaces:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailleinterfaces:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailleinterfaces:mergePhoneReleaseAssets
-> Task :brailletranslate:mergePhoneReleaseShaders
-> Task :brailletranslate:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailletranslate:generatePhoneReleaseAssets UP-TO-DATE
-> Task :brailletranslate:mergePhoneReleaseAssets
-> Task :materialflags:mergePhoneReleaseShaders
-> Task :materialflags:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialflags:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialflags:mergePhoneReleaseAssets
-> Task :materialpreference:mergePhoneReleaseShaders
-> Task :materialpreference:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialpreference:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialpreference:mergePhoneReleaseAssets
-> Task :materialpreferencecompose:mergePhoneReleaseShaders
-> Task :materialpreferencecompose:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialpreferencecompose:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialpreferencecompose:mergePhoneReleaseAssets
-> Task :talkback:mergePhoneReleaseShaders
-> Task :talkback:compilePhoneReleaseShaders NO-SOURCE
-> Task :talkback:generatePhoneReleaseAssets UP-TO-DATE
-> Task :talkback:mergePhoneReleaseAssets
-> Task :utils:mergePhoneReleaseShaders
-> Task :utils:compilePhoneReleaseShaders NO-SOURCE
-> Task :utils:generatePhoneReleaseAssets UP-TO-DATE
-> Task :utils:mergePhoneReleaseAssets
-> Task :mergePhoneReleaseAssets
-> Task :compressPhoneReleaseAssets
-> Task :extractPhoneReleaseVersionControlInfo
-> Task :processPhoneReleaseJavaRes
-> Task :braillebrltty:processPhoneReleaseJavaRes
-> Task :braillecommon:processPhoneReleaseJavaRes
-> Task :brailledisplay:processPhoneReleaseJavaRes
-> Task :brailledisplayanalytics:processPhoneReleaseJavaRes
-> Task :brailleime:processPhoneReleaseJavaRes
-> Task :brailleimeanalytics:processPhoneReleaseJavaRes
-> Task :brailleinterfaces:processPhoneReleaseJavaRes
-> Task :brailletranslate:processPhoneReleaseJavaRes
-> Task :materialflags:processPhoneReleaseJavaRes
-> Task :materialpreference:processPhoneReleaseJavaRes
-> Task :materialpreferencecompose:processPhoneReleaseJavaRes
-> Task :talkback:processPhoneReleaseJavaRes
-> Task :utils:processPhoneReleaseJavaRes
-> Task :braillebrltty:stripPhoneReleaseDebugSymbols
-> Task :braillebrltty:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :braillebrltty:extractDeepLinksForAarPhoneRelease
-> Task :mergePhoneReleaseJavaResource
-> Task :mergePhoneReleaseGlobalSynthetics
+> Task :brailledisplay:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailledisplay:mergePhoneReleaseConsumerProguardFiles
+> Task :brailledisplay:prepareLintJarForPublish
+> Task :braillebrltty:verifyPhoneReleaseResources
+> Task :brailledisplay:mergePhoneReleaseJavaResource
+> Task :braillebrltty:assemblePhoneRelease
+> Task :brailledisplayanalytics:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :brailledisplayanalytics:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :brailledisplayanalytics:extractDeepLinksForAarPhoneRelease
+> Task :brailledisplayanalytics:extractPhoneReleaseAnnotations
+> Task :brailledisplayanalytics:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailledisplayanalytics:mergePhoneReleaseConsumerProguardFiles
+> Task :brailledisplayanalytics:prepareLintJarForPublish
+> Task :brailledisplayanalytics:mergePhoneReleaseJavaResource
+> Task :brailledisplayanalytics:syncPhoneReleaseLibJars
+> Task :brailledisplayanalytics:bundlePhoneReleaseAar
+> Task :brailledisplayanalytics:mapPhoneReleaseSourceSetPaths
+> Task :brailledisplay:syncPhoneReleaseLibJars
+> Task :brailledisplay:bundlePhoneReleaseAar
+> Task :brailledisplay:mapPhoneReleaseSourceSetPaths
+> Task :brailledisplayanalytics:mergePhoneReleaseResources
+> Task :brailledisplay:mergePhoneReleaseResources
+> Task :brailledisplayanalytics:verifyPhoneReleaseResources
+> Task :brailledisplayanalytics:assemblePhoneRelease
+> Task :brailleime:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :brailleime:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :brailleime:extractDeepLinksForAarPhoneRelease
+> Task :brailledisplay:verifyPhoneReleaseResources
+> Task :brailledisplay:assemblePhoneRelease
+> Task :brailleime:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailleime:mergePhoneReleaseConsumerProguardFiles
+> Task :brailleime:prepareLintJarForPublish
+> Task :brailleime:mergePhoneReleaseJavaResource
+> Task :brailleime:mapPhoneReleaseSourceSetPaths
+> Task :brailleime:mergePhoneReleaseResources
+> Task :brailleime:extractPhoneReleaseAnnotations
+> Task :brailleime:syncPhoneReleaseLibJars
+> Task :brailleime:bundlePhoneReleaseAar
+> Task :brailleimeanalytics:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :brailleimeanalytics:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :brailleimeanalytics:extractDeepLinksForAarPhoneRelease
+> Task :brailleimeanalytics:extractPhoneReleaseAnnotations
+> Task :brailleimeanalytics:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailleimeanalytics:mergePhoneReleaseConsumerProguardFiles
+> Task :brailleimeanalytics:prepareLintJarForPublish
+> Task :brailleimeanalytics:mergePhoneReleaseJavaResource
+> Task :brailleimeanalytics:syncPhoneReleaseLibJars
+> Task :brailleimeanalytics:bundlePhoneReleaseAar
+> Task :brailleimeanalytics:mapPhoneReleaseSourceSetPaths
+> Task :brailleimeanalytics:mergePhoneReleaseResources
+> Task :brailleime:verifyPhoneReleaseResources
+> Task :brailleime:assemblePhoneRelease
+> Task :brailleinterfaces:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :brailleinterfaces:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :brailleinterfaces:extractDeepLinksForAarPhoneRelease
+> Task :brailleinterfaces:extractPhoneReleaseAnnotations
+> Task :brailleinterfaces:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailleinterfaces:mergePhoneReleaseConsumerProguardFiles
+> Task :brailleinterfaces:prepareLintJarForPublish
+> Task :brailleinterfaces:mergePhoneReleaseJavaResource
+> Task :brailleinterfaces:syncPhoneReleaseLibJars
+> Task :brailleinterfaces:bundlePhoneReleaseAar
+> Task :brailleinterfaces:mapPhoneReleaseSourceSetPaths
+> Task :brailleinterfaces:mergePhoneReleaseResources
+> Task :brailleimeanalytics:verifyPhoneReleaseResources
+> Task :brailleimeanalytics:assemblePhoneRelease
+> Task :brailletranslate:stripPhoneReleaseDebugSymbols
+> Task :brailletranslate:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :brailletranslate:extractDeepLinksForAarPhoneRelease
+> Task :brailletranslate:extractPhoneReleaseAnnotations
+> Task :brailletranslate:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailletranslate:mergePhoneReleaseConsumerProguardFiles
+> Task :brailletranslate:prepareLintJarForPublish
+> Task :brailletranslate:mergePhoneReleaseJavaResource
+> Task :brailletranslate:syncPhoneReleaseLibJars
+> Task :brailletranslate:bundlePhoneReleaseAar
+> Task :brailletranslate:mapPhoneReleaseSourceSetPaths
+> Task :brailleinterfaces:verifyPhoneReleaseResources
+> Task :brailleinterfaces:assemblePhoneRelease
+> Task :materialflags:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :materialflags:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :materialflags:extractDeepLinksForAarPhoneRelease
+> Task :materialflags:extractPhoneReleaseAnnotations
+> Task :materialflags:mergePhoneReleaseGeneratedProguardFiles
+> Task :materialflags:mergePhoneReleaseConsumerProguardFiles
+> Task :materialflags:prepareLintJarForPublish
+> Task :brailletranslate:mergePhoneReleaseResources
+> Task :materialflags:mergePhoneReleaseJavaResource
+> Task :materialflags:syncPhoneReleaseLibJars
+> Task :materialflags:bundlePhoneReleaseAar
+> Task :materialflags:mapPhoneReleaseSourceSetPaths
+> Task :materialflags:mergePhoneReleaseResources
+> Task :brailletranslate:verifyPhoneReleaseResources
+> Task :brailletranslate:assemblePhoneRelease
+> Task :materialpreference:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :materialpreference:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :materialpreference:extractDeepLinksForAarPhoneRelease
+> Task :materialpreference:extractPhoneReleaseAnnotations
+> Task :materialpreference:mergePhoneReleaseGeneratedProguardFiles
+> Task :materialpreference:mergePhoneReleaseConsumerProguardFiles
+> Task :materialpreference:prepareLintJarForPublish
+> Task :materialpreference:mergePhoneReleaseJavaResource
+> Task :materialpreference:syncPhoneReleaseLibJars
+> Task :materialpreference:bundlePhoneReleaseAar
+> Task :materialpreference:mapPhoneReleaseSourceSetPaths
+> Task :materialflags:verifyPhoneReleaseResources
+> Task :materialflags:assemblePhoneRelease
+> Task :materialpreferencecompose:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :materialpreferencecompose:extractDeepLinksForAarPhoneRelease
+> Task :materialpreferencecompose:extractPhoneReleaseAnnotations
+> Task :materialpreferencecompose:mergePhoneReleaseGeneratedProguardFiles
+> Task :materialpreferencecompose:mergePhoneReleaseConsumerProguardFiles
+> Task :materialpreferencecompose:prepareLintJarForPublish
+> Task :materialpreferencecompose:mergePhoneReleaseJavaResource
+> Task :materialpreferencecompose:syncPhoneReleaseLibJars
+> Task :materialpreferencecompose:bundlePhoneReleaseAar
+> Task :materialpreferencecompose:mapPhoneReleaseSourceSetPaths
+> Task :materialpreference:mergePhoneReleaseResources
+> Task :materialpreferencecompose:mergePhoneReleaseResources
 ```

@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `17b54cae5bf764dce16b9853c41560ce2434abf6` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T00:51:29Z |
+| Updated (UTC) | 2026-12-22T00:51:56Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50938791251 |
 
 ## What is happening
@@ -14,124 +14,124 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-C/C++:                           ^~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.h:89:35: note: passing argument to parameter 'dotPattern' here
-C/C++: brltty_writeWindow(unsigned char *dotPattern, size_t size);
-C/C++:                                   ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/BrlttyWrapper.c:399:9: warning: initializing 'char *' with an expression of type 'jbyte *' (aka 'signed char *') converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:   char *writeptr = b;
-C/C++:         ^          ~
-C/C++: 2 warnings generated.
-C/C++: In file included from /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.c:46:
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/config.h:534:9: warning: 'WRITABLE_DIRECTORY' macro redefined [-Wmacro-redefined]
-C/C++: #define WRITABLE_DIRECTORY "/run/brltty"
-C/C++:         ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/prologue.h:409:9: note: previous definition is here
-C/C++: #define WRITABLE_DIRECTORY ""
-C/C++:         ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.c:331:52: warning: passing 'char [1]' to parameter of type 'const unsigned char *' converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:       setLogKeyEventsFlag(brailleDisplay.keyTable, "");
-C/C++:                                                    ^~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/ktb.h:65:72: note: passing argument to parameter 'flag' here
-C/C++: extern void setLogKeyEventsFlag (KeyTable *table, const unsigned char *flag);
-C/C++:                                                                        ^
-C/C++: 2 warnings generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/hid_android.c:60:66: warning: passing 'unsigned char []' to parameter of type 'jbyte *' (aka 'signed char *') converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:       (*env)->GetByteArrayRegion(env, reportDescriptor, 0, size, items->bytes);
-C/C++:                                                                  ^~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/hid_android.c:113:60: warning: passing 'unsigned char *' to parameter of type 'jbyte *' (aka 'signed char *') converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:       (*env)->GetByteArrayRegion(env, bytes, 0, inputSize, buffer);
-C/C++:                                                            ^~~~~~
-C/C++: 2 warnings generated.
 
-> Task :utils:packagePhoneReleaseResources
-> Task :utils:parsePhoneReleaseLocalResources
-> Task :brailledisplay:packagePhoneReleaseResources
+> Task :brailleime:processPhoneReleaseManifest
+package="com.google.android.accessibility.brailleime" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleime/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.brailleime" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleime/src/main/AndroidManifest.xml.
 
-> Task :braillebrltty:buildNdkBuildRelease[arm64-v8a]
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/gio_hid.c:98:10: warning: returning 'const HidItemsDescriptor *' from a function with result type 'HidItemsDescriptor *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
-C/C++:   return hidGetItems(handle->device);
-C/C++:          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: 1 warning generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/usb.c:235:22: warning: taking address of packed member 'wValue' of class or structure 'UsbSetupPacket' may result in an unaligned pointer value [-Waddress-of-packed-member]
-C/C++:   putLittleEndian16(&setup->wValue, value);
-C/C++:                      ^~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/usb.c:236:22: warning: taking address of packed member 'wIndex' of class or structure 'UsbSetupPacket' may result in an unaligned pointer value [-Waddress-of-packed-member]
-C/C++:   putLittleEndian16(&setup->wIndex, index);
-C/C++:                      ^~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/usb.c:237:22: warning: taking address of packed member 'wLength' of class or structure 'UsbSetupPacket' may result in an unaligned pointer value [-Waddress-of-packed-member]
-C/C++:   putLittleEndian16(&setup->wLength, length);
-C/C++:                      ^~~~~~~~~~~~~~
-C/C++: 3 warnings generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/usb_cp2101.c:260:22: warning: taking address of packed member 'handshakeOptions' of class or structure 'USB_CP2101_FlowControl' may result in an unaligned pointer value [-Waddress-of-packed-member]
-C/C++:   putLittleEndian32(&newSettings.handshakeOptions, newSettings.handshakeOptions);
-C/C++:                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/usb_cp2101.c:261:22: warning: taking address of packed member 'dataFlowOptions' of class or structure 'USB_CP2101_FlowControl' may result in an unaligned pointer value [-Waddress-of-packed-member]
-C/C++:   putLittleEndian32(&newSettings.dataFlowOptions, newSettings.dataFlowOptions);
-C/C++:                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: 2 warnings generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/usb_cp2110.c:84:21: warning: taking address of packed member 'baudRate' of class or structure 'USB_CP2110_UartConfigurationReport' may result in an unaligned pointer value [-Waddress-of-packed-member]
-C/C++:     putBigEndian32(&report.baudRate, baud);
-C/C++:                     ^~~~~~~~~~~~~~~
-C/C++: 1 warning generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/usb_cdc_acm.c:139:22: warning: taking address of packed member 'dwDTERate' of class or structure 'USB_CDC_ACM_LineCoding' may result in an unaligned pointer value [-Waddress-of-packed-member]
-C/C++:   putLittleEndian32(&lineCoding.dwDTERate, baud);
-C/C++:                      ^~~~~~~~~~~~~~~~~~~~
-C/C++: 1 warning generated.
+> Task :brailleimeanalytics:extractDeepLinksPhoneRelease
 
-> Task :brailletranslate:buildNdkBuildRelease[arm64-v8a]
-> Task :brailletranslate:prePhoneReleaseBuild
-> Task :brailledisplay:parsePhoneReleaseLocalResources
-> Task :brailledisplayanalytics:generatePhoneReleaseResValues
-> Task :brailledisplayanalytics:generatePhoneReleaseResources
-> Task :brailledisplayanalytics:packagePhoneReleaseResources
-> Task :brailledisplayanalytics:parsePhoneReleaseLocalResources
-> Task :brailledisplay:javaPreCompilePhoneRelease
-> Task :brailledisplayanalytics:generatePhoneReleaseBuildConfig
-> Task :brailletranslate:mergePhoneReleaseJniLibFolders
-> Task :brailledisplayanalytics:javaPreCompilePhoneRelease
-> Task :brailletranslate:generatePhoneReleaseResValues
-> Task :brailletranslate:generatePhoneReleaseResources
-> Task :brailletranslate:packagePhoneReleaseResources
-> Task :brailletranslate:parsePhoneReleaseLocalResources
-> Task :brailletranslate:mergePhoneReleaseNativeLibs
-> Task :brailletranslate:generatePhoneReleaseBuildConfig
-> Task :brailleime:generatePhoneReleaseBuildConfig
-> Task :brailleime:generatePhoneReleaseResValues
-> Task :brailletranslate:javaPreCompilePhoneRelease
-> Task :brailletranslate:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleimeanalytics:generatePhoneReleaseResValues
-> Task :brailleime:generatePhoneReleaseResources
-> Task :brailleimeanalytics:generatePhoneReleaseResources
-> Task :brailleimeanalytics:packagePhoneReleaseResources
-> Task :brailleimeanalytics:parsePhoneReleaseLocalResources
-> Task :brailleimeanalytics:generatePhoneReleaseBuildConfig
-> Task :brailleimeanalytics:javaPreCompilePhoneRelease
-> Task :materialflags:checkKotlinGradlePluginConfigurationErrors
-> Task :materialflags:generatePhoneReleaseBuildConfig
-> Task :materialflags:generatePhoneReleaseResValues
-> Task :materialflags:generatePhoneReleaseResources
-> Task :materialflags:packagePhoneReleaseResources
-> Task :brailleime:packagePhoneReleaseResources
-> Task :materialflags:parsePhoneReleaseLocalResources
-> Task :brailleime:javaPreCompilePhoneRelease
-> Task :brailleime:parsePhoneReleaseLocalResources
-> Task :materialpreference:checkKotlinGradlePluginConfigurationErrors
-> Task :materialpreference:generatePhoneReleaseBuildConfig
-> Task :materialpreference:generatePhoneReleaseResValues
-> Task :materialpreference:generatePhoneReleaseResources
-> Task :materialpreference:packagePhoneReleaseResources
-> Task :materialpreference:parsePhoneReleaseLocalResources
-> Task :materialpreferencecompose:generatePhoneReleaseResValues
-> Task :materialpreferencecompose:generatePhoneReleaseResources
-> Task :materialpreferencecompose:packagePhoneReleaseResources
-> Task :materialpreferencecompose:parsePhoneReleaseLocalResources
-> Task :materialpreferencecompose:checkKotlinGradlePluginConfigurationErrors
-> Task :materialpreferencecompose:generatePhoneReleaseBuildConfig
-> Task :materialpreferencecompose:javaPreCompilePhoneRelease
-> Task :materialpreference:javaPreCompilePhoneRelease
-> Task :talkback:checkKotlinGradlePluginConfigurationErrors
-> Task :talkback:generatePhoneReleaseBuildConfig
-> Task :talkback:generatePhoneReleaseResValues
-> Task :talkback:generatePhoneReleaseResources
+> Task :brailleimeanalytics:processPhoneReleaseManifest
+package="com.google.android.accessibility.brailleime.analytics" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleimeanalytics/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.brailleime.analytics" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleimeanalytics/src/main/AndroidManifest.xml.
+
+> Task :brailleinterfaces:extractDeepLinksPhoneRelease
+
+> Task :brailleinterfaces:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.interfaces" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.interfaces" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
+
+> Task :brailletranslate:extractDeepLinksPhoneRelease
+
+> Task :brailletranslate:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.translate" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.translate" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
+
+> Task :materialpreference:extractDeepLinksPhoneRelease
+
+> Task :materialpreference:processPhoneReleaseManifest
+package="com.google.android.accessibility.material.preference" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.preference" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
+
+> Task :materialpreferencecompose:extractDeepLinksPhoneRelease
+
+> Task :materialpreferencecompose:processPhoneReleaseManifest
+package="com.google.android.accessibility.material.preference.compose" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.preference.compose" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
+
+> Task :talkback:extractDeepLinksPhoneRelease
+
+> Task :talkback:processPhoneReleaseManifest
+package="com.google.android.accessibility.talkback" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.talkback" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
+
+> Task :braillebrltty:preparePhoneReleaseArtProfile
+> Task :braillecommon:preparePhoneReleaseArtProfile
+> Task :brailledisplay:preparePhoneReleaseArtProfile
+> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
+> Task :brailleime:preparePhoneReleaseArtProfile
+> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
+> Task :brailleinterfaces:preparePhoneReleaseArtProfile
+> Task :brailletranslate:preparePhoneReleaseArtProfile
+> Task :materialpreference:preparePhoneReleaseArtProfile
+> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
+> Task :talkback:preparePhoneReleaseArtProfile
+> Task :braillebrltty:mergePhoneReleaseShaders
+> Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
+> Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
+> Task :braillebrltty:mergePhoneReleaseAssets
+> Task :braillecommon:mergePhoneReleaseShaders
+> Task :braillecommon:compilePhoneReleaseShaders NO-SOURCE
+> Task :braillecommon:generatePhoneReleaseAssets UP-TO-DATE
+> Task :braillecommon:mergePhoneReleaseAssets
+> Task :brailledisplay:mergePhoneReleaseShaders
+> Task :brailledisplay:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailledisplay:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailledisplay:mergePhoneReleaseAssets
+> Task :brailledisplayanalytics:mergePhoneReleaseShaders
+> Task :brailledisplayanalytics:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailledisplayanalytics:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailledisplayanalytics:mergePhoneReleaseAssets
+> Task :brailleime:mergePhoneReleaseShaders
+> Task :brailleime:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleime:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleime:mergePhoneReleaseAssets
+> Task :brailleimeanalytics:mergePhoneReleaseShaders
+> Task :brailleimeanalytics:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleimeanalytics:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleimeanalytics:mergePhoneReleaseAssets
+> Task :brailleinterfaces:mergePhoneReleaseShaders
+> Task :brailleinterfaces:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleinterfaces:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleinterfaces:mergePhoneReleaseAssets
+> Task :brailletranslate:mergePhoneReleaseShaders
+> Task :brailletranslate:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailletranslate:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailletranslate:mergePhoneReleaseAssets
+> Task :materialpreference:mergePhoneReleaseShaders
+> Task :materialpreference:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialpreference:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialpreference:mergePhoneReleaseAssets
+> Task :materialpreferencecompose:mergePhoneReleaseShaders
+> Task :materialpreferencecompose:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialpreferencecompose:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialpreferencecompose:mergePhoneReleaseAssets
+> Task :talkback:mergePhoneReleaseShaders
+> Task :talkback:compilePhoneReleaseShaders NO-SOURCE
+> Task :talkback:generatePhoneReleaseAssets UP-TO-DATE
+> Task :talkback:mergePhoneReleaseAssets
+> Task :braillebrltty:stripPhoneReleaseDebugSymbols
+> Task :braillebrltty:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :braillebrltty:extractDeepLinksForAarPhoneRelease
+> Task :braillebrltty:prepareLintJarForPublish
+> Task :braillebrltty:mapPhoneReleaseSourceSetPaths
+> Task :utils:generatePhoneReleaseRFile
+> Task :checkPhoneReleaseDuplicateClasses
+> Task :materialflags:generatePhoneReleaseRFile
+> Task :utils:checkKotlinGradlePluginConfigurationErrors
+> Task :utils:generatePhoneReleaseBuildConfig
+> Task :utils:javaPreCompilePhoneRelease
+> Task :mergePhoneReleaseNativeLibs
+> Task :brailleinterfaces:generatePhoneReleaseRFile
 ```

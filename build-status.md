@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `17b54cae5bf764dce16b9853c41560ce2434abf6` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T00:52:50Z |
+| Updated (UTC) | 2026-12-22T00:53:17Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50938791251 |
 
 ## What is happening
@@ -14,37 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :brailleimeanalytics:syncPhoneReleaseLibJars
-> Task :brailleimeanalytics:bundlePhoneReleaseAar
-
-> Task :talkback:compilePhoneReleaseKotlin
-w: file:///home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/actor/gemini/ui/ImageQnAChatController.kt:55:39 Enum argument can be null in Java, but exhaustive when contains no null branch
-
-> Task :brailleime:verifyPhoneReleaseResources
-> Task :brailleinterfaces:extractPhoneReleaseAnnotations
-> Task :brailleinterfaces:mergePhoneReleaseConsumerProguardFiles
-> Task :brailleinterfaces:mergePhoneReleaseJavaResource
-> Task :brailleinterfaces:syncPhoneReleaseLibJars
-> Task :brailleinterfaces:bundlePhoneReleaseAar
-> Task :brailleimeanalytics:verifyPhoneReleaseResources
-> Task :brailleimeanalytics:assemblePhoneRelease
-> Task :brailletranslate:extractPhoneReleaseAnnotations
-> Task :brailletranslate:mergePhoneReleaseConsumerProguardFiles
-> Task :brailletranslate:mergePhoneReleaseJavaResource
-> Task :brailletranslate:syncPhoneReleaseLibJars
-> Task :brailletranslate:bundlePhoneReleaseAar
-
-> Task :talkback:compilePhoneReleaseJavaWithJavac
-/home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
-    public abstract byte[] imageBytes();
-                           ^
-
-> Task :brailleinterfaces:verifyPhoneReleaseResources
-> Task :brailleinterfaces:assemblePhoneRelease
-> Task :materialflags:mergePhoneReleaseConsumerProguardFiles
-> Task :materialflags:prepareLintJarForPublish
-> Task :materialflags:mergePhoneReleaseJavaResource
-> Task :materialflags:syncPhoneReleaseLibJars
 > Task :materialflags:bundlePhoneReleaseAar
 > Task :materialflags:mapPhoneReleaseSourceSetPaths
 > Task :brailleime:extractPhoneReleaseAnnotations
@@ -134,4 +103,35 @@ Warning: com.google.android.accessibility.utils.Performance.StageId: The typedef
 Warning: com.google.android.accessibility.utils.Performance.EventTypeId: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 Warning: com.google.android.accessibility.utils.Performance.TalkBackHint: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 Warning: com.google.android.accessibility.utils.Performance.ChangeLocaleAction: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonsUsed: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :talkback:mergePhoneReleaseConsumerProguardFiles
+> Task :talkback:prepareLintJarForPublish
+> Task :talkback:mergePhoneReleaseJavaResource
+> Task :talkback:mapPhoneReleaseSourceSetPaths
+
+> Task :talkback:extractPhoneReleaseAnnotations
+Warning: com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.TypingMethod: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.talkback.imagecaption.Request.ErrorCode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.talkback.selector.SelectorController.GranularityType: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :utils:verifyPhoneReleaseResources
+> Task :mergePhoneReleaseGeneratedProguardFiles
+> Task :processPhoneReleaseJavaRes
+> Task :expandPhoneReleaseArtProfileWildcards
+> Task :utils:syncPhoneReleaseLibJars
+> Task :utils:bundlePhoneReleaseAar
+> Task :utils:assemblePhoneRelease
+
+> Task :talkback:extractPhoneReleaseAnnotations
+Warning: com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.ButtonType: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.talkback.preference.base.KeyboardShortcutDialogPreference.SequenceKeyModeState: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :mergePhoneReleaseJavaResource
+> Task :talkback:mergePhoneReleaseResources
+> Task :talkback:syncPhoneReleaseLibJars
+> Task :talkback:bundlePhoneReleaseAar
+> Task :talkback:verifyPhoneReleaseResources
+> Task :talkback:assemblePhoneRelease
 ```

@@ -22,6 +22,19 @@ jobs:
         id: checkout
         uses: actions/checkout@v4
 
+      - name: Split TTS source for inspection
+        if: github.ref == 'refs/heads/master'
+        continue-on-error: true
+        run: |
+          rm -f tts-part-*.md
+          split -l 200 -d -a 2 utils/src/main/java/com/google/android/accessibility/utils/output/FailoverTextToSpeech.java tts-part-
+          for f in tts-part-*; do mv "$f" "$f.md"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tts-part-*.md
+          git commit -m "Dump TTS source parts [skip ci]" || true
+          git push || true
+
       - name: Publish running status
         if: github.ref == 'refs/heads/master'
         continue-on-error: true

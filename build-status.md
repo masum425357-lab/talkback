@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `a61347d31f70836edb16be5a06cd950a62ef5da6` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T00:34:56Z |
+| Updated (UTC) | 2026-12-22T00:35:23Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50935751214 |
 
 ## What is happening
@@ -14,7 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreferencecompose:prepareLintJarForPublish
 > Task :materialpreferencecompose:mergePhoneReleaseJavaResource
 > Task :materialflags:verifyPhoneReleaseResources
 > Task :materialflags:assemblePhoneRelease
@@ -134,4 +133,5 @@ Warning: com.google.android.accessibility.talkback.preference.base.KeyboardShort
 > Task :talkback:bundlePhoneReleaseAar
 > Task :talkback:verifyPhoneReleaseResources
 > Task :talkback:assemblePhoneRelease
+> Task :minifyPhoneReleaseWithR8
 ```

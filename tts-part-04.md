@@ -1,3 +1,5 @@
+        public void onStateChanged(@Nullable String utteranceId, int state) {
+          if ((state == SpeechCachePlayer.STATE_START)) {
             utteranceProgressCallback.onStart(utteranceId);
           } else if (state == SpeechCachePlayer.STATE_READY) {
             utteranceProgressCallback.onAudioCacheAvailable(utteranceId);
@@ -196,5 +198,3 @@
 
     if (isSwitchingEngines) {
       TextToSpeechUtils.attemptTtsShutdown(tts);
-    }
-

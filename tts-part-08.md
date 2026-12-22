@@ -1,3 +1,5 @@
+    }
+
     @Override
     public void onStop(String utteranceId, boolean interrupted) {
       if (speechCacheManager != null && speechCacheManager.handleOnStop(utteranceId, interrupted)) {
@@ -196,5 +198,3 @@
 
     @ChangeLocaleAction
     public abstract int changeLocaleAction();
-
-    public static Builder builder(

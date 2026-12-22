@@ -1,3 +1,5 @@
+        bestLocale = locale;
+        bestScore = score;
       }
     }
 
@@ -196,5 +198,3 @@
       } else {
         FailoverTextToSpeech.this.handleUtteranceRangeStarted(utteranceId, start, end);
       }
-    }
-

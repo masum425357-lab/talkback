@@ -43,10 +43,12 @@
       return TextToSpeech.ERROR;
     }
 
-    // Masum: read all text with Bengali pronunciation when enabled.
-    if (context.getSharedPreferences("masum_tts", Context.MODE_PRIVATE)
-        .getBoolean("force_bengali", true)) {
-      locale = new Locale("bn", "IN");
+    if (android.preference.PreferenceManager.getDefaultSharedPreferences(context)
+        .getBoolean("masum_force_bengali_tts", false)) {
+      Locale bengali = Locale.forLanguageTag("bn-IN");
+      if (tts.isLanguageAvailable(bengali) >= LANG_AVAILABLE) {
+        locale = bengali;
+      }
     }
 
     float effectivePitch = (pitch * defaultPitch);
@@ -196,5 +198,3 @@
   private final PlaybackStateListener playbackStateListener =
       new PlaybackStateListener() {
         @Override
-        public void onStateChanged(@Nullable String utteranceId, int state) {
-          if ((state == SpeechCachePlayer.STATE_START)) {

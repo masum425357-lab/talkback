@@ -1,3 +1,5 @@
+    }
+
     tts = tempTts;
     tts.setOnUtteranceProgressListener(utteranceProgressCallback);
 
@@ -196,5 +198,3 @@
   private static final Locale PREFERRED_FALLBACK_LOCALE = Locale.US;
 
   /** The system's default locale. */
-  private Locale mSystemLocale = Locale.getDefault();
-

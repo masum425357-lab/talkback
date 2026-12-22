@@ -1,3 +1,5 @@
+  private Locale mSystemLocale = Locale.getDefault();
+
   /**
    * The current engine's default locale. This will be {@code null} if the user never specified a
    * preference.
@@ -196,5 +198,3 @@
 
       final int score = compareLocales(mSystemLocale, locale);
       if (score > bestScore) {
-        bestLocale = locale;
-        bestScore = score;

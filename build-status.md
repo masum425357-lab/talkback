@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `59982a8acdc4417fc298bb6ae04d1ff4adfea156` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T19:29:11Z |
+| Updated (UTC) | 2026-12-22T19:29:38Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51149107727 |
 
 ## What is happening
@@ -82,4 +82,50 @@ WARNING: The option setting 'android.jetifier.ignorelist=proguard.jar' is experi
 Checking the license for package NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/licenses
 License for package NDK (Side by side) 21.4.7075529 accepted.
 Preparing "Install NDK (Side by side) 21.4.7075529 v.21.4.7075529".
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" ready.
+Installing NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/ndk/21.4.7075529
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" complete.
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" finished.
+
+> Task :preBuild UP-TO-DATE
+> Task :prePhoneReleaseBuild UP-TO-DATE
+> Task :mergePhoneReleaseJniLibFolders
+> Task :braillebrltty:createBrlttyKeyTablesZip
+> Task :braillebrltty:preBuild
+> Task :braillebrltty:preWearReleaseBuild
+> Task :proguard:compileJava
+> Task :proguard:processResources NO-SOURCE
+> Task :proguard:classes
+> Task :proguard:jar
+> Task :braillecommon:preBuild UP-TO-DATE
+> Task :braillecommon:prePhoneReleaseBuild UP-TO-DATE
+> Task :braillecommon:mergePhoneReleaseJniLibFolders
+> Task :braillecommon:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :braillecommon:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailledisplay:preBuild UP-TO-DATE
+> Task :brailledisplay:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailledisplay:mergePhoneReleaseJniLibFolders
+> Task :brailledisplay:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailledisplay:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailledisplayanalytics:preBuild UP-TO-DATE
+> Task :brailledisplayanalytics:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailledisplayanalytics:mergePhoneReleaseJniLibFolders
+> Task :brailledisplayanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailledisplayanalytics:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailleime:preBuild UP-TO-DATE
+> Task :brailleime:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailleime:mergePhoneReleaseJniLibFolders
+> Task :brailleime:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailleime:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailleimeanalytics:preBuild UP-TO-DATE
+> Task :brailleimeanalytics:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailleimeanalytics:mergePhoneReleaseJniLibFolders
+> Task :brailleimeanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailleimeanalytics:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailleinterfaces:preBuild UP-TO-DATE
+> Task :brailleinterfaces:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailleinterfaces:mergePhoneReleaseJniLibFolders
+> Task :brailleinterfaces:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailleinterfaces:copyPhoneReleaseJniLibsProjectOnly
+> Task :braillebrltty:configureNdkBuildRelease[arm64-v8a]
 ```

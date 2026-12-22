@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `310841c00599541850e656641c7c3d087b7a726f` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T06:17:54Z |
+| Updated (UTC) | 2026-12-22T06:18:21Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50988435432 |
 
 ## What is happening
@@ -14,36 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-
-> Task :talkback:extractDeepLinksPhoneRelease
-
-> Task :talkback:processPhoneReleaseManifest
-package="com.google.android.accessibility.talkback" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.talkback" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
-
-> Task :braillebrltty:compilePhoneReleaseLibraryResources
-> Task :braillecommon:compilePhoneReleaseLibraryResources
-> Task :brailledisplay:compilePhoneReleaseLibraryResources
-> Task :brailledisplayanalytics:compilePhoneReleaseLibraryResources
-> Task :brailleime:compilePhoneReleaseLibraryResources
-> Task :brailleimeanalytics:compilePhoneReleaseLibraryResources
-> Task :brailleinterfaces:compilePhoneReleaseLibraryResources
-> Task :brailletranslate:compilePhoneReleaseLibraryResources
-> Task :materialpreference:compilePhoneReleaseLibraryResources
-> Task :materialpreferencecompose:compilePhoneReleaseLibraryResources
-> Task :talkback:compilePhoneReleaseLibraryResources
-> Task :braillebrltty:preparePhoneReleaseArtProfile
-> Task :braillecommon:preparePhoneReleaseArtProfile
-> Task :brailledisplay:preparePhoneReleaseArtProfile
-> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
-> Task :brailleime:preparePhoneReleaseArtProfile
-> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
-> Task :brailleinterfaces:preparePhoneReleaseArtProfile
-> Task :brailletranslate:preparePhoneReleaseArtProfile
-> Task :materialpreference:preparePhoneReleaseArtProfile
-> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
-> Task :talkback:preparePhoneReleaseArtProfile
 > Task :braillebrltty:mergePhoneReleaseShaders
 > Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
 > Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
@@ -134,4 +104,34 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :generatePhoneReleaseResources
 > Task :talkback:generatePhoneReleaseRFile
 > Task :braillebrltty:mergePhoneReleaseResources
+> Task :materialflags:compilePhoneReleaseJavaWithJavac
+> Task :materialflags:bundleLibCompileToJarPhoneRelease
+> Task :mergePhoneReleaseResources
+> Task :materialflags:bundleLibRuntimeToDirPhoneRelease
+> Task :createPhoneReleaseCompatibleScreenManifests
+> Task :extractDeepLinksPhoneRelease
+> Task :processPhoneReleaseMainManifest
+> Task :processPhoneReleaseManifest
+> Task :processPhoneReleaseManifestForPackage
+> Task :braillebrltty:verifyPhoneReleaseResources
+> Task :materialflags:preparePhoneReleaseArtProfile
+> Task :utils:preparePhoneReleaseArtProfile
+> Task :materialflags:bundleLibRuntimeToJarPhoneRelease
+> Task :materialflags:mergePhoneReleaseShaders
+> Task :materialflags:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialflags:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialflags:mergePhoneReleaseAssets
+> Task :utils:mergePhoneReleaseShaders
+> Task :utils:compilePhoneReleaseShaders NO-SOURCE
+> Task :utils:generatePhoneReleaseAssets UP-TO-DATE
+> Task :utils:mergePhoneReleaseAssets
+> Task :materialflags:processPhoneReleaseJavaRes
+> Task :desugarPhoneReleaseFileDependencies
+> Task :mergePhoneReleaseStartupProfile
+> Task :utils:compilePhoneReleaseKotlin
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:55:39 'getter for scale: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:45 'getter for centerX: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:73 'getter for centerY: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:19:35 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
 ```

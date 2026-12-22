@@ -20,7 +20,6 @@ buildscript {
         google()
     }
     dependencies {
-        classpath "org.aspectj:aspectjtools:1.8.1"
         classpath "com.android.tools.build:gradle:$gradle_plugin_version"
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
@@ -82,6 +81,11 @@ android {
         wear {
             dimension "target"
             versionNameSuffix "-wear"
+        }
+    }
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "Masum-Screen-Reader-${variant.versionName}.apk"
         }
     }
 }

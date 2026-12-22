@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="talkback_title">Masum Screen Reader</string>
+    <string name="talkback_preferences_title">Masum Screen Reader সেটিংস</string>
+    <string name="talkback_service_summary">Masum Screen Reader দিয়ে আইটেমগুলো জোরে শুনুন</string>
+    <string name="talkback_service_state_on">Masum Screen Reader on</string>
+    <string name="talkback_service_state_off">Masum Screen Reader off</string>
+    <string name="talkback_state_on">Masum Screen Reader on</string>
+    <string name="talkback_state_off">Masum Screen Reader off</string>
+</resources>

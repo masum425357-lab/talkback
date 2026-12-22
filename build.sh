@@ -34,7 +34,7 @@ if ! gradle -version; then
   exit 1
 fi
 
-echo "#### Apply speech latency hotfix"
+echo "#### Apply speech latency and branding hotfix"
 python3 - <<'PY'
 from pathlib import Path
 p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/SpeechController.java')
@@ -49,6 +49,12 @@ p = Path('talkback/src/main/java/com/google/android/accessibility/talkback/event
 s = p.read_text()
 s = s.replace('int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 3000;', 'int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 300;')
 p.write_text(s)
+for p in Path('.').rglob('res/values*/strings*.xml'):
+    s = p.read_text(encoding='utf-8')
+    s = s.replace('TalkBack', 'Masum Screen Reader')
+    s = s.replace('Talkback', 'Masum Screen Reader')
+    s = s.replace('টকব্যাক', 'মাসুম স্ক্রিন রিডার')
+    p.write_text(s, encoding='utf-8')
 PY
 
 echo "#### gradle $GRADLE_DEBUG $GRADLE_STACKTRACE assemblePhoneRelease"

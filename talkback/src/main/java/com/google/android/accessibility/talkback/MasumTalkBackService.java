@@ -27,6 +27,8 @@ public class MasumTalkBackService extends TalkBackService {
     "phone_button_suspend_resume"
   };
 
+  private static volatile MasumTalkBackService instance;
+
   private boolean suspended;
   private int handledKeyCode = KeyEvent.KEYCODE_UNKNOWN;
   private boolean keyDelegateRegistered;
@@ -34,9 +36,18 @@ public class MasumTalkBackService extends TalkBackService {
   private final ServiceKeyEventListener phoneKeyDelegate =
       (event, eventId) -> handlePhoneButton(event);
 
+  public static MasumTalkBackService getInstance() {
+    return instance;
+  }
+
+  public boolean performExternalShortcut(String actionKey) {
+    return performShortcut(actionKey);
+  }
+
   @Override
   public void onServiceConnected() {
     super.onServiceConnected();
+    instance = this;
     registerPhoneButtonDelegate();
   }
 

@@ -47,6 +47,21 @@
 
         <service
             android:icon="@drawable/icon"
+            android:name="com.google.android.accessibility.talkback.MasumKeyFilterService"
+            android:exported="true"
+            android:label="Masum Key Shortcuts"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/masum_key_service" />
+        </service>
+
+        <service
+            android:icon="@drawable/icon"
             android:name="com.google.android.accessibility.talkback.ipc.IpcService"
             android:enabled="true"
             android:exported="false"

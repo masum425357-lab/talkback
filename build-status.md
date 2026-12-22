@@ -3,11 +3,11 @@
 | Field | Value |
 |---|---|
 | State | running |
-| Current step | gradle |
+| Current step | signing |
 | Commit | `686b7095a052cb81c9cb4ae05b82c7291ba5f4c4` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T21:25:43Z |
+| Updated (UTC) | 2026-12-22T21:25:48Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51173779142 |
 
 ## What is happening
-Gradle 8.13 is ready. Preparing signing key.
+Debug keystore is ready. Starting the release build.

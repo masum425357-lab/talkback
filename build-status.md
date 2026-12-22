@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `d3f94287325969e64216464fa23be0d76bf54323` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T05:49:25Z |
+| Updated (UTC) | 2026-12-22T05:49:52Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50984040073 |
 
 ## What is happening
@@ -14,15 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :brailleime:generatePhoneReleaseRFile
-> Task :generatePhoneReleaseBuildConfig
-> Task :javaPreCompilePhoneRelease
-> Task :braillecommon:writePhoneReleaseAarMetadata
-> Task :brailledisplay:writePhoneReleaseAarMetadata
-> Task :brailledisplayanalytics:writePhoneReleaseAarMetadata
-> Task :brailleime:writePhoneReleaseAarMetadata
-> Task :brailleimeanalytics:writePhoneReleaseAarMetadata
-> Task :brailleinterfaces:writePhoneReleaseAarMetadata
 > Task :brailletranslate:writePhoneReleaseAarMetadata
 > Task :materialpreferencecompose:writePhoneReleaseAarMetadata
 > Task :materialpreference:writePhoneReleaseAarMetadata
@@ -134,4 +125,13 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :mergePhoneReleaseStartupProfile
 > Task :utils:compilePhoneReleaseKotlin
 > Task :materialflags:compilePhoneReleaseJavaWithJavac
+
+> Task :utils:compilePhoneReleaseKotlin
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:55:39 'getter for scale: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:45 'getter for centerX: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:73 'getter for centerY: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:19:35 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
+
+> Task :mergePhoneReleaseResources
 ```

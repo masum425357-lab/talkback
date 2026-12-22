@@ -41,6 +41,14 @@ public class MasumTalkBackService extends TalkBackService {
   }
 
   @Override
+  public boolean onKeyEvent(KeyEvent event) {
+    if (handlePhoneButton(event)) {
+      return true;
+    }
+    return super.onKeyEvent(event);
+  }
+
+  @Override
   protected boolean onKeyEventInternal(KeyEvent event) {
     if (!keyDelegateRegistered) {
       registerPhoneButtonDelegate();

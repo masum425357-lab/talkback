@@ -59,6 +59,7 @@ android {
         release {
             signingConfig signingConfigs.lite
             minifyEnabled false
+            debuggable false
             shrinkResources false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
         }

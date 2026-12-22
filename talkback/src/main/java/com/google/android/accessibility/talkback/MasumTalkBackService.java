@@ -41,15 +41,13 @@ public class MasumTalkBackService extends TalkBackService {
   }
 
   @Override
-  public boolean onKeyEvent(KeyEvent event) {
-    if (handlePhoneButton(event)) {
-      return true;
-    }
-    return super.onKeyEvent(event);
-  }
-
-  @Override
   protected boolean onKeyEventInternal(KeyEvent event) {
+    Log.d(
+        TAG,
+        "onKeyEventInternal: "
+            + KeyEvent.keyCodeToString(event.getKeyCode())
+            + " action="
+            + event.getAction());
     if (!keyDelegateRegistered) {
       registerPhoneButtonDelegate();
     }
@@ -106,6 +104,7 @@ public class MasumTalkBackService extends TalkBackService {
 
     SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     if (!prefs.getBoolean(ENABLED_KEY, false)) {
+      Log.d(TAG, "Phone button shortcuts disabled");
       return false;
     }
 

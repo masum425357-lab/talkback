@@ -9,6 +9,9 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.Nullable;
 import androidx.preference.PreferenceManager;
+import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
+import com.google.android.accessibility.utils.ServiceKeyEventListener;
+import java.lang.reflect.Field;
 
 /** TalkBack service with physical phone-button shortcuts. */
 public class MasumTalkBackService extends TalkBackService {
@@ -25,9 +28,22 @@ public class MasumTalkBackService extends TalkBackService {
 
   private boolean suspended;
   private int handledKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+  private boolean keyDelegateRegistered;
+
+  private final ServiceKeyEventListener phoneKeyDelegate =
+      (event, eventId) -> handlePhoneButton(event);
 
   @Override
-  public boolean onKeyEvent(KeyEvent event) {
+  public void onServiceConnected() {
+    super.onServiceConnected();
+    registerPhoneButtonDelegate();
+  }
+
+  @Override
+  protected boolean onKeyEventInternal(KeyEvent event) {
+    if (!keyDelegateRegistered) {
+      registerPhoneButtonDelegate();
+    }
     try {
       if (handlePhoneButton(event)) {
         return true;
@@ -38,7 +54,27 @@ public class MasumTalkBackService extends TalkBackService {
           "Phone button shortcut failed for keyCode=" + event.getKeyCode(),
           error);
     }
-    return super.onKeyEvent(event);
+    return super.onKeyEventInternal(event);
+  }
+
+  private void registerPhoneButtonDelegate() {
+    try {
+      for (Field field : TalkBackService.class.getDeclaredFields()) {
+        if (KeyComboManager.class.isAssignableFrom(field.getType())) {
+          field.setAccessible(true);
+          KeyComboManager manager = (KeyComboManager) field.get(this);
+          if (manager != null) {
+            manager.setKeyEventDelegate(phoneKeyDelegate);
+            keyDelegateRegistered = true;
+            Log.i(TAG, "Phone button key delegate registered");
+            return;
+          }
+        }
+      }
+      Log.w(TAG, "KeyComboManager unavailable; using fallback key handling");
+    } catch (ReflectiveOperationException | RuntimeException error) {
+      Log.e(TAG, "Could not register phone button key delegate", error);
+    }
   }
 
   @Override

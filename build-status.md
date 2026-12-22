@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| State | succeeded |
-| Commit | `4cd6d5595414a3e1f27ddca2911f7737015c7360` |
-| APK | `./build/outputs/apk/phone/debug/talkback-phone-debug.apk` |
-| Release | v1.0.13 |
-| Updated (UTC) | 2026-12-21T23:51:58Z |
-| Run | https://github.com/masum425357-lab/talkback/actions/runs/50928503317 |
+| State | running |
+| Commit | `e346d7ce5d8dc88ab9bb14fbfdc6580dd2d7b210` |
+| Ref | `master` |
+| Trigger | push |
+| Updated (UTC) | 2026-12-22T00:09:00Z |
+| Run | https://github.com/masum425357-lab/talkback/actions/runs/50932073865 |

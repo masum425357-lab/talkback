@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `8cc5493ef2b090429edd7e1c8023fc9789b43202` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T13:56:30Z |
+| Updated (UTC) | 2026-12-22T13:56:58Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51074760596 |
 
 ## What is happening
@@ -14,16 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-
-> Task :materialpreferencecompose:processPhoneReleaseManifest
-package="com.google.android.accessibility.material.preference.compose" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.material.preference.compose" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
-/home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml:4:3-6:39 Warning:
-	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
-
-> Task :talkback:extractDeepLinksPhoneRelease
-
 > Task :talkback:processPhoneReleaseManifest
 package="com.google.android.accessibility.talkback" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
 Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
@@ -134,4 +124,14 @@ w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/and
 > Task :mergePhoneReleaseStartupProfile
 > Task :processPhoneReleaseResources
 > Task :materialflags:preparePhoneReleaseArtProfile
+
+> Task :utils:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :materialpreferencecompose:compilePhoneReleaseJavaWithJavac
+> Task :mergeExtDexPhoneRelease
+> Task :materialflags:bundleLibRuntimeToJarPhoneRelease
 ```

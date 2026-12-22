@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `3f60c29b9a33cb0533cca32510d938d459a5029f` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T10:45:11Z |
+| Updated (UTC) | 2026-12-22T10:45:38Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51036981942 |
 
 ## What is happening
@@ -14,17 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-Recommendation: remove package="com.google.android.accessibility.talkback" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
-
-> Task :braillebrltty:compilePhoneReleaseLibraryResources
-> Task :braillecommon:compilePhoneReleaseLibraryResources
-> Task :brailledisplay:compilePhoneReleaseLibraryResources
-> Task :brailledisplayanalytics:compilePhoneReleaseLibraryResources
-> Task :brailleime:compilePhoneReleaseLibraryResources
-> Task :utils:extractDeepLinksPhoneRelease
-> Task :utils:processPhoneReleaseManifest
-> Task :brailleimeanalytics:compilePhoneReleaseLibraryResources
-> Task :brailleinterfaces:compilePhoneReleaseLibraryResources
 > Task :brailletranslate:compilePhoneReleaseLibraryResources
 > Task :materialpreference:compilePhoneReleaseLibraryResources
 > Task :materialpreferencecompose:compilePhoneReleaseLibraryResources
@@ -134,4 +123,15 @@ w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/and
 > Task :desugarPhoneReleaseFileDependencies
 > Task :mergePhoneReleaseStartupProfile
 > Task :braillecommon:mergePhoneReleaseResources
+
+> Task :utils:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :materialpreferencecompose:bundleLibRuntimeToJarPhoneRelease
+> Task :materialpreferencecompose:processPhoneReleaseJavaRes
+> Task :processPhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
 ```

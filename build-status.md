@@ -2,40 +2,19 @@
 
 | Field | Value |
 |---|---|
-| State | running |
-| Current step | build.sh (live) |
+| State | succeeded |
+| Current step | completed |
 | Commit | `a61347d31f70836edb16be5a06cd950a62ef5da6` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T00:35:50Z |
+| Updated (UTC) | 2026-12-22T00:36:11Z |
+| APK | `./build/outputs/apk/phone/release/talkback-phone-release.apk` |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50935751214 |
 
 ## What is happening
-Gradle is still running. Latest log lines are shown below.
+APK built successfully. Uploading artifact and creating release.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreferencecompose:mergePhoneReleaseJavaResource
-> Task :materialflags:verifyPhoneReleaseResources
-> Task :materialflags:assemblePhoneRelease
-> Task :materialtheme:preBuild UP-TO-DATE
-> Task :materialtheme:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialpreferencecompose:syncPhoneReleaseLibJars
-> Task :materialtheme:mergePhoneReleaseJniLibFolders
-> Task :materialtheme:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialtheme:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialpreferencecompose:bundlePhoneReleaseAar
-> Task :materialtheme:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialtheme:generatePhoneReleaseResValues
-> Task :materialpreferencecompose:mapPhoneReleaseSourceSetPaths
-> Task :materialtheme:extractDeepLinksForAarPhoneRelease
-> Task :materialtheme:checkKotlinGradlePluginConfigurationErrors
-> Task :materialtheme:generatePhoneReleaseBuildConfig
-> Task :materialtheme:generatePhoneReleaseResources
-> Task :materialtheme:packagePhoneReleaseResources
-> Task :materialtheme:parsePhoneReleaseLocalResources
-> Task :materialtheme:generatePhoneReleaseRFile
-> Task :materialtheme:compilePhoneReleaseKotlin NO-SOURCE
-> Task :materialtheme:extractPhoneReleaseAnnotations
 > Task :materialtheme:mergePhoneReleaseShaders
 > Task :materialtheme:compilePhoneReleaseShaders NO-SOURCE
 > Task :materialtheme:generatePhoneReleaseAssets UP-TO-DATE
@@ -134,4 +113,26 @@ Warning: com.google.android.accessibility.talkback.preference.base.KeyboardShort
 > Task :talkback:verifyPhoneReleaseResources
 > Task :talkback:assemblePhoneRelease
 > Task :minifyPhoneReleaseWithR8
+> Task :compilePhoneReleaseArtProfile
+> Task :convertShrunkResourcesToBinaryPhoneRelease
+> Task :optimizePhoneReleaseResources
+> Task :packagePhoneRelease
+> Task :createPhoneReleaseApkListingFileRedirect
+> Task :assemblePhoneRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 14s
+517 actionable tasks: 517 executed
+
+#### find . -name *.apk
+./build/outputs/apk/phone/release/talkback-phone-release.apk
+
+#### Build took this many seconds: 256
 ```

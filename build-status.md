@@ -2,36 +2,19 @@
 
 | Field | Value |
 |---|---|
-| State | running |
-| Current step | build.sh (live) |
+| State | succeeded |
+| Current step | completed |
 | Commit | `571e8eeafbb309dea72d76e4520951ad5f30a40a` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T06:29:27Z |
+| Updated (UTC) | 2026-12-22T06:29:35Z |
+| APK | `./build/outputs/apk/phone/release/talkback-phone-release.apk` |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50989870901 |
 
 ## What is happening
-Gradle is still running. Latest log lines are shown below.
+APK built successfully. Uploading artifact and creating release.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreference:mergePhoneReleaseConsumerProguardFiles
-> Task :materialpreference:prepareLintJarForPublish
-> Task :materialpreference:mergePhoneReleaseJavaResource
-> Task :materialpreference:syncPhoneReleaseLibJars
-> Task :materialpreference:bundlePhoneReleaseAar
-> Task :materialpreference:mapPhoneReleaseSourceSetPaths
-> Task :materialpreferencecompose:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialpreferencecompose:extractDeepLinksForAarPhoneRelease
-> Task :materialpreferencecompose:extractPhoneReleaseAnnotations
-> Task :materialpreferencecompose:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialpreferencecompose:mergePhoneReleaseConsumerProguardFiles
-> Task :materialpreferencecompose:prepareLintJarForPublish
-> Task :materialpreferencecompose:mergePhoneReleaseJavaResource
-> Task :materialpreferencecompose:syncPhoneReleaseLibJars
-> Task :materialpreferencecompose:bundlePhoneReleaseAar
-> Task :materialpreferencecompose:mapPhoneReleaseSourceSetPaths
-> Task :materialtheme:preBuild UP-TO-DATE
 > Task :materialtheme:prePhoneReleaseBuild UP-TO-DATE
 > Task :materialtheme:mergePhoneReleaseJniLibFolders
 > Task :materialtheme:mergePhoneReleaseNativeLibs NO-SOURCE
@@ -134,4 +117,22 @@ Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPattern
 > Task :talkback:mergePhoneReleaseResources
 > Task :talkback:syncPhoneReleaseLibJars
 > Task :talkback:bundlePhoneReleaseAar
+> Task :talkback:verifyPhoneReleaseResources
+> Task :talkback:assemblePhoneRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 58s
+522 actionable tasks: 522 executed
+
+#### find . -name *.apk
+./build/outputs/apk/phone/release/talkback-phone-release.apk
+
+#### Build took this many seconds: 301
 ```

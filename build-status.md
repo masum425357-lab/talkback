@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `0ca5e9fa9c60c4bbcf8f72291aca9640dd14ad63` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T10:13:31Z |
+| Updated (UTC) | 2026-12-22T10:13:58Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51030701166 |
 
 ## What is happening
@@ -14,34 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-C/C++:             ^~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:69:31: note: expanded from macro 'SERIAL_DEFAULT_PARITY'
-C/C++: #define SERIAL_DEFAULT_PARITY SERIAL_PARITY_NONE
-C/C++:                               ^~~~~~~~~~~~~~~~~~
-C/C++: 3 warnings generated.
-
-> Task :brailletranslate:compilePhoneReleaseLibraryResources
-> Task :materialpreference:compilePhoneReleaseLibraryResources
-> Task :materialpreferencecompose:compilePhoneReleaseLibraryResources
-> Task :braillebrltty:prePhoneReleaseBuild
-> Task :braillebrltty:mergePhoneReleaseJniLibFolders
-> Task :braillebrltty:mergePhoneReleaseNativeLibs
-> Task :braillebrltty:copyPhoneReleaseJniLibsProjectOnly
-> Task :talkback:compilePhoneReleaseLibraryResources
-> Task :braillebrltty:generatePhoneReleaseBuildConfig
-> Task :braillebrltty:generatePhoneReleaseResValues
-> Task :braillebrltty:generatePhoneReleaseResources
-> Task :braillebrltty:packagePhoneReleaseResources
-> Task :braillebrltty:parsePhoneReleaseLocalResources
-> Task :braillebrltty:generatePhoneReleaseRFile
-> Task :braillebrltty:javaPreCompilePhoneRelease
-> Task :mergePhoneReleaseNativeLibs
-
-> Task :stripPhoneReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbrlttywrap.so, libc++_shared.so, liblouis.so, liblouiswrap.so. Run with --info option to learn more.
-
-> Task :extractPhoneReleaseNativeSymbolTables
-> Task :brailledisplay:generatePhoneReleaseRFile
 > Task :mergePhoneReleaseNativeDebugMetadata NO-SOURCE
 > Task :braillebrltty:writePhoneReleaseAarMetadata
 > Task :mapPhoneReleaseSourceSetPaths
@@ -134,4 +106,32 @@ Recommendation: remove package="com.google.android.accessibility.braille.brltty"
 > Task :braillebrltty:extractDeepLinksForAarPhoneRelease
 > Task :braillebrltty:prepareLintJarForPublish
 > Task :braillebrltty:mapPhoneReleaseSourceSetPaths
+> Task :braillebrltty:mergePhoneReleaseResources
+
+> Task :utils:compilePhoneReleaseKotlin
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:55:39 'getter for scale: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:45 'getter for centerX: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:73 'getter for centerY: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:19:35 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
+
+> Task :materialpreferencecompose:compilePhoneReleaseKotlin
+> Task :materialpreferencecompose:compilePhoneReleaseJavaWithJavac
+> Task :materialpreferencecompose:bundleLibCompileToJarPhoneRelease
+> Task :materialpreferencecompose:bundleLibRuntimeToDirPhoneRelease
+> Task :checkPhoneReleaseAarMetadata
+> Task :processPhoneReleaseMainManifest
+> Task :processPhoneReleaseManifest
+> Task :processPhoneReleaseManifestForPackage
+> Task :desugarPhoneReleaseFileDependencies
+> Task :mergePhoneReleaseStartupProfile
+> Task :braillebrltty:verifyPhoneReleaseResources
+
+> Task :utils:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :mergePhoneReleaseResources
 ```

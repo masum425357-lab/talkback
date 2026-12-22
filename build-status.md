@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `9f742cdc0f6de543501740926a8eddb723d7f117` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T22:07:35Z |
+| Updated (UTC) | 2026-12-22T22:08:02Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51181514053 |
 
 ## What is happening
@@ -14,8 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-
-> Task :talkback:compilePhoneReleaseKotlin
 w: file:///home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/actor/gemini/ui/ImageQnAChatController.kt:55:39 Enum argument can be null in Java, but exhaustive when contains no null branch
 
 > Task :talkback:compilePhoneReleaseJavaWithJavac
@@ -134,4 +132,6 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :talkback:bundleLibCompileToJarPhoneRelease
 > Task :desugarPhoneReleaseFileDependencies
 > Task :mergePhoneReleaseStartupProfile
+> Task :processPhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
 ```

@@ -77,10 +77,27 @@ for p in files:
     p.write_text(s, encoding='utf-8')
 PY
 
-echo "#### gradle $GRADLE_DEBUG $GRADLE_STACKTRACE assemblePhoneRelease"
-gradle ${GRADLE_DEBUG} ${GRADLE_STACKTRACE} assemblePhoneRelease
-BUILD_EXIT_CODE=$?
-echo
+GRADLE_HTTP_OPTS="-Dorg.gradle.internal.http.connectionTimeout=60000 -Dorg.gradle.internal.http.socketTimeout=60000"
+GRADLE_RETRY_DELAYS=(30 60 120 180)
+MAX_ATTEMPTS=5
+BUILD_EXIT_CODE=1
+
+for ((attempt = 1; attempt <= MAX_ATTEMPTS; attempt++)); do
+  echo "#### gradle ${GRADLE_DEBUG} ${GRADLE_STACKTRACE} assemblePhoneRelease (attempt ${attempt}/${MAX_ATTEMPTS})"
+  gradle ${GRADLE_DEBUG} ${GRADLE_STACKTRACE} ${GRADLE_HTTP_OPTS} --max-workers=2 assemblePhoneRelease
+  BUILD_EXIT_CODE=$?
+  echo
+
+  if [[ $BUILD_EXIT_CODE -eq 0 ]]; then
+    break
+  fi
+
+  if [[ $attempt -lt $MAX_ATTEMPTS ]]; then
+    delay=${GRADLE_RETRY_DELAYS[$((attempt - 1))]}
+    echo "#### Gradle failed with exit code ${BUILD_EXIT_CODE}; retrying in ${delay}s"
+    sleep "$delay"
+  fi
+done
 
 if [[ $BUILD_EXIT_CODE -eq 0 ]]; then
   echo "#### find . -name *.apk"

@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `4bff7502f3e9cf506a4888db6126af6a7265c040` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T22:21:13Z |
+| Updated (UTC) | 2026-12-22T22:21:41Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51184422656 |
 
 ## What is happening
@@ -14,22 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-
-> Task :talkback:compilePhoneReleaseKotlin
-w: file:///home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/actor/gemini/ui/ImageQnAChatController.kt:55:39 Enum argument can be null in Java, but exhaustive when contains no null branch
-
-> Task :talkback:compilePhoneReleaseJavaWithJavac
-/home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
-    public abstract byte[] imageBytes();
-                           ^
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-1 warning
-
-> Task :talkback:bundleLibRuntimeToDirPhoneRelease
-> Task :mergePhoneReleaseResources
-> Task :createPhoneReleaseCompatibleScreenManifests
-> Task :extractDeepLinksPhoneRelease
 > Task :braillebrltty:extractDeepLinksPhoneRelease
 
 > Task :braillebrltty:processPhoneReleaseManifest
@@ -134,4 +118,20 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :talkback:bundleLibCompileToJarPhoneRelease
 > Task :desugarPhoneReleaseFileDependencies
 > Task :mergePhoneReleaseStartupProfile
+> Task :processPhoneReleaseResources
+> Task :braillebrltty:preparePhoneReleaseArtProfile
+> Task :braillecommon:preparePhoneReleaseArtProfile
+> Task :brailledisplay:preparePhoneReleaseArtProfile
+> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
+> Task :brailleime:preparePhoneReleaseArtProfile
+> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
+> Task :brailleinterfaces:preparePhoneReleaseArtProfile
+> Task :brailletranslate:preparePhoneReleaseArtProfile
+> Task :materialflags:preparePhoneReleaseArtProfile
+> Task :materialpreference:preparePhoneReleaseArtProfile
+> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
+> Task :talkback:preparePhoneReleaseArtProfile
+> Task :utils:preparePhoneReleaseArtProfile
+> Task :talkback:bundleLibRuntimeToJarPhoneRelease
+> Task :compilePhoneReleaseJavaWithJavac
 ```

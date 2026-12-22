@@ -23,6 +23,9 @@ jobs:
         id: checkout
         uses: actions/checkout@v4
 
+      - name: Apply forced Bengali TTS override
+        run: python3 ci/force_bengali_tts.py
+
       - name: Split TTS source for inspection
         if: github.ref == 'refs/heads/master'
         continue-on-error: true

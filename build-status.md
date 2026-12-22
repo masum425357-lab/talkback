@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `1b5bb6d4a81baec4a912938ceab1109f69e8915c` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T10:27:07Z |
+| Updated (UTC) | 2026-12-22T10:27:35Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51033320355 |
 
 ## What is happening
@@ -14,9 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreference:preparePhoneReleaseArtProfile
-> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
-> Task :talkback:preparePhoneReleaseArtProfile
 > Task :utils:preparePhoneReleaseArtProfile
 > Task :materialflags:bundleLibRuntimeToJarPhoneRelease
 > Task :braillebrltty:mergePhoneReleaseShaders
@@ -134,4 +131,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :braillecommon:compilePhoneReleaseJavaWithJavac
 Note: /home/runner/work/talkback/talkback/braille/common/src/phone/java/com/google/android/accessibility/braille/common/FeedbackManager.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processPhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
 ```

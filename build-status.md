@@ -2,36 +2,19 @@
 
 | Field | Value |
 |---|---|
-| State | running |
-| Current step | build.sh (live) |
+| State | succeeded |
+| Current step | completed |
 | Commit | `96870e1b73c6d33aa10595f3abe1cf4dc74e1c82` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T20:13:05Z |
+| Updated (UTC) | 2026-12-22T20:13:07Z |
+| APK | `./build/outputs/apk/phone/release/Masum-Screen-Reader-TfPu_release_16_2-2026_12_22_2008.apk` |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51157542761 |
 
 ## What is happening
-Gradle is still running. Latest log lines are shown below.
+APK built successfully. Uploading artifact and creating release.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialflags:mergePhoneReleaseResources
-> Task :brailletranslate:mergePhoneReleaseResources
-> Task :materialflags:verifyPhoneReleaseResources
-> Task :materialflags:assemblePhoneRelease
-> Task :materialpreference:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialpreference:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialpreference:extractDeepLinksForAarPhoneRelease
-> Task :materialpreference:extractPhoneReleaseAnnotations
-> Task :materialpreference:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialpreference:mergePhoneReleaseConsumerProguardFiles
-> Task :materialpreference:prepareLintJarForPublish
-> Task :materialpreference:mergePhoneReleaseJavaResource
-> Task :materialpreference:syncPhoneReleaseLibJars
-> Task :materialpreference:bundlePhoneReleaseAar
-> Task :materialpreference:mapPhoneReleaseSourceSetPaths
-> Task :brailletranslate:verifyPhoneReleaseResources
-> Task :brailletranslate:assemblePhoneRelease
-> Task :materialpreferencecompose:stripPhoneReleaseDebugSymbols NO-SOURCE
 > Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectAndLocalJars
 > Task :materialpreferencecompose:extractDeepLinksForAarPhoneRelease
 > Task :materialpreferencecompose:extractPhoneReleaseAnnotations
@@ -134,4 +117,22 @@ Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPattern
 > Task :talkback:mergePhoneReleaseResources
 > Task :talkback:syncPhoneReleaseLibJars
 > Task :talkback:bundlePhoneReleaseAar
+> Task :talkback:verifyPhoneReleaseResources
+> Task :talkback:assemblePhoneRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 55s
+522 actionable tasks: 522 executed
+
+#### find . -name *.apk
+./build/outputs/apk/phone/release/Masum-Screen-Reader-TfPu_release_16_2-2026_12_22_2008.apk
+
+#### Build took this many seconds: 296
 ```

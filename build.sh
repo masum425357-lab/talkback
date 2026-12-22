@@ -60,6 +60,42 @@ s = s.replace('public static final long DELAY_SELECTED_AFTER_FOCUS = 200;', 'pub
 s = s.replace('public static final long EVENT_PROCESSING_DELAY = 150;', 'public static final long EVENT_PROCESSING_DELAY = 16;')
 p.write_text(s, encoding='utf-8')
 
+# Forced Bengali TTS: add the switch next to Text-to-speech settings.
+p = Path('talkback/src/main/res/xml/preferences.xml')
+s = p.read_text(encoding='utf-8')
+switch_xml = '''
+    <com.google.android.accessibility.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
+        android:key="masum_force_bangla_tts"
+        android:title="সব সময় নির্বাচিত ভাষা ব্যবহার করুন"
+        android:summary="ইংরেজিসহ সব লেখা বাংলা উচ্চারণে পড়বে" />'''
+anchor = '''android:key="@string/pref_tts_settings_key"
+        android:title="@string/tts_preferences_title" />'''
+if 'masum_force_bangla_tts' not in s:
+    s = s.replace(anchor, anchor + switch_xml, 1)
+p.write_text(s, encoding='utf-8')
+
+# Forced Bengali TTS: override the locale for every utterance while the switch is on.
+p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/FailoverTextToSpeech.java')
+s = p.read_text(encoding='utf-8')
+if 'isMasumForceBanglaTtsEnabled' not in s:
+    helper = '''
+  private boolean isMasumForceBanglaTtsEnabled() {
+    return com.google.android.accessibility.utils.SharedPreferencesUtils
+        .getSharedPreferences(context)
+        .getBoolean("masum_force_bangla_tts", false);
+  }
+'''
+    s = s.replace('public class FailoverTextToSpeech {', 'public class FailoverTextToSpeech {' + helper, 1)
+    anchor = 'float effectivePitch = (pitch * defaultPitch);'
+    override = '''if (isMasumForceBanglaTtsEnabled()) {
+      locale = new Locale("bn", "BD");
+    }
+
+    float effectivePitch = (pitch * defaultPitch);'''
+    s = s.replace(anchor, override, 1)
+p.write_text(s, encoding='utf-8')
+
 # Explicitly harden the release variant as non-debuggable.
 p = Path('build.gradle')
 s = p.read_text(encoding='utf-8')

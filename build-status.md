@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `2b3bb3ef8611f13be244eab32ddea1df46ce0d6b` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T21:58:01Z |
+| Updated (UTC) | 2026-12-22T21:58:29Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51179522014 |
 
 ## What is happening
@@ -14,17 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :generatePhoneReleaseResources
-
-> Task :talkback:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-1 warning
-
-> Task :talkback:bundleLibRuntimeToDirPhoneRelease
-> Task :talkback:writePhoneReleaseAarMetadata
-> Task :checkPhoneReleaseAarMetadata
-> Task :createPhoneReleaseCompatibleScreenManifests
 > Task :extractDeepLinksPhoneRelease
 > Task :braillebrltty:extractDeepLinksPhoneRelease
 
@@ -134,4 +123,15 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :braillecommon:preparePhoneReleaseArtProfile
 > Task :brailledisplay:preparePhoneReleaseArtProfile
 > Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
+> Task :brailleime:preparePhoneReleaseArtProfile
+> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
+> Task :brailleinterfaces:preparePhoneReleaseArtProfile
+> Task :brailletranslate:preparePhoneReleaseArtProfile
+> Task :materialflags:preparePhoneReleaseArtProfile
+> Task :materialpreference:preparePhoneReleaseArtProfile
+> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
+> Task :talkback:preparePhoneReleaseArtProfile
+> Task :utils:preparePhoneReleaseArtProfile
+> Task :talkback:bundleLibRuntimeToJarPhoneRelease
+> Task :processPhoneReleaseResources
 ```

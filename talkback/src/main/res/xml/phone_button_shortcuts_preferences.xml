@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <androidx.preference.SwitchPreferenceCompat
+      android:key="phone_button_shortcuts_enabled"
+      android:defaultValue="false"
+      android:title="Enable Phone button shortcuts"
+      android:summary="Off by default. Turn on after assigning buttons." />
+  <Preference android:key="phone_button_next" android:title="Next item" android:summary="Not assigned" />
+  <Preference android:key="phone_button_previous" android:title="Previous item" android:summary="Not assigned" />
+  <Preference android:key="phone_button_scroll_down" android:title="Scroll down" android:summary="Not assigned" />
+  <Preference android:key="phone_button_scroll_forward" android:title="Scroll forward" android:summary="Not assigned" />
+  <Preference android:key="phone_button_activate" android:title="Activate focused item" android:summary="Not assigned" />
+  <Preference android:key="phone_button_suspend_resume" android:title="Suspend / resume screen reader" android:summary="Not assigned" />
+</PreferenceScreen>

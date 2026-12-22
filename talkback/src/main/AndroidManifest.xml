@@ -28,7 +28,7 @@
 
         <service
             android:icon="@drawable/icon"
-            android:name="com.google.android.accessibility.talkback.TalkBackService"
+            android:name="com.google.android.accessibility.talkback.MasumTalkBackService"
             android:exported="true"
             android:label="Masum Screen Reader"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"

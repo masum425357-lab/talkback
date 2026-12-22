@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `a61347d31f70836edb16be5a06cd950a62ef5da6` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T00:32:41Z |
+| Updated (UTC) | 2026-12-22T00:33:08Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50935751214 |
 
 ## What is happening
@@ -14,34 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-pwd: /home/runner/work/talkback/talkback
-ls
-LICENSE
-NOTICE
-README.md
-braille
-build-status.md
-build.gradle
-build.log
-build.sh
-ci
-gradle.properties
-material
-proguard
-settings.gradle
-shared.gradle
-src
-talkback
-uiunderstanding
-utils
-version.gradle
-#### GRADLE_DEBUG: 
-#### GRADLE_STACKTRACE: 
-#### ANDROID_SDK: /usr/local/lib/android/sdk
-
-#### Write local.properties file
-#### Content of local.properties
-sdk.dir=/usr/local/lib/android/sdk
 
 openjdk version "17.0.21.1" 2026-11-17
 OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
@@ -81,4 +53,85 @@ WARNING: The option setting 'android.jetifier.ignorelist=proguard.jar' is experi
 Checking the license for package NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/licenses
 License for package NDK (Side by side) 21.4.7075529 accepted.
 Preparing "Install NDK (Side by side) 21.4.7075529 v.21.4.7075529".
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" ready.
+Installing NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/ndk/21.4.7075529
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" complete.
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" finished.
+
+> Task :braillecommon:preBuild UP-TO-DATE
+> Task :preBuild UP-TO-DATE
+> Task :braillecommon:prePhoneReleaseBuild UP-TO-DATE
+> Task :prePhoneReleaseBuild UP-TO-DATE
+> Task :braillecommon:mergePhoneReleaseJniLibFolders
+> Task :braillebrltty:createBrlttyKeyTablesZip
+> Task :braillebrltty:preBuild
+> Task :braillebrltty:preWearReleaseBuild
+> Task :mergePhoneReleaseJniLibFolders
+> Task :brailledisplay:preBuild UP-TO-DATE
+> Task :brailledisplay:prePhoneReleaseBuild UP-TO-DATE
+> Task :braillecommon:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailledisplay:mergePhoneReleaseJniLibFolders
+> Task :brailledisplay:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :braillecommon:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailledisplay:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailledisplayanalytics:preBuild UP-TO-DATE
+> Task :brailledisplayanalytics:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailleime:preBuild UP-TO-DATE
+> Task :brailleime:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailleime:mergePhoneReleaseJniLibFolders
+> Task :brailledisplayanalytics:mergePhoneReleaseJniLibFolders
+> Task :brailledisplayanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailleime:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailledisplayanalytics:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailleimeanalytics:preBuild UP-TO-DATE
+> Task :brailleime:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailleinterfaces:preBuild UP-TO-DATE
+> Task :brailleimeanalytics:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailleinterfaces:prePhoneReleaseBuild UP-TO-DATE
+> Task :brailleinterfaces:mergePhoneReleaseJniLibFolders
+> Task :brailleimeanalytics:mergePhoneReleaseJniLibFolders
+> Task :brailleimeanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailleinterfaces:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :brailleimeanalytics:copyPhoneReleaseJniLibsProjectOnly
+> Task :brailleinterfaces:copyPhoneReleaseJniLibsProjectOnly
+> Task :materialflags:preBuild UP-TO-DATE
+> Task :materialflags:prePhoneReleaseBuild UP-TO-DATE
+> Task :materialflags:mergePhoneReleaseJniLibFolders
+> Task :materialflags:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :materialflags:copyPhoneReleaseJniLibsProjectOnly
+> Task :materialpreference:preBuild UP-TO-DATE
+> Task :materialpreference:prePhoneReleaseBuild UP-TO-DATE
+> Task :materialpreference:mergePhoneReleaseJniLibFolders
+> Task :materialpreference:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :materialpreference:copyPhoneReleaseJniLibsProjectOnly
+> Task :materialpreferencecompose:preBuild UP-TO-DATE
+> Task :materialpreferencecompose:prePhoneReleaseBuild UP-TO-DATE
+> Task :materialpreferencecompose:mergePhoneReleaseJniLibFolders
+> Task :materialpreferencecompose:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectOnly
+> Task :talkback:preBuild UP-TO-DATE
+> Task :talkback:prePhoneReleaseBuild UP-TO-DATE
+> Task :talkback:mergePhoneReleaseJniLibFolders
+> Task :talkback:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :talkback:copyPhoneReleaseJniLibsProjectOnly
+> Task :utils:preBuild UP-TO-DATE
+> Task :utils:prePhoneReleaseBuild UP-TO-DATE
+> Task :utils:mergePhoneReleaseJniLibFolders
+> Task :utils:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :utils:copyPhoneReleaseJniLibsProjectOnly
+> Task :braillecommon:generatePhoneReleaseResValues
+> Task :braillecommon:generatePhoneReleaseResources
+> Task :brailletranslate:createTranslationTablesZip
+> Task :brailletranslate:preBuild
+> Task :brailletranslate:preWearReleaseBuild
+> Task :brailletranslate:configureNdkBuildRelease[arm64-v8a]
+> Task :braillebrltty:configureNdkBuildRelease[arm64-v8a]
+> Task :proguard:compileJava
+> Task :proguard:processResources NO-SOURCE
+> Task :proguard:classes
+> Task :proguard:jar
+> Task :braillecommon:packagePhoneReleaseResources
+> Task :brailleinterfaces:generatePhoneReleaseResValues
+> Task :brailleinterfaces:generatePhoneReleaseResources
+> Task :brailleinterfaces:packagePhoneReleaseResources
 ```

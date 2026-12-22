@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `a61347d31f70836edb16be5a06cd950a62ef5da6` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T00:34:29Z |
+| Updated (UTC) | 2026-12-22T00:34:56Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50935751214 |
 
 ## What is happening
@@ -14,124 +14,124 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :utils:exportPhoneReleaseConsumerProguardFiles
-> Task :brailleinterfaces:bundleLibRuntimeToJarPhoneRelease
-> Task :materialpreference:bundleLibRuntimeToJarPhoneRelease
-> Task :brailletranslate:compilePhoneReleaseJavaWithJavac
-> Task :brailletranslate:bundleLibCompileToJarPhoneRelease
-> Task :brailledisplayanalytics:verifyPhoneReleaseResources
-> Task :brailleinterfaces:processPhoneReleaseJavaRes
-> Task :utils:bundleLibRuntimeToJarPhoneRelease
-> Task :brailletranslate:mergePhoneReleaseGeneratedProguardFiles
-> Task :brailletranslate:exportPhoneReleaseConsumerProguardFiles
-> Task :materialpreference:processPhoneReleaseJavaRes
-> Task :brailletranslate:bundleLibRuntimeToJarPhoneRelease
-> Task :brailletranslate:processPhoneReleaseJavaRes
-> Task :utils:processPhoneReleaseJavaRes
-> Task :brailleinterfaces:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :brailleinterfaces:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :brailleinterfaces:extractDeepLinksForAarPhoneRelease
+> Task :materialpreferencecompose:prepareLintJarForPublish
+> Task :materialpreferencecompose:mergePhoneReleaseJavaResource
+> Task :materialflags:verifyPhoneReleaseResources
+> Task :materialflags:assemblePhoneRelease
+> Task :materialtheme:preBuild UP-TO-DATE
+> Task :materialtheme:prePhoneReleaseBuild UP-TO-DATE
+> Task :materialpreferencecompose:syncPhoneReleaseLibJars
+> Task :materialtheme:mergePhoneReleaseJniLibFolders
+> Task :materialtheme:mergePhoneReleaseNativeLibs NO-SOURCE
+> Task :materialtheme:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :materialpreferencecompose:bundlePhoneReleaseAar
+> Task :materialtheme:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :materialtheme:generatePhoneReleaseResValues
+> Task :materialpreferencecompose:mapPhoneReleaseSourceSetPaths
+> Task :materialtheme:extractDeepLinksForAarPhoneRelease
+> Task :materialtheme:checkKotlinGradlePluginConfigurationErrors
+> Task :materialtheme:generatePhoneReleaseBuildConfig
+> Task :materialtheme:generatePhoneReleaseResources
+> Task :materialtheme:packagePhoneReleaseResources
+> Task :materialtheme:parsePhoneReleaseLocalResources
+> Task :materialtheme:generatePhoneReleaseRFile
+> Task :materialtheme:compilePhoneReleaseKotlin NO-SOURCE
+> Task :materialtheme:extractPhoneReleaseAnnotations
+> Task :materialtheme:mergePhoneReleaseShaders
+> Task :materialtheme:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialtheme:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialtheme:mergePhoneReleaseAssets
+> Task :materialtheme:javaPreCompilePhoneRelease
+> Task :materialpreference:verifyPhoneReleaseResources
+> Task :materialpreference:assemblePhoneRelease
+> Task :brailledisplay:compilePhoneReleaseLibraryResources
+> Task :materialpreferencecompose:mergePhoneReleaseResources
+> Task :brailleime:compilePhoneReleaseLibraryResources
+> Task :materialtheme:compilePhoneReleaseJavaWithJavac
+> Task :materialtheme:mergePhoneReleaseGeneratedProguardFiles
+> Task :materialtheme:mergePhoneReleaseConsumerProguardFiles
 
-> Task :braillecommon:compilePhoneReleaseJavaWithJavac
-Note: /home/runner/work/talkback/talkback/braille/common/src/phone/java/com/google/android/accessibility/braille/common/FeedbackManager.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :braillecommon:bundleLibCompileToJarPhoneRelease
-> Task :brailleimeanalytics:verifyPhoneReleaseResources
-> Task :brailledisplayanalytics:compilePhoneReleaseJavaWithJavac
-> Task :brailledisplayanalytics:bundleLibCompileToJarPhoneRelease
-> Task :brailleime:verifyPhoneReleaseResources
-
-> Task :braillebrltty:compilePhoneReleaseJavaWithJavac
-Note: /home/runner/work/talkback/talkback/braille/brltty/src/phone/java/com/google/android/accessibility/braille/brltty/BluetoothConnection.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :brailledisplayanalytics:mergePhoneReleaseGeneratedProguardFiles
-> Task :brailledisplayanalytics:exportPhoneReleaseConsumerProguardFiles
-> Task :braillecommon:mergePhoneReleaseGeneratedProguardFiles
-> Task :braillebrltty:mergePhoneReleaseGeneratedProguardFiles
-> Task :braillebrltty:bundleLibCompileToJarPhoneRelease
-> Task :braillebrltty:exportPhoneReleaseConsumerProguardFiles
-> Task :braillecommon:exportPhoneReleaseConsumerProguardFiles
-> Task :braillebrltty:bundleLibRuntimeToJarPhoneRelease
-> Task :braillecommon:bundleLibRuntimeToJarPhoneRelease
-> Task :brailledisplayanalytics:bundleLibRuntimeToJarPhoneRelease
-> Task :braillebrltty:processPhoneReleaseJavaRes
-> Task :braillecommon:processPhoneReleaseJavaRes
-> Task :brailledisplayanalytics:processPhoneReleaseJavaRes
-> Task :brailleimeanalytics:compilePhoneReleaseJavaWithJavac
-> Task :brailleimeanalytics:bundleLibCompileToJarPhoneRelease
-
-> Task :brailledisplay:compilePhoneReleaseJavaWithJavac
+> Task :talkback:compilePhoneReleaseJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
+1 warning
 
-> Task :brailledisplay:bundleLibCompileToJarPhoneRelease
-> Task :brailledisplay:mergePhoneReleaseGeneratedProguardFiles
-> Task :brailledisplay:exportPhoneReleaseConsumerProguardFiles
-> Task :brailleimeanalytics:mergePhoneReleaseGeneratedProguardFiles
-> Task :brailleimeanalytics:exportPhoneReleaseConsumerProguardFiles
-> Task :brailledisplay:bundleLibRuntimeToJarPhoneRelease
-> Task :brailleimeanalytics:bundleLibRuntimeToJarPhoneRelease
-> Task :brailledisplay:processPhoneReleaseJavaRes
-> Task :brailleimeanalytics:processPhoneReleaseJavaRes
+> Task :materialtheme:prepareLintJarForPublish
+> Task :materialpreference:compilePhoneReleaseLibraryResources
+> Task :utils:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :materialtheme:preparePhoneReleaseArtProfile
+> Task :utils:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :utils:extractDeepLinksForAarPhoneRelease
 
-> Task :brailleime:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+> Task :materialtheme:processPhoneReleaseManifest
+package="com.google.android.accessibility.material.theme" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/theme/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.theme" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/theme/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/theme/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
 
-> Task :brailleime:bundleLibCompileToJarPhoneRelease
-> Task :brailleinterfaces:extractPhoneReleaseAnnotations
-> Task :brailleime:mergePhoneReleaseGeneratedProguardFiles
-> Task :braillebrltty:extractPhoneReleaseAnnotations
-> Task :braillecommon:extractPhoneReleaseAnnotations
-> Task :braillebrltty:mergePhoneReleaseConsumerProguardFiles
-> Task :braillecommon:mergePhoneReleaseConsumerProguardFiles
-> Task :brailleime:exportPhoneReleaseConsumerProguardFiles
-> Task :brailleime:bundleLibRuntimeToJarPhoneRelease
-> Task :brailleime:processPhoneReleaseJavaRes
-> Task :brailledisplay:extractPhoneReleaseAnnotations
-> Task :brailledisplay:mergePhoneReleaseConsumerProguardFiles
-> Task :braillecommon:mergePhoneReleaseJavaResource
-> Task :braillebrltty:mergePhoneReleaseJavaResource
-> Task :brailledisplay:mergePhoneReleaseJavaResource
-> Task :braillebrltty:syncPhoneReleaseLibJars
-> Task :braillecommon:syncPhoneReleaseLibJars
-> Task :braillebrltty:bundlePhoneReleaseAar
-> Task :braillebrltty:assemblePhoneRelease
-> Task :brailledisplayanalytics:extractPhoneReleaseAnnotations
-> Task :brailledisplayanalytics:mergePhoneReleaseConsumerProguardFiles
-> Task :brailledisplayanalytics:mergePhoneReleaseJavaResource
-> Task :brailledisplay:syncPhoneReleaseLibJars
-> Task :braillecommon:bundlePhoneReleaseAar
-> Task :braillecommon:assemblePhoneRelease
-> Task :brailledisplayanalytics:syncPhoneReleaseLibJars
-> Task :brailledisplayanalytics:bundlePhoneReleaseAar
-> Task :brailledisplayanalytics:assemblePhoneRelease
-> Task :brailleime:mergePhoneReleaseConsumerProguardFiles
-> Task :brailleime:mergePhoneReleaseJavaResource
-> Task :brailleimeanalytics:extractPhoneReleaseAnnotations
-> Task :brailleimeanalytics:mergePhoneReleaseConsumerProguardFiles
-> Task :brailleimeanalytics:mergePhoneReleaseJavaResource
-> Task :brailleimeanalytics:syncPhoneReleaseLibJars
-> Task :brailleimeanalytics:bundlePhoneReleaseAar
-> Task :brailleimeanalytics:assemblePhoneRelease
-> Task :brailleinterfaces:mergePhoneReleaseConsumerProguardFiles
-> Task :brailleinterfaces:prepareLintJarForPublish
-> Task :brailleinterfaces:mergePhoneReleaseJavaResource
-> Task :brailledisplay:bundlePhoneReleaseAar
-> Task :brailledisplay:assemblePhoneRelease
-> Task :brailleinterfaces:syncPhoneReleaseLibJars
-> Task :brailleinterfaces:bundlePhoneReleaseAar
-> Task :brailletranslate:stripPhoneReleaseDebugSymbols
-> Task :brailletranslate:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :brailletranslate:extractDeepLinksForAarPhoneRelease
-> Task :brailleinterfaces:mapPhoneReleaseSourceSetPaths
-> Task :brailletranslate:extractPhoneReleaseAnnotations
-> Task :brailletranslate:mergePhoneReleaseConsumerProguardFiles
-> Task :brailletranslate:prepareLintJarForPublish
-> Task :brailletranslate:mergePhoneReleaseJavaResource
-> Task :brailletranslate:syncPhoneReleaseLibJars
-> Task :brailletranslate:bundlePhoneReleaseAar
-> Task :brailletranslate:mapPhoneReleaseSourceSetPaths
+> Task :materialtheme:processPhoneReleaseJavaRes
+> Task :materialtheme:mergePhoneReleaseJavaResource
+> Task :materialtheme:syncPhoneReleaseLibJars
+> Task :materialtheme:writePhoneReleaseAarMetadata
+> Task :materialtheme:bundlePhoneReleaseAar
+> Task :materialtheme:mapPhoneReleaseSourceSetPaths
+> Task :materialpreferencecompose:verifyPhoneReleaseResources
+> Task :materialpreferencecompose:assemblePhoneRelease
+> Task :utils:mergePhoneReleaseConsumerProguardFiles
+> Task :utils:prepareLintJarForPublish
+> Task :utils:mergePhoneReleaseJavaResource
+> Task :utils:mapPhoneReleaseSourceSetPaths
+> Task :materialtheme:mergePhoneReleaseResources
+> Task :talkback:mergePhoneReleaseGeneratedProguardFiles
+> Task :talkback:exportPhoneReleaseConsumerProguardFiles
+> Task :talkback:bundleLibCompileToJarPhoneRelease
+
+> Task :utils:extractPhoneReleaseAnnotations
+Warning: com.google.android.accessibility.utils.material.ButtonIconType.IconType: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.monitor.InputModeTracker.InputMode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.StageId: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.EventTypeId: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.TalkBackHint: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.ChangeLocaleAction: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :utils:mergePhoneReleaseResources
+> Task :compilePhoneReleaseJavaWithJavac
+> Task :mergePhoneReleaseGeneratedProguardFiles
+> Task :talkback:bundleLibRuntimeToJarPhoneRelease
+> Task :processPhoneReleaseJavaRes
+> Task :talkback:processPhoneReleaseJavaRes
+> Task :talkback:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :talkback:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :talkback:extractDeepLinksForAarPhoneRelease
+> Task :materialtheme:verifyPhoneReleaseResources
+> Task :materialtheme:assemblePhoneRelease
+> Task :talkback:mergePhoneReleaseConsumerProguardFiles
+> Task :talkback:prepareLintJarForPublish
+> Task :talkback:mergePhoneReleaseJavaResource
+> Task :talkback:mapPhoneReleaseSourceSetPaths
+
+> Task :utils:extractPhoneReleaseAnnotations
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonsUsed: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :utils:syncPhoneReleaseLibJars
+> Task :utils:bundlePhoneReleaseAar
+
+> Task :talkback:extractPhoneReleaseAnnotations
+Warning: com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.TypingMethod: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.talkback.imagecaption.Request.ErrorCode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.talkback.selector.SelectorController.GranularityType: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.talkback.trainingcommon.NavigationButtonBar.ButtonType: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.talkback.preference.base.KeyboardShortcutDialogPreference.SequenceKeyModeState: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :utils:verifyPhoneReleaseResources
+> Task :utils:assemblePhoneRelease
+> Task :expandPhoneReleaseArtProfileWildcards
+> Task :mergePhoneReleaseJavaResource
+> Task :talkback:mergePhoneReleaseResources
+> Task :talkback:syncPhoneReleaseLibJars
+> Task :talkback:bundlePhoneReleaseAar
+> Task :talkback:verifyPhoneReleaseResources
+> Task :talkback:assemblePhoneRelease
 ```

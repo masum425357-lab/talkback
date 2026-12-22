@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `6825a4b7b35d03fa0fa22df204789c95cb229541` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T22:14:52Z |
+| Updated (UTC) | 2026-12-22T22:15:19Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51183242915 |
 
 ## What is happening
@@ -14,124 +14,124 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreference:generatePhoneReleaseBuildConfig
-> Task :materialpreference:generatePhoneReleaseResValues
-> Task :materialpreference:generatePhoneReleaseResources
-> Task :materialpreference:packagePhoneReleaseResources
-> Task :materialpreference:parsePhoneReleaseLocalResources
-> Task :materialpreferencecompose:generatePhoneReleaseResValues
-> Task :materialpreferencecompose:generatePhoneReleaseResources
-> Task :materialpreferencecompose:packagePhoneReleaseResources
-> Task :materialpreferencecompose:parsePhoneReleaseLocalResources
-> Task :materialpreferencecompose:generatePhoneReleaseRFile
-> Task :materialpreference:generatePhoneReleaseRFile
-> Task :materialpreferencecompose:checkKotlinGradlePluginConfigurationErrors
-> Task :materialpreferencecompose:generatePhoneReleaseBuildConfig
-> Task :materialpreferencecompose:compilePhoneReleaseKotlin
-> Task :materialpreferencecompose:javaPreCompilePhoneRelease
-> Task :materialpreferencecompose:compilePhoneReleaseJavaWithJavac
-> Task :materialpreferencecompose:bundleLibCompileToJarPhoneRelease
-> Task :materialpreference:javaPreCompilePhoneRelease
-> Task :talkback:checkKotlinGradlePluginConfigurationErrors
-> Task :talkback:generatePhoneReleaseBuildConfig
-> Task :talkback:generatePhoneReleaseResValues
-> Task :talkback:generatePhoneReleaseResources
+> Task :checkPhoneReleaseAarMetadata
+> Task :createPhoneReleaseCompatibleScreenManifests
+> Task :extractDeepLinksPhoneRelease
+> Task :braillebrltty:extractDeepLinksPhoneRelease
+> Task :mergePhoneReleaseResources
+> Task :braillecommon:extractDeepLinksPhoneRelease
 
-> Task :utils:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
+> Task :braillebrltty:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.brltty" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.brltty" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
 
-> Task :utils:bundleLibCompileToJarPhoneRelease
-> Task :talkback:packagePhoneReleaseResources
-> Task :materialpreference:compilePhoneReleaseKotlin NO-SOURCE
-> Task :brailleinterfaces:compilePhoneReleaseJavaWithJavac
-> Task :brailleinterfaces:bundleLibCompileToJarPhoneRelease
+> Task :braillecommon:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.common" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/common/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.common" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/common/src/main/AndroidManifest.xml.
 
-> Task :materialpreference:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+> Task :brailledisplay:extractDeepLinksPhoneRelease
+> Task :brailledisplayanalytics:extractDeepLinksPhoneRelease
 
-> Task :materialpreference:bundleLibCompileToJarPhoneRelease
-> Task :talkback:parsePhoneReleaseLocalResources
-> Task :talkback:generatePhoneReleaseRFile
-> Task :talkback:javaPreCompilePhoneRelease
-> Task :brailleinterfaces:bundleLibRuntimeToDirPhoneRelease
-> Task :brailletranslate:compilePhoneReleaseJavaWithJavac
-> Task :brailletranslate:bundleLibCompileToJarPhoneRelease
+> Task :brailledisplayanalytics:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.brailledisplay.analytics" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplayanalytics/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.brailledisplay.analytics" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplayanalytics/src/main/AndroidManifest.xml.
 
-> Task :braillecommon:compilePhoneReleaseJavaWithJavac
-Note: /home/runner/work/talkback/talkback/braille/common/src/phone/java/com/google/android/accessibility/braille/common/FeedbackManager.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+> Task :brailleime:extractDeepLinksPhoneRelease
 
-> Task :braillecommon:bundleLibCompileToJarPhoneRelease
+> Task :brailledisplay:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.brailledisplay" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplay/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.brailledisplay" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplay/src/main/AndroidManifest.xml.
 
-> Task :braillebrltty:compilePhoneReleaseJavaWithJavac
-Note: /home/runner/work/talkback/talkback/braille/brltty/src/phone/java/com/google/android/accessibility/braille/brltty/BluetoothConnection.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+> Task :brailleimeanalytics:extractDeepLinksPhoneRelease
 
-> Task :braillebrltty:bundleLibCompileToJarPhoneRelease
-> Task :brailledisplayanalytics:compilePhoneReleaseJavaWithJavac
-> Task :brailledisplayanalytics:bundleLibCompileToJarPhoneRelease
-> Task :brailleimeanalytics:compilePhoneReleaseJavaWithJavac
-> Task :brailleimeanalytics:bundleLibCompileToJarPhoneRelease
+> Task :brailleime:processPhoneReleaseManifest
+package="com.google.android.accessibility.brailleime" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleime/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.brailleime" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleime/src/main/AndroidManifest.xml.
 
-> Task :brailleime:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+> Task :brailleimeanalytics:processPhoneReleaseManifest
+package="com.google.android.accessibility.brailleime.analytics" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleimeanalytics/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.brailleime.analytics" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleimeanalytics/src/main/AndroidManifest.xml.
 
-> Task :brailleime:bundleLibCompileToJarPhoneRelease
-> Task :brailleime:bundleLibRuntimeToDirPhoneRelease
+> Task :brailleinterfaces:extractDeepLinksPhoneRelease
+> Task :brailletranslate:extractDeepLinksPhoneRelease
 
-> Task :brailledisplay:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+> Task :brailleinterfaces:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.interfaces" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.interfaces" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
 
-> Task :brailledisplay:bundleLibCompileToJarPhoneRelease
-> Task :brailledisplay:bundleLibRuntimeToDirPhoneRelease
-> Task :brailleimeanalytics:bundleLibRuntimeToDirPhoneRelease
-> Task :braillebrltty:bundleLibRuntimeToDirPhoneRelease
-> Task :brailledisplayanalytics:bundleLibRuntimeToDirPhoneRelease
-> Task :braillecommon:bundleLibRuntimeToDirPhoneRelease
+> Task :brailletranslate:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.translate" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.translate" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
 
-> Task :talkback:compilePhoneReleaseKotlin
-w: file:///home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/actor/gemini/ui/ImageQnAChatController.kt:55:39 Enum argument can be null in Java, but exhaustive when contains no null branch
+> Task :materialflags:extractDeepLinksPhoneRelease
+> Task :materialpreference:extractDeepLinksPhoneRelease
+> Task :materialflags:processPhoneReleaseManifest
+> Task :materialpreferencecompose:extractDeepLinksPhoneRelease
 
-> Task :brailletranslate:bundleLibRuntimeToDirPhoneRelease
-> Task :materialpreference:bundleLibRuntimeToDirPhoneRelease
-> Task :utils:bundleLibRuntimeToDirPhoneRelease
+> Task :materialpreference:processPhoneReleaseManifest
+package="com.google.android.accessibility.material.preference" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.preference" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
 
-> Task :talkback:compilePhoneReleaseJavaWithJavac
-/home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
-    public abstract byte[] imageBytes();
-                           ^
+> Task :talkback:extractDeepLinksPhoneRelease
 
-> Task :materialpreferencecompose:bundleLibRuntimeToDirPhoneRelease
-> Task :materialflags:bundleLibRuntimeToDirPhoneRelease
+> Task :materialpreferencecompose:processPhoneReleaseManifest
+package="com.google.android.accessibility.material.preference.compose" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.preference.compose" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
 
-> Task :talkback:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-1 warning
+> Task :utils:extractDeepLinksPhoneRelease
+> Task :utils:processPhoneReleaseManifest
 
-> Task :checkPhoneReleaseDuplicateClasses
-> Task :generatePhoneReleaseBuildConfig
-> Task :javaPreCompilePhoneRelease
-> Task :braillebrltty:writePhoneReleaseAarMetadata
-> Task :braillecommon:writePhoneReleaseAarMetadata
-> Task :brailledisplay:writePhoneReleaseAarMetadata
-> Task :brailledisplayanalytics:writePhoneReleaseAarMetadata
-> Task :brailleime:writePhoneReleaseAarMetadata
-> Task :brailleimeanalytics:writePhoneReleaseAarMetadata
-> Task :brailleinterfaces:writePhoneReleaseAarMetadata
-> Task :brailletranslate:writePhoneReleaseAarMetadata
-> Task :materialflags:writePhoneReleaseAarMetadata
-> Task :materialpreference:writePhoneReleaseAarMetadata
-> Task :materialpreferencecompose:writePhoneReleaseAarMetadata
-> Task :utils:writePhoneReleaseAarMetadata
-> Task :generatePhoneReleaseResValues
-> Task :mapPhoneReleaseSourceSetPaths
-> Task :generatePhoneReleaseResources
-> Task :talkback:bundleLibRuntimeToDirPhoneRelease
+> Task :talkback:processPhoneReleaseManifest
+package="com.google.android.accessibility.talkback" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.talkback" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
+
+> Task :braillebrltty:compilePhoneReleaseLibraryResources
+> Task :braillecommon:compilePhoneReleaseLibraryResources
+> Task :processPhoneReleaseMainManifest
+> Task :brailledisplay:compilePhoneReleaseLibraryResources
+> Task :processPhoneReleaseManifest
+> Task :brailledisplayanalytics:compilePhoneReleaseLibraryResources
+> Task :processPhoneReleaseManifestForPackage
+> Task :brailleimeanalytics:compilePhoneReleaseLibraryResources
+> Task :brailleinterfaces:compilePhoneReleaseLibraryResources
+> Task :brailleime:compilePhoneReleaseLibraryResources
+> Task :materialflags:compilePhoneReleaseLibraryResources
+> Task :brailletranslate:compilePhoneReleaseLibraryResources
+> Task :materialpreference:compilePhoneReleaseLibraryResources
+> Task :materialpreferencecompose:compilePhoneReleaseLibraryResources
+> Task :utils:compilePhoneReleaseLibraryResources
+> Task :talkback:compilePhoneReleaseLibraryResources
+> Task :desugarPhoneReleaseFileDependencies
+> Task :mergePhoneReleaseStartupProfile
+> Task :talkback:bundleLibCompileToJarPhoneRelease
+> Task :braillebrltty:preparePhoneReleaseArtProfile
+> Task :braillecommon:preparePhoneReleaseArtProfile
+> Task :brailledisplay:preparePhoneReleaseArtProfile
+> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
+> Task :brailleime:preparePhoneReleaseArtProfile
+> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
+> Task :brailleinterfaces:preparePhoneReleaseArtProfile
+> Task :brailletranslate:preparePhoneReleaseArtProfile
+> Task :materialflags:preparePhoneReleaseArtProfile
+> Task :materialpreference:preparePhoneReleaseArtProfile
+> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
+> Task :talkback:preparePhoneReleaseArtProfile
+> Task :utils:preparePhoneReleaseArtProfile
+> Task :talkback:bundleLibRuntimeToJarPhoneRelease
+> Task :processPhoneReleaseResources
 ```

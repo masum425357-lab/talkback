@@ -27,7 +27,7 @@ public class MasumTalkBackService extends TalkBackService {
   private int handledKeyCode = KeyEvent.KEYCODE_UNKNOWN;
 
   @Override
-  protected boolean onKeyEventInternal(KeyEvent event) {
+  public boolean onKeyEvent(KeyEvent event) {
     try {
       if (handlePhoneButton(event)) {
         return true;
@@ -38,7 +38,7 @@ public class MasumTalkBackService extends TalkBackService {
           "Phone button shortcut failed for keyCode=" + event.getKeyCode(),
           error);
     }
-    return super.onKeyEventInternal(event);
+    return super.onKeyEvent(event);
   }
 
   @Override
@@ -64,6 +64,7 @@ public class MasumTalkBackService extends TalkBackService {
       return false;
     }
 
+    Log.d(TAG, "Key down: " + KeyEvent.keyCodeToString(keyCode));
     for (String actionKey : ACTION_KEYS) {
       if (prefs.getInt(actionKey, KeyEvent.KEYCODE_UNKNOWN) == keyCode) {
         boolean handled = performShortcut(actionKey);

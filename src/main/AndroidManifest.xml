@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Keep text-to-speech and speech recognition services visible. -->
@@ -12,11 +11,9 @@
     </queries>
     <application
         android:name="com.google.android.accessibility.talkback.TalkBackApplication"
+        android:label="Masum Screen Reader"
         android:enableOnBackInvokedCallback="true"
         android:icon="@drawable/masum_screen_reader_icon">
-        <service
-            android:name="com.google.android.marvin.talkback.TalkBackService"
-            android:icon="@drawable/masum_screen_reader_icon" />
         <service
             android:name="com.google.android.accessibility.talkback.ipc.IpcService"
             android:icon="@drawable/masum_screen_reader_icon"

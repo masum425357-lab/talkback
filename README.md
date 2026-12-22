@@ -1,20 +1,19 @@
-# Introduction
+# Masum Screen Reader
 
-This repository contains source code for Google's TalkBack, which is a screen
-reader for blind and visually-impaired users of Android. For usage instructions,
-see
-[TalkBack User Guide](https://support.google.com/accessibility/android/answer/6283677?hl=en).
+Masum Screen Reader is a fork of Google's TalkBack, an open-source screen reader for blind and visually impaired Android users. This project is maintained by Masum and is not affiliated with or endorsed by Google.
+
+- Original project: https://github.com/google/talkback
+- License: Apache License 2.0. See the LICENSE and NOTICE files in this repository.
+- Application ID: com.masum.screenreader
 
 ### How to Build
 
-To build TalkBack, run ./build.sh, which will produce an apk file.
+To build Masum Screen Reader, run ./build.sh, which will produce an APK file.
 
 ### How to Install
 
-Install the apk onto your Android device in the usual manner using adb.
+Install the APK onto your Android device in the usual manner using adb.
 
 ### How to Run
 
-With the apk now installed on the device, the TalkBack service should now be
-present under Settings -> Accessibility, and will be off by default. To turn it
-on, toggle the switch preference to the on position.
+With the APK installed, the Masum Screen Reader service should appear under Settings -> Accessibility and will be off by default. Toggle the switch to turn it on.

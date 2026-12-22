@@ -1,4 +1,4 @@
-# Retrigger for TTS source inspection
+# Retrigger for forced Bengali TTS build
 name: Build and release APK
 
 on:

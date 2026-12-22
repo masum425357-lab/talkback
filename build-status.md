@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `310841c00599541850e656641c7c3d087b7a726f` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T06:16:05Z |
+| Updated (UTC) | 2026-12-22T06:16:32Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50988435432 |
 
 ## What is happening
@@ -74,4 +74,12 @@ OS:            Linux 7.0.0-1024-azure amd64
 #### Apply speech latency hotfix
 #### gradle   assemblePhoneRelease
 Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+WARNING: The option setting 'android.jetifier.ignorelist=proguard.jar' is experimental.
+
+> Configure project :braillebrltty
+Checking the license for package NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 21.4.7075529 accepted.
+Preparing "Install NDK (Side by side) 21.4.7075529 v.21.4.7075529".
 ```

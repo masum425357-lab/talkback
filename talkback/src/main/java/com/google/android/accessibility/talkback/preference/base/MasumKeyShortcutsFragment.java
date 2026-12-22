@@ -90,6 +90,14 @@ public class MasumKeyShortcutsFragment extends TalkbackBaseFragment {
       Toast.makeText(requireContext(), "No key captured.", Toast.LENGTH_SHORT).show();
       return;
     }
+    if (isReservedKey(keyCode)) {
+      Toast.makeText(
+              requireContext(),
+              "This system key cannot be assigned as a shortcut.",
+              Toast.LENGTH_LONG)
+          .show();
+      return;
+    }
     for (String otherKey : ACTION_KEYS) {
       if (!otherKey.equals(actionKey)
           && prefs().getInt(otherKey, KeyEvent.KEYCODE_UNKNOWN) == keyCode) {
@@ -109,6 +117,21 @@ public class MasumKeyShortcutsFragment extends TalkbackBaseFragment {
     Preference preference = findPreference(actionKey);
     if (preference != null) {
       preference.setSummary(assignedSummary(actionKey));
+    }
+  }
+
+  private boolean isReservedKey(int keyCode) {
+    switch (keyCode) {
+      case KeyEvent.KEYCODE_VOLUME_UP:
+      case KeyEvent.KEYCODE_VOLUME_DOWN:
+      case KeyEvent.KEYCODE_HOME:
+      case KeyEvent.KEYCODE_BACK:
+      case KeyEvent.KEYCODE_POWER:
+      case KeyEvent.KEYCODE_MENU:
+      case KeyEvent.KEYCODE_CAMERA:
+        return true;
+      default:
+        return false;
     }
   }
 

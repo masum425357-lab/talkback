@@ -2,51 +2,19 @@
 
 | Field | Value |
 |---|---|
-| State | running |
-| Current step | build.sh (live) |
+| State | succeeded |
+| Current step | completed |
 | Commit | `7f2883c52596d72abed12e6ecd5f565bbe6f17f7` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T05:56:07Z |
+| Updated (UTC) | 2026-12-22T05:56:22Z |
+| APK | `./build/outputs/apk/phone/release/talkback-phone-release.apk` |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50984801330 |
 
 ## What is happening
-Gradle is still running. Latest log lines are shown below.
+APK built successfully. Uploading artifact and creating release.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialflags:bundlePhoneReleaseAar
-> Task :materialflags:mapPhoneReleaseSourceSetPaths
-> Task :brailletranslate:syncPhoneReleaseLibJars
-> Task :brailletranslate:bundlePhoneReleaseAar
-> Task :brailletranslate:mapPhoneReleaseSourceSetPaths
-> Task :materialflags:mergePhoneReleaseResources
-> Task :brailletranslate:mergePhoneReleaseResources
-> Task :brailleinterfaces:verifyPhoneReleaseResources
-> Task :brailleinterfaces:assemblePhoneRelease
-> Task :materialpreference:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialpreference:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialpreference:extractDeepLinksForAarPhoneRelease
-> Task :materialflags:verifyPhoneReleaseResources
-> Task :materialflags:assemblePhoneRelease
-> Task :materialpreferencecompose:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialpreferencecompose:extractDeepLinksForAarPhoneRelease
-> Task :materialpreference:extractPhoneReleaseAnnotations
-> Task :materialpreference:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialpreference:mergePhoneReleaseConsumerProguardFiles
-> Task :materialpreferencecompose:extractPhoneReleaseAnnotations
-> Task :materialpreference:prepareLintJarForPublish
-> Task :materialpreferencecompose:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialpreferencecompose:mergePhoneReleaseConsumerProguardFiles
-> Task :materialpreference:mergePhoneReleaseJavaResource
-> Task :materialpreferencecompose:prepareLintJarForPublish
-> Task :materialpreference:mapPhoneReleaseSourceSetPaths
-> Task :materialpreferencecompose:mergePhoneReleaseJavaResource
-> Task :materialpreferencecompose:syncPhoneReleaseLibJars
-> Task :materialpreference:syncPhoneReleaseLibJars
-> Task :materialpreferencecompose:bundlePhoneReleaseAar
-> Task :materialpreference:bundlePhoneReleaseAar
-> Task :materialpreferencecompose:mapPhoneReleaseSourceSetPaths
 > Task :brailletranslate:verifyPhoneReleaseResources
 > Task :brailletranslate:assemblePhoneRelease
 > Task :materialtheme:preBuild UP-TO-DATE
@@ -134,4 +102,37 @@ Warning: com.google.android.accessibility.utils.Performance.StageId: The typedef
 Warning: com.google.android.accessibility.utils.Performance.EventTypeId: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 Warning: com.google.android.accessibility.utils.Performance.TalkBackHint: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 Warning: com.google.android.accessibility.utils.Performance.ChangeLocaleAction: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonsUsed: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :compilePhoneReleaseArtProfile
+> Task :utils:mergePhoneReleaseResources
+> Task :utils:syncPhoneReleaseLibJars
+> Task :utils:bundlePhoneReleaseAar
+> Task :packagePhoneRelease
+> Task :createPhoneReleaseApkListingFileRedirect
+> Task :assemblePhoneRelease
+> Task :talkback:mergePhoneReleaseResources
+> Task :talkback:syncPhoneReleaseLibJars
+> Task :utils:verifyPhoneReleaseResources
+> Task :utils:assemblePhoneRelease
+> Task :talkback:bundlePhoneReleaseAar
+> Task :talkback:verifyPhoneReleaseResources
+> Task :talkback:assemblePhoneRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 42s
+518 actionable tasks: 518 executed
+
+#### find . -name *.apk
+./build/outputs/apk/phone/release/talkback-phone-release.apk
+
+#### Build took this many seconds: 224
 ```

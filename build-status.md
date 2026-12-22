@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `1315ce06085c487ddcee2af2696813dcc3f9fc0b` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T12:54:59Z |
+| Updated (UTC) | 2026-12-22T12:55:29Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51062096225 |
 
 ## What is happening
@@ -14,20 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/HumanWare/braille.c:964:5: note: previous initialization is here
-C/C++:     SERIAL_DEFAULT_PARAMETERS,
-C/C++:     ^~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:76:13: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
-C/C++:   .parity = SERIAL_DEFAULT_PARITY, \
-C/C++:             ^~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:69:31: note: expanded from macro 'SERIAL_DEFAULT_PARITY'
-C/C++: #define SERIAL_DEFAULT_PARITY SERIAL_PARITY_NONE
-C/C++:                               ^~~~~~~~~~~~~~~~~~
-C/C++: 2 warnings generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3337:21: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
-C/C++:             .baud = brl->data->protocol->serialBaud,
-C/C++:                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3336:13: note: previous initialization is here
 C/C++:             SERIAL_DEFAULT_PARAMETERS,
 C/C++:             ^~~~~~~~~~~~~~~~~~~~~~~~~
 C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:73:11: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
@@ -134,4 +120,18 @@ C/C++: 3 warnings generated.
 > Task :braillebrltty:mergePhoneReleaseJniLibFolders
 > Task :utils:compilePhoneReleaseKotlin
 > Task :materialflags:compilePhoneReleaseJavaWithJavac
+> Task :braillebrltty:generatePhoneReleaseBuildConfig
+> Task :braillebrltty:generatePhoneReleaseResValues
+> Task :braillebrltty:generatePhoneReleaseResources
+> Task :braillebrltty:packagePhoneReleaseResources
+
+> Task :utils:compilePhoneReleaseKotlin
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:55:39 'getter for scale: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:45 'getter for centerX: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:73 'getter for centerY: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:19:35 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
+
+> Task :mergeExtDexPhoneRelease
+> Task :braillebrltty:mergePhoneReleaseNativeLibs
 ```

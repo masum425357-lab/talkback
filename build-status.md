@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `8cc5493ef2b090429edd7e1c8023fc9789b43202` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T13:56:03Z |
+| Updated (UTC) | 2026-12-22T13:56:30Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51074760596 |
 
 ## What is happening
@@ -14,31 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :talkback:generatePhoneReleaseRFile
-> Task :brailleinterfaces:extractDeepLinksPhoneRelease
-
-> Task :brailleinterfaces:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.interfaces" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.braille.interfaces" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
-
-> Task :brailletranslate:extractDeepLinksPhoneRelease
-
-> Task :brailletranslate:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.translate" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.braille.translate" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
-
-> Task :materialpreference:extractDeepLinksPhoneRelease
-
-> Task :materialpreference:processPhoneReleaseManifest
-package="com.google.android.accessibility.material.preference" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.material.preference" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
-/home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml:4:3-6:39 Warning:
-	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
-
-> Task :materialpreferencecompose:extractDeepLinksPhoneRelease
 
 > Task :materialpreferencecompose:processPhoneReleaseManifest
 package="com.google.android.accessibility.material.preference.compose" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
@@ -134,4 +109,29 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :braillebrltty:prepareLintJarForPublish
 > Task :braillebrltty:mapPhoneReleaseSourceSetPaths
 > Task :braillebrltty:mergePhoneReleaseResources
+> Task :materialflags:compilePhoneReleaseJavaWithJavac
+> Task :materialflags:bundleLibCompileToJarPhoneRelease
+> Task :utils:compilePhoneReleaseKotlin
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:55:39 'getter for scale: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:45 'getter for centerX: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:73 'getter for centerY: Float' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:19:35 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
+w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
+
+> Task :mergePhoneReleaseResources
+> Task :materialflags:bundleLibRuntimeToDirPhoneRelease
+> Task :createPhoneReleaseCompatibleScreenManifests
+> Task :extractDeepLinksPhoneRelease
+> Task :materialflags:extractDeepLinksPhoneRelease
+> Task :materialflags:processPhoneReleaseManifest
+> Task :processPhoneReleaseMainManifest
+> Task :processPhoneReleaseManifest
+> Task :processPhoneReleaseManifestForPackage
+> Task :materialflags:compilePhoneReleaseLibraryResources
+> Task :materialpreferencecompose:compilePhoneReleaseKotlin
+> Task :braillebrltty:verifyPhoneReleaseResources
+> Task :desugarPhoneReleaseFileDependencies
+> Task :mergePhoneReleaseStartupProfile
+> Task :processPhoneReleaseResources
+> Task :materialflags:preparePhoneReleaseArtProfile
 ```

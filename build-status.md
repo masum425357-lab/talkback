@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `7f2883c52596d72abed12e6ecd5f565bbe6f17f7` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T05:53:52Z |
+| Updated (UTC) | 2026-12-22T05:54:19Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50984801330 |
 
 ## What is happening
@@ -14,124 +14,124 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :brailledisplayanalytics:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleimeanalytics:preBuild UP-TO-DATE
-> Task :brailleimeanalytics:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleime:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleinterfaces:preBuild UP-TO-DATE
-> Task :brailleinterfaces:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleimeanalytics:mergePhoneReleaseJniLibFolders
-> Task :brailleimeanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleinterfaces:mergePhoneReleaseJniLibFolders
-> Task :brailleimeanalytics:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleinterfaces:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleinterfaces:copyPhoneReleaseJniLibsProjectOnly
-> Task :materialflags:preBuild UP-TO-DATE
-> Task :materialflags:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialflags:mergePhoneReleaseJniLibFolders
-> Task :materialflags:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialflags:copyPhoneReleaseJniLibsProjectOnly
-> Task :materialpreference:preBuild UP-TO-DATE
-> Task :materialpreference:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialpreference:mergePhoneReleaseJniLibFolders
-> Task :materialpreference:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialpreference:copyPhoneReleaseJniLibsProjectOnly
-> Task :materialpreferencecompose:preBuild UP-TO-DATE
-> Task :materialpreferencecompose:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialpreferencecompose:mergePhoneReleaseJniLibFolders
-> Task :materialpreferencecompose:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectOnly
-> Task :talkback:preBuild UP-TO-DATE
-> Task :talkback:prePhoneReleaseBuild UP-TO-DATE
-> Task :talkback:mergePhoneReleaseJniLibFolders
-> Task :talkback:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :talkback:copyPhoneReleaseJniLibsProjectOnly
-> Task :utils:preBuild UP-TO-DATE
-> Task :utils:prePhoneReleaseBuild UP-TO-DATE
-> Task :utils:mergePhoneReleaseJniLibFolders
-> Task :utils:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :utils:copyPhoneReleaseJniLibsProjectOnly
-> Task :braillecommon:generatePhoneReleaseResValues
-> Task :braillecommon:generatePhoneReleaseResources
-> Task :brailletranslate:createTranslationTablesZip
-> Task :brailletranslate:preBuild
-> Task :brailletranslate:preWearReleaseBuild
-> Task :brailletranslate:configureNdkBuildRelease[armeabi-v7a]
-> Task :braillebrltty:configureNdkBuildRelease[armeabi-v7a]
-> Task :proguard:compileJava
-> Task :proguard:processResources NO-SOURCE
-> Task :proguard:classes
-> Task :proguard:jar
-> Task :braillecommon:packagePhoneReleaseResources
-> Task :brailleinterfaces:generatePhoneReleaseResValues
-> Task :brailleinterfaces:generatePhoneReleaseResources
-> Task :brailleinterfaces:packagePhoneReleaseResources
-> Task :brailleinterfaces:parsePhoneReleaseLocalResources
-> Task :utils:generatePhoneReleaseResValues
-> Task :braillecommon:parsePhoneReleaseLocalResources
-> Task :utils:generatePhoneReleaseResources
-> Task :braillecommon:generatePhoneReleaseBuildConfig
-> Task :braillecommon:javaPreCompilePhoneRelease
-> Task :brailleinterfaces:generatePhoneReleaseBuildConfig
-> Task :brailleinterfaces:javaPreCompilePhoneRelease
-> Task :brailledisplay:generatePhoneReleaseBuildConfig
-> Task :brailledisplay:generatePhoneReleaseResValues
-> Task :brailledisplay:generatePhoneReleaseResources
+package="com.google.android.accessibility.material.preference.compose" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.preference.compose" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
 
-> Task :braillebrltty:buildNdkBuildRelease[armeabi-v7a]
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/BrlttyWrapper.c:339:27: warning: passing 'jbyte *' (aka 'signed char *') to parameter of type 'unsigned char *' converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:   if (!brltty_writeWindow(bytes, patternLen)) {
-C/C++:                           ^~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.h:89:35: note: passing argument to parameter 'dotPattern' here
-C/C++: brltty_writeWindow(unsigned char *dotPattern, size_t size);
-C/C++:                                   ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/BrlttyWrapper.c:399:9: warning: initializing 'char *' with an expression of type 'jbyte *' (aka 'signed char *') converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:   char *writeptr = b;
-C/C++:         ^          ~
-C/C++: 2 warnings generated.
-C/C++: In file included from /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.c:46:
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/config.h:534:9: warning: 'WRITABLE_DIRECTORY' macro redefined [-Wmacro-redefined]
-C/C++: #define WRITABLE_DIRECTORY "/run/brltty"
-C/C++:         ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/prologue.h:409:9: note: previous definition is here
-C/C++: #define WRITABLE_DIRECTORY ""
-C/C++:         ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.c:331:52: warning: passing 'char [1]' to parameter of type 'const unsigned char *' converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:       setLogKeyEventsFlag(brailleDisplay.keyTable, "");
-C/C++:                                                    ^~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/ktb.h:65:72: note: passing argument to parameter 'flag' here
-C/C++: extern void setLogKeyEventsFlag (KeyTable *table, const unsigned char *flag);
-C/C++:                                                                        ^
-C/C++: 2 warnings generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/hid_android.c:60:66: warning: passing 'unsigned char []' to parameter of type 'jbyte *' (aka 'signed char *') converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:       (*env)->GetByteArrayRegion(env, reportDescriptor, 0, size, items->bytes);
-C/C++:                                                                  ^~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/hid_android.c:113:60: warning: passing 'unsigned char *' to parameter of type 'jbyte *' (aka 'signed char *') converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:       (*env)->GetByteArrayRegion(env, bytes, 0, inputSize, buffer);
-C/C++:                                                            ^~~~~~
-C/C++: 2 warnings generated.
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/gio_hid.c:98:10: warning: returning 'const HidItemsDescriptor *' from a function with result type 'HidItemsDescriptor *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
-C/C++:   return hidGetItems(handle->device);
-C/C++:          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: 1 warning generated.
+> Task :talkback:extractDeepLinksPhoneRelease
 
-> Task :utils:packagePhoneReleaseResources
+> Task :talkback:processPhoneReleaseManifest
+package="com.google.android.accessibility.talkback" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.talkback" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
 
-> Task :brailletranslate:buildNdkBuildRelease[armeabi-v7a]
-C/C++: /home/runner/work/talkback/talkback/braille/translate/src/phone/jni/third_party/liblouis/liblouis/metadata.c:646:41: warning: format specifies type 'long' but the argument has type 'unsigned int' [-Wformat]
-C/C++:                 if (!*value) sprintf(value, "ucs%ld", CHARSIZE);
-C/C++:                                                 ~~~   ^~~~~~~~
-C/C++:                                                 %u
-C/C++: /home/runner/work/talkback/talkback/braille/translate/src/phone/jni/third_party/liblouis/liblouis/internal.h:65:18: note: expanded from macro 'CHARSIZE'
-C/C++: #define CHARSIZE sizeof(widechar)
-C/C++:                  ^~~~~~~~~~~~~~~~
+> Task :braillebrltty:compilePhoneReleaseLibraryResources
+> Task :braillecommon:compilePhoneReleaseLibraryResources
+> Task :brailledisplay:compilePhoneReleaseLibraryResources
+> Task :brailledisplayanalytics:compilePhoneReleaseLibraryResources
+> Task :brailleime:compilePhoneReleaseLibraryResources
+> Task :brailleimeanalytics:compilePhoneReleaseLibraryResources
+> Task :brailleinterfaces:compilePhoneReleaseLibraryResources
+> Task :brailletranslate:compilePhoneReleaseLibraryResources
+> Task :materialpreference:compilePhoneReleaseLibraryResources
+> Task :materialpreferencecompose:compilePhoneReleaseLibraryResources
+> Task :talkback:compilePhoneReleaseLibraryResources
+> Task :braillebrltty:preparePhoneReleaseArtProfile
+> Task :braillecommon:preparePhoneReleaseArtProfile
+> Task :brailledisplay:preparePhoneReleaseArtProfile
+> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
+> Task :brailleime:preparePhoneReleaseArtProfile
+> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
+> Task :brailleinterfaces:preparePhoneReleaseArtProfile
+> Task :brailletranslate:preparePhoneReleaseArtProfile
+> Task :materialpreference:preparePhoneReleaseArtProfile
+> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
+> Task :talkback:preparePhoneReleaseArtProfile
+> Task :braillebrltty:mergePhoneReleaseShaders
+> Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
+> Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
+> Task :braillebrltty:mergePhoneReleaseAssets
+> Task :braillecommon:mergePhoneReleaseShaders
+> Task :braillecommon:compilePhoneReleaseShaders NO-SOURCE
+> Task :braillecommon:generatePhoneReleaseAssets UP-TO-DATE
+> Task :braillecommon:mergePhoneReleaseAssets
+> Task :brailledisplay:mergePhoneReleaseShaders
+> Task :brailledisplay:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailledisplay:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailledisplay:mergePhoneReleaseAssets
+> Task :brailledisplayanalytics:mergePhoneReleaseShaders
+> Task :brailledisplayanalytics:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailledisplayanalytics:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailledisplayanalytics:mergePhoneReleaseAssets
+> Task :brailleime:mergePhoneReleaseShaders
+> Task :brailleime:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleime:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleime:mergePhoneReleaseAssets
+> Task :brailleimeanalytics:mergePhoneReleaseShaders
+> Task :brailleimeanalytics:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleimeanalytics:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleimeanalytics:mergePhoneReleaseAssets
+> Task :brailleinterfaces:mergePhoneReleaseShaders
+> Task :brailleinterfaces:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleinterfaces:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleinterfaces:mergePhoneReleaseAssets
+> Task :brailletranslate:mergePhoneReleaseShaders
+> Task :brailletranslate:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailletranslate:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailletranslate:mergePhoneReleaseAssets
+> Task :materialpreference:mergePhoneReleaseShaders
+> Task :materialpreference:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialpreference:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialpreference:mergePhoneReleaseAssets
+> Task :materialpreferencecompose:mergePhoneReleaseShaders
+> Task :materialpreferencecompose:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialpreferencecompose:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialpreferencecompose:mergePhoneReleaseAssets
+> Task :talkback:mergePhoneReleaseShaders
+> Task :talkback:compilePhoneReleaseShaders NO-SOURCE
+> Task :talkback:generatePhoneReleaseAssets UP-TO-DATE
+> Task :talkback:mergePhoneReleaseAssets
+> Task :braillebrltty:stripPhoneReleaseDebugSymbols
+> Task :braillebrltty:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :braillebrltty:extractDeepLinksForAarPhoneRelease
+> Task :braillebrltty:prepareLintJarForPublish
+> Task :braillebrltty:mapPhoneReleaseSourceSetPaths
+> Task :materialflags:generatePhoneReleaseRFile
+> Task :utils:generatePhoneReleaseRFile
+> Task :utils:checkKotlinGradlePluginConfigurationErrors
+> Task :utils:generatePhoneReleaseBuildConfig
+> Task :checkPhoneReleaseDuplicateClasses
+> Task :brailleinterfaces:generatePhoneReleaseRFile
+> Task :mergePhoneReleaseNativeLibs
+> Task :braillebrltty:mergePhoneReleaseResources
+> Task :materialflags:compilePhoneReleaseKotlin NO-SOURCE
+> Task :brailletranslate:generatePhoneReleaseRFile
+> Task :materialflags:javaPreCompilePhoneRelease
 
-> Task :utils:parsePhoneReleaseLocalResources
-> Task :brailledisplay:packagePhoneReleaseResources
+> Task :stripPhoneReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libbrlttywrap.so, libc++_shared.so, liblouis.so, liblouiswrap.so. Run with --info option to learn more.
 
-> Task :brailletranslate:buildNdkBuildRelease[armeabi-v7a]
-C/C++: 1 warning generated.
-
-> Task :brailletranslate:prePhoneReleaseBuild
-> Task :brailletranslate:mergePhoneReleaseJniLibFolders
+> Task :extractPhoneReleaseNativeSymbolTables
+> Task :mergePhoneReleaseNativeDebugMetadata NO-SOURCE
+> Task :braillecommon:generatePhoneReleaseRFile
+> Task :braillebrltty:generatePhoneReleaseRFile
+> Task :materialpreferencecompose:generatePhoneReleaseRFile
+> Task :brailledisplayanalytics:generatePhoneReleaseRFile
+> Task :brailleimeanalytics:generatePhoneReleaseRFile
+> Task :brailledisplay:generatePhoneReleaseRFile
+> Task :brailleime:generatePhoneReleaseRFile
+> Task :generatePhoneReleaseBuildConfig
+> Task :javaPreCompilePhoneRelease
+> Task :generatePhoneReleaseResValues
+> Task :mapPhoneReleaseSourceSetPaths
+> Task :generatePhoneReleaseResources
+> Task :materialpreference:generatePhoneReleaseRFile
+> Task :talkback:generatePhoneReleaseRFile
+> Task :braillecommon:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :braillecommon:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :braillecommon:extractDeepLinksForAarPhoneRelease
+> Task :braillecommon:prepareLintJarForPublish
+> Task :braillecommon:mapPhoneReleaseSourceSetPaths
 ```

@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `310841c00599541850e656641c7c3d087b7a726f` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T06:18:21Z |
+| Updated (UTC) | 2026-12-22T06:18:48Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50988435432 |
 
 ## What is happening
@@ -14,17 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :braillebrltty:mergePhoneReleaseShaders
-> Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
-> Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
-> Task :braillebrltty:mergePhoneReleaseAssets
-> Task :braillecommon:mergePhoneReleaseShaders
-> Task :braillecommon:compilePhoneReleaseShaders NO-SOURCE
-> Task :braillecommon:generatePhoneReleaseAssets UP-TO-DATE
-> Task :braillecommon:mergePhoneReleaseAssets
-> Task :brailledisplay:mergePhoneReleaseShaders
-> Task :brailledisplay:compilePhoneReleaseShaders NO-SOURCE
-> Task :brailledisplay:generatePhoneReleaseAssets UP-TO-DATE
 > Task :brailledisplay:mergePhoneReleaseAssets
 > Task :brailledisplayanalytics:mergePhoneReleaseShaders
 > Task :brailledisplayanalytics:compilePhoneReleaseShaders NO-SOURCE
@@ -134,4 +123,15 @@ w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/and
 w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:73 'getter for centerY: Float' is deprecated. Deprecated in Java
 w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:19:35 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
+
+> Task :utils:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :processPhoneReleaseResources
+> Task :braillecommon:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :materialpreferencecompose:compilePhoneReleaseKotlin
+> Task :mergeExtDexPhoneRelease
 ```

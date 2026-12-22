@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `0ca5e9fa9c60c4bbcf8f72291aca9640dd14ad63` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T10:13:58Z |
+| Updated (UTC) | 2026-12-22T10:14:26Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51030701166 |
 
 ## What is happening
@@ -14,35 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :mergePhoneReleaseNativeDebugMetadata NO-SOURCE
-> Task :braillebrltty:writePhoneReleaseAarMetadata
-> Task :mapPhoneReleaseSourceSetPaths
-> Task :talkback:generatePhoneReleaseRFile
-> Task :braillebrltty:extractDeepLinksPhoneRelease
-
-> Task :braillebrltty:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.brltty" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.braille.brltty" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
-
-> Task :braillebrltty:compilePhoneReleaseLibraryResources
-> Task :utils:compilePhoneReleaseLibraryResources
-> Task :braillebrltty:preparePhoneReleaseArtProfile
-> Task :materialflags:compilePhoneReleaseJavaWithJavac
-> Task :braillecommon:preparePhoneReleaseArtProfile
-> Task :brailledisplay:preparePhoneReleaseArtProfile
-> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
-> Task :brailleime:preparePhoneReleaseArtProfile
-> Task :materialflags:bundleLibCompileToJarPhoneRelease
-> Task :materialflags:bundleLibRuntimeToDirPhoneRelease
-> Task :materialflags:writePhoneReleaseAarMetadata
-> Task :materialflags:extractDeepLinksPhoneRelease
-> Task :materialflags:processPhoneReleaseManifest
-> Task :materialflags:compilePhoneReleaseLibraryResources
-> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
-> Task :brailleinterfaces:preparePhoneReleaseArtProfile
-> Task :brailletranslate:preparePhoneReleaseArtProfile
-> Task :materialflags:preparePhoneReleaseArtProfile
 > Task :materialpreference:preparePhoneReleaseArtProfile
 > Task :materialpreferencecompose:preparePhoneReleaseArtProfile
 > Task :talkback:preparePhoneReleaseArtProfile
@@ -134,4 +105,33 @@ Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android
 Note: Recompile with -Xlint:unchecked for details.
 
 > Task :mergePhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
+> Task :materialpreferencecompose:bundleLibRuntimeToJarPhoneRelease
+> Task :materialpreferencecompose:processPhoneReleaseJavaRes
+> Task :braillecommon:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :braillecommon:extractDeepLinksForAarPhoneRelease
+> Task :braillecommon:prepareLintJarForPublish
+> Task :braillecommon:mapPhoneReleaseSourceSetPaths
+> Task :braillecommon:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :utils:bundleLibCompileToJarPhoneRelease
+> Task :utils:bundleLibRuntimeToDirPhoneRelease
+> Task :materialpreference:compilePhoneReleaseKotlin NO-SOURCE
+
+> Task :materialpreference:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :materialpreference:bundleLibCompileToJarPhoneRelease
+> Task :braillecommon:mergePhoneReleaseResources
+> Task :materialpreference:bundleLibRuntimeToDirPhoneRelease
+> Task :brailleinterfaces:compilePhoneReleaseJavaWithJavac
+> Task :brailleinterfaces:bundleLibCompileToJarPhoneRelease
+> Task :brailletranslate:compilePhoneReleaseJavaWithJavac
+> Task :brailletranslate:bundleLibCompileToJarPhoneRelease
+
+> Task :braillecommon:compilePhoneReleaseJavaWithJavac
+Note: /home/runner/work/talkback/talkback/braille/common/src/phone/java/com/google/android/accessibility/braille/common/FeedbackManager.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :braillecommon:bundleLibCompileToJarPhoneRelease
 ```

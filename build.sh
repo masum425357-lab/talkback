@@ -43,7 +43,6 @@ s = s.replace('public int mQueueMode = QUEUE_MODE_BIT_DEFAULT;', 'public int mQu
 p.write_text(s)
 p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/SpeechControllerImpl.java')
 s = p.read_text()
-s = s.replace('private float speechRate = 1.0f;', 'private float speechRate = 1.15f;')
 s = s.replace('this.catchIndexOutOfBounds = catchIndexOutOfBounds;', 'this.catchIndexOutOfBounds = catchIndexOutOfBounds;\n    failoverTts.primeTtsEngine();')
 p.write_text(s)
 PY

@@ -1,0 +1,29 @@
+name: Dump TTS source
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/dump-tts.yml'
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Split TTS source into readable parts
+        run: |
+          rm -f tts-part-*.md
+          split -l 200 -d -a 2 utils/src/main/java/com/google/android/accessibility/utils/output/FailoverTextToSpeech.java tts-part-
+          for f in tts-part-*; do mv "$f" "$f.md"; done
+      - name: Commit parts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tts-part-*.md
+          git commit -m "Dump TTS source parts [skip ci]" || exit 0
+          git push

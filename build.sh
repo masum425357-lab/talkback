@@ -45,6 +45,10 @@ p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/Spee
 s = p.read_text()
 s = s.replace('this.catchIndexOutOfBounds = catchIndexOutOfBounds;', 'this.catchIndexOutOfBounds = catchIndexOutOfBounds;\n    failoverTts.primeTtsEngine();')
 p.write_text(s)
+p = Path('talkback/src/main/java/com/google/android/accessibility/talkback/eventprocessor/AccessibilityEventProcessor.java')
+s = p.read_text()
+s = s.replace('int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 3000;', 'int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 300;')
+p.write_text(s)
 PY
 
 echo "#### gradle $GRADLE_DEBUG $GRADLE_STACKTRACE assemblePhoneRelease"

@@ -1,3 +1,9 @@
+        CharSequence text, @Nullable Locale locale, boolean isLocaleAttached) {
+      return builder(text, locale, isLocaleAttached, Performance.CHANGE_LOCALE_NONE);
+    }
+
+    public static Builder builder(
+        CharSequence text,
         @Nullable Locale locale,
         boolean isLocaleAttached,
         @ChangeLocaleAction int changeLocaleAction) {

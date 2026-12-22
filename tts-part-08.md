@@ -1,3 +1,9 @@
+    @Override
+    public void onStop(String utteranceId, boolean interrupted) {
+      if (speechCacheManager != null && speechCacheManager.handleOnStop(utteranceId, interrupted)) {
+        return;
+      }
+      handleUtteranceCompleted(utteranceId, /* success= */ !interrupted);
     }
 
     @Override
@@ -192,9 +198,3 @@
     public abstract int changeLocaleAction();
 
     public static Builder builder(
-        CharSequence text, @Nullable Locale locale, boolean isLocaleAttached) {
-      return builder(text, locale, isLocaleAttached, Performance.CHANGE_LOCALE_NONE);
-    }
-
-    public static Builder builder(
-        CharSequence text,

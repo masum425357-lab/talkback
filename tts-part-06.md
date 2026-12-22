@@ -1,4 +1,10 @@
   /**
+   * The current engine's default locale. This will be {@code null} if the user never specified a
+   * preference.
+   */
+  private @Nullable Locale mDefaultLocale = null;
+
+  /**
    * The locale specified by the last utterance with {@link #speak(CharSequence, Locale, float,
    * float, HashMap, int, float, boolean, boolean)}.
    */
@@ -192,9 +198,3 @@
       if (score > bestScore) {
         bestLocale = locale;
         bestScore = score;
-      }
-    }
-
-    return bestLocale;
-  }
-

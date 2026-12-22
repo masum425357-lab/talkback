@@ -1,3 +1,9 @@
+            utteranceProgressCallback.onStart(utteranceId);
+          } else if (state == SpeechCachePlayer.STATE_READY) {
+            utteranceProgressCallback.onAudioCacheAvailable(utteranceId);
+          } else if (state == SpeechCachePlayer.STATE_COMPLETED) {
+            // Consume the speeches with queue_MODE_ADD.
+            List<SpeakRequest> suspendQueueCopy = new ArrayList<>(suspendQueue);
             suspendQueue.clear();
             for (SpeakRequest speakRequest : suspendQueueCopy) {
               LogUtils.d(TAG, "consume suspend queue speakRequest= %s: ", speakRequest);
@@ -192,9 +198,3 @@
       TextToSpeechUtils.attemptTtsShutdown(tts);
     }
 
-    tts = tempTts;
-    tts.setOnUtteranceProgressListener(utteranceProgressCallback);
-
-    if (tempTtsEngine == null) {
-      ttsEngine = TextToSpeechCompatUtils.getCurrentEngine(tts);
-    } else {

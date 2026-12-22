@@ -1,3 +1,9 @@
+      }
+    }
+
+    return bestLocale;
+  }
+
   /**
    * Attempts to restore the user's preferred TTS locale, if set. Otherwise attempts to restore the
    * system locale.
@@ -192,9 +198,3 @@
       }
     }
 
-    @Override
-    public void onStop(String utteranceId, boolean interrupted) {
-      if (speechCacheManager != null && speechCacheManager.handleOnStop(utteranceId, interrupted)) {
-        return;
-      }
-      handleUtteranceCompleted(utteranceId, /* success= */ !interrupted);

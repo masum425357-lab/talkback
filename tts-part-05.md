@@ -1,3 +1,9 @@
+    tts = tempTts;
+    tts.setOnUtteranceProgressListener(utteranceProgressCallback);
+
+    if (tempTtsEngine == null) {
+      ttsEngine = TextToSpeechCompatUtils.getCurrentEngine(tts);
+    } else {
       ttsEngine = tempTtsEngine;
     }
 
@@ -191,10 +197,4 @@
 
   /** The system's default locale. */
   private Locale mSystemLocale = Locale.getDefault();
-
-  /**
-   * The current engine's default locale. This will be {@code null} if the user never specified a
-   * preference.
-   */
-  private @Nullable Locale mDefaultLocale = null;
 

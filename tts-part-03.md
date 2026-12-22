@@ -43,6 +43,12 @@
       return TextToSpeech.ERROR;
     }
 
+    // Masum: read all text with Bengali pronunciation when enabled.
+    if (context.getSharedPreferences("masum_tts", Context.MODE_PRIVATE)
+        .getBoolean("force_bengali", true)) {
+      locale = new Locale("bn", "IN");
+    }
+
     float effectivePitch = (pitch * defaultPitch);
     float effectiveRate;
     if (customFlags.containsKey(RATE_PARAMETER_TYPE)
@@ -192,9 +198,3 @@
         @Override
         public void onStateChanged(@Nullable String utteranceId, int state) {
           if ((state == SpeechCachePlayer.STATE_START)) {
-            utteranceProgressCallback.onStart(utteranceId);
-          } else if (state == SpeechCachePlayer.STATE_READY) {
-            utteranceProgressCallback.onAudioCacheAvailable(utteranceId);
-          } else if (state == SpeechCachePlayer.STATE_COMPLETED) {
-            // Consume the speeches with queue_MODE_ADD.
-            List<SpeakRequest> suspendQueueCopy = new ArrayList<>(suspendQueue);

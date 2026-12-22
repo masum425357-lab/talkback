@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `96870e1b73c6d33aa10595f3abe1cf4dc74e1c82` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T20:11:43Z |
+| Updated (UTC) | 2026-12-22T20:12:10Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51157542761 |
 
 ## What is happening
@@ -14,11 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :extractDeepLinksPhoneRelease
-> Task :braillebrltty:extractDeepLinksPhoneRelease
-
-> Task :braillebrltty:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.brltty" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
 Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
 Recommendation: remove package="com.google.android.accessibility.braille.brltty" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
 
@@ -134,4 +129,9 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :talkback:bundleLibRuntimeToJarPhoneRelease
 > Task :desugarPhoneReleaseFileDependencies
 > Task :mergePhoneReleaseStartupProfile
+> Task :processPhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
+> Task :compilePhoneReleaseJavaWithJavac
+> Task :brailleime:bundleLibRuntimeToJarPhoneRelease
+> Task :dexBuilderPhoneRelease
 ```

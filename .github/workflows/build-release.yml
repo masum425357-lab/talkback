@@ -16,6 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Check out repository
         id: checkout
@@ -24,25 +25,7 @@ jobs:
       - name: Publish running status
         if: github.ref == 'refs/heads/master'
         continue-on-error: true
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          {
-            echo '# Build status'
-            echo ''
-            echo '| Field | Value |'
-            echo '|---|---|'
-            echo '| State | running |'
-            echo '| Commit | `${{ github.sha }}` |'
-            echo '| Ref | `${{ github.ref_name }}` |'
-            echo '| Trigger | ${{ github.event_name }} |'
-            echo '| Updated (UTC) |' $(date -u +%Y-%m-%dT%H:%M:%SZ) '|'
-            echo '| Run | https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} |'
-          } > build-status.md
-          git add build-status.md
-          git commit -m 'Build status: running [skip ci]' || true
-          git pull --rebase origin master
-          git push origin HEAD:master
+        run: bash ci/status.sh running 'checkout' 'Repository checked out. Preparing Java and Gradle.'
 
       - name: Set up Java 17
         id: java
@@ -51,13 +34,23 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Publish Java status
+        if: github.ref == 'refs/heads/master'
+        continue-on-error: true
+        run: bash ci/status.sh running 'java' 'Java 17 is ready. Setting up Gradle next.'
+
       - name: Set up Gradle 8.13
         id: gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.13'
 
-      - name: Build debug APK
+      - name: Publish Gradle status
+        if: github.ref == 'refs/heads/master'
+        continue-on-error: true
+        run: bash ci/status.sh running 'gradle' 'Gradle 8.13 is ready. Starting the APK build.'
+
+      - name: Build APK
         id: build
         shell: bash
         run: |
@@ -65,66 +58,27 @@ jobs:
           export ANDROID_SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
           export ANDROID_HOME="$ANDROID_SDK"
           chmod +x build.sh
+          bash ci/status.sh running 'build.sh' 'Gradle build started. The log tail below refreshes every 25 seconds.' || true
+          ( while true; do sleep 25; bash ci/status.sh running 'build.sh (live)' 'Gradle is still running. Latest log lines are shown below.' || true; done ) &
+          heartbeat=$!
+          trap 'kill "$heartbeat" 2>/dev/null || true' EXIT
           bash build.sh 2>&1 | tee build.log
 
       - name: Publish success status
         if: success() && github.ref == 'refs/heads/master'
         continue-on-error: true
-        shell: bash
-        run: |
-          APK=$(find . -name '*.apk' -type f | head -n 1)
-          {
-            echo '# Build status'
-            echo ''
-            echo '| Field | Value |'
-            echo '|---|---|'
-            echo '| State | succeeded |'
-            echo '| Commit | `${{ github.sha }}` |'
-            echo '| APK | `'${APK:-not found}'` |'
-            echo '| Release | v1.0.${{ github.run_number }} |'
-            echo '| Updated (UTC) |' $(date -u +%Y-%m-%dT%H:%M:%SZ) '|'
-            echo '| Run | https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} |'
-          } > build-status.md
-          git add build-status.md
-          git commit -m 'Build status: succeeded [skip ci]' || true
-          git pull --rebase origin master
-          git push origin HEAD:master
+        run: bash ci/status.sh succeeded 'completed' 'APK built successfully. Uploading artifact and creating release.'
 
       - name: Publish failure status
         if: failure() && github.ref == 'refs/heads/master'
         continue-on-error: true
-        run: |
-          {
-            echo '# Build status'
-            echo ''
-            echo '| Field | Value |'
-            echo '|---|---|'
-            echo '| State | failed |'
-            echo '| Commit | `${{ github.sha }}` |'
-            echo '| Updated (UTC) |' $(date -u +%Y-%m-%dT%H:%M:%SZ) '|'
-            echo '| Run | https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }} |'
-            echo ''
-            echo '## Step outcomes'
-            echo '- checkout: ${{ steps.checkout.outcome }}'
-            echo '- java: ${{ steps.java.outcome }}'
-            echo '- gradle: ${{ steps.gradle.outcome }}'
-            echo '- build: ${{ steps.build.outcome }}'
-            echo ''
-            echo '## Build log tail'
-            echo '```text'
-            if [ -f build.log ]; then tail -n 150 build.log || true; else echo 'build.log was not created'; fi
-            echo '```'
-          } > build-status.md
-          git add build-status.md
-          git commit -m 'Build status: failed [skip ci]' || true
-          git pull --rebase origin master
-          git push origin HEAD:master
+        run: bash ci/status.sh failed 'build.sh' 'Build failed. The last 120 log lines are shown below.'
 
-      - name: Upload failure log
-        if: failure()
+      - name: Upload build log
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: build-failure-log
+          name: build-log
           path: build.log
           if-no-files-found: warn
 

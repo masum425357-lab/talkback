@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `7f2883c52596d72abed12e6ecd5f565bbe6f17f7` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T05:54:46Z |
+| Updated (UTC) | 2026-12-22T05:55:12Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50984801330 |
 
 ## What is happening
@@ -14,19 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :braillebrltty:preparePhoneReleaseArtProfile
-> Task :braillecommon:preparePhoneReleaseArtProfile
-> Task :brailledisplay:preparePhoneReleaseArtProfile
-> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
-> Task :brailleime:preparePhoneReleaseArtProfile
-> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
-> Task :brailleinterfaces:preparePhoneReleaseArtProfile
-> Task :brailletranslate:preparePhoneReleaseArtProfile
-> Task :materialpreference:preparePhoneReleaseArtProfile
-> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
-> Task :talkback:preparePhoneReleaseArtProfile
-> Task :braillebrltty:mergePhoneReleaseShaders
-> Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
 > Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
 > Task :braillebrltty:mergePhoneReleaseAssets
 > Task :braillecommon:mergePhoneReleaseShaders
@@ -134,4 +121,17 @@ w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/and
 w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/MagnificationCoordinateConfig.kt:62:73 'getter for centerY: Float' is deprecated. Deprecated in Java
 w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:19:35 'getter for defaultDisplay: Display!' is deprecated. Deprecated in Java
 w: file:///home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/coordinate/Util.kt:21:15 'getMetrics(DisplayMetrics!): Unit' is deprecated. Deprecated in Java
+
+> Task :mergePhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
+> Task :materialflags:bundleLibCompileToJarPhoneRelease
+
+> Task :utils:compilePhoneReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :materialflags:bundleLibRuntimeToDirPhoneRelease
+> Task :utils:bundleLibCompileToJarPhoneRelease
 ```

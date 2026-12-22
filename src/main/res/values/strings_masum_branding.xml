@@ -1,4 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="talkback_preferences_title">Masum settings</string>
+    <string name="talkback_title">Masum Screen Reader</string>
+    <string name="talkback_preferences_title">Masum Screen Reader settings</string>
+    <string name="talkback_service_summary">Use Masum Screen Reader to hear items spoken aloud</string>
+    <string name="talkback_service_description">When Masum Screen Reader is on, it provides spoken feedback so that you can use your device without looking at the screen. This can be helpful for people who are blind or have low vision.\n\nTo navigate using Masum Screen Reader:\n•  Swipe right or left to move between items\n•  Double-tap to activate an item\n•  Drag two fingers to scroll\n\nTo turn off Masum Screen Reader:\n•  Tap the switch. You’ll see an outline. Double-tap the switch.\n•  On the confirmation message, tap OK. Then double-tap OK.</string>
+    <string name="talkback_service_html_description"><![CDATA[When Masum Screen Reader is on, it provides spoken feedback so that you can use your device without looking at the screen. Masum Screen Reader is intended for situations or people who have difficulty seeing the screen.<br><br><b>How to use Masum Screen Reader</b><br>• Swipe right or left to move between items<br>• Double-tap to activate an item<br>• Drag 2 fingers to scroll<br><b>How to turn off Masum Screen Reader</b><br>1. In Settings, tap <b>Use Masum Screen Reader</b>. There will be an outline. Double-tap it.<br>2. On the confirmation message, tap <b>Stop</b>. There will be an outline. Double-tap it.]]></string>
+    <string name="label_manager_no_packages_message">There are currently no custom labels\n\n<b>How to create a custom label</b>\nNavigate to an unlabeled image and add a label from the Masum Screen Reader menu</string>
+    <string name="title_pref_category_context_menu">Customize Masum Screen Reader menu</string>
+    <string name="pref_category_context_menu_summary">To use the Masum Screen Reader menu, tap the screen with 3 fingers. You can also swipe up then right, or swipe down then right.</string>
+    <string name="pref_category_context_menu_summary_xr">To use the Masum Screen Reader menu, turn your secondary palm in and pinch.</string>
+    <string name="pref_category_context_menu_summary_single_finger">To use the Masum Screen Reader menu, swipe down then right.</string>
+    <string name="title_pref_category_reduce_latency_summary">These settings can reduce the delay before Masum Screen Reader announcements</string>
+    <string name="message_of_typing_focus_delay_reduction_confirm_dialog">When typing focus delay is set below 0.3 seconds, double-tap to type will be very difficult to perform. Choose \"Switch\" to automatically switch to lift to type.\n\nTo use lift-to-type, hold your finger to select any key, then lift for typing.\n\nYou can customize this in Masum Screen Reader settings.</string>
+    <string name="value_stream_accessibility">Masum</string>
+    <string name="talkback_service_state_on">Masum Screen Reader on</string>
+    <string name="talkback_service_state_off">Masum Screen Reader off</string>
+    <string name="talkback_state_on">Masum Screen Reader on</string>
+    <string name="talkback_state_off">Masum Screen Reader off</string>
 </resources>

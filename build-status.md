@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `686b7095a052cb81c9cb4ae05b82c7291ba5f4c4` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T21:26:44Z |
+| Updated (UTC) | 2026-12-22T21:27:11Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51173779142 |
 
 ## What is happening
@@ -82,4 +82,11 @@ WARNING: The option setting 'android.jetifier.ignorelist=proguard.jar' is experi
 Checking the license for package NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/licenses
 License for package NDK (Side by side) 21.4.7075529 accepted.
 Preparing "Install NDK (Side by side) 21.4.7075529 v.21.4.7075529".
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" ready.
+Installing NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/ndk/21.4.7075529
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" complete.
+"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" finished.
+
+> Task :preBuild UP-TO-DATE
+> Task :prePhoneReleaseBuild UP-TO-DATE
 ```

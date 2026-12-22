@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `686b7095a052cb81c9cb4ae05b82c7291ba5f4c4` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T21:29:29Z |
+| Updated (UTC) | 2026-12-22T21:29:56Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51173779142 |
 
 ## What is happening
@@ -14,8 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :generatePhoneReleaseResources
-
 > Task :talkback:compilePhoneReleaseJavaWithJavac
 /home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
     public abstract byte[] imageBytes();
@@ -134,4 +132,6 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :talkback:bundleLibCompileToJarPhoneRelease
 > Task :desugarPhoneReleaseFileDependencies
 > Task :mergePhoneReleaseStartupProfile
+> Task :processPhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
 ```

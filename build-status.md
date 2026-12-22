@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `96870e1b73c6d33aa10595f3abe1cf4dc74e1c82` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T20:09:28Z |
+| Updated (UTC) | 2026-12-22T20:09:54Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51157542761 |
 
 ## What is happening
@@ -14,83 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-
-> Configure project :braillebrltty
-Checking the license for package NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/licenses
-License for package NDK (Side by side) 21.4.7075529 accepted.
-Preparing "Install NDK (Side by side) 21.4.7075529 v.21.4.7075529".
-"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" ready.
-Installing NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/ndk/21.4.7075529
-"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" complete.
-"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" finished.
-
-> Task :preBuild UP-TO-DATE
-> Task :prePhoneReleaseBuild UP-TO-DATE
-> Task :mergePhoneReleaseJniLibFolders
-> Task :braillebrltty:createBrlttyKeyTablesZip
-> Task :braillebrltty:preBuild
-> Task :braillebrltty:preWearReleaseBuild
-> Task :proguard:compileJava
-> Task :proguard:processResources NO-SOURCE
-> Task :proguard:classes
-> Task :proguard:jar
-> Task :braillecommon:preBuild UP-TO-DATE
-> Task :braillecommon:prePhoneReleaseBuild UP-TO-DATE
-> Task :braillecommon:mergePhoneReleaseJniLibFolders
-> Task :braillecommon:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :braillecommon:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailledisplay:preBuild UP-TO-DATE
-> Task :brailledisplay:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailledisplay:mergePhoneReleaseJniLibFolders
-> Task :brailledisplay:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailledisplay:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailledisplayanalytics:preBuild UP-TO-DATE
-> Task :brailledisplayanalytics:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailledisplayanalytics:mergePhoneReleaseJniLibFolders
-> Task :brailledisplayanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailledisplayanalytics:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleime:preBuild UP-TO-DATE
-> Task :brailleime:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleime:mergePhoneReleaseJniLibFolders
-> Task :brailleime:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleime:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleimeanalytics:preBuild UP-TO-DATE
-> Task :brailleimeanalytics:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleimeanalytics:mergePhoneReleaseJniLibFolders
-> Task :brailleimeanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleimeanalytics:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleinterfaces:preBuild UP-TO-DATE
-> Task :brailleinterfaces:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleinterfaces:mergePhoneReleaseJniLibFolders
-> Task :brailleinterfaces:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleinterfaces:copyPhoneReleaseJniLibsProjectOnly
-> Task :braillebrltty:configureNdkBuildRelease[arm64-v8a]
-> Task :brailletranslate:createTranslationTablesZip
-> Task :brailletranslate:preBuild
-> Task :brailletranslate:preWearReleaseBuild
-> Task :brailletranslate:configureNdkBuildRelease[arm64-v8a]
-
-> Task :braillebrltty:buildNdkBuildRelease[arm64-v8a]
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/BrlttyWrapper.c:339:27: warning: passing 'jbyte *' (aka 'signed char *') to parameter of type 'unsigned char *' converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:   if (!brltty_writeWindow(bytes, patternLen)) {
-C/C++:                           ^~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.h:89:35: note: passing argument to parameter 'dotPattern' here
-C/C++: brltty_writeWindow(unsigned char *dotPattern, size_t size);
-C/C++:                                   ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/BrlttyWrapper.c:399:9: warning: initializing 'char *' with an expression of type 'jbyte *' (aka 'signed char *') converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:   char *writeptr = b;
-C/C++:         ^          ~
-C/C++: 2 warnings generated.
-C/C++: In file included from /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.c:46:
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/config.h:534:9: warning: 'WRITABLE_DIRECTORY' macro redefined [-Wmacro-redefined]
-C/C++: #define WRITABLE_DIRECTORY "/run/brltty"
-C/C++:         ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/prologue.h:409:9: note: previous definition is here
-C/C++: #define WRITABLE_DIRECTORY ""
-C/C++:         ^
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/libbrltty.c:331:52: warning: passing 'char [1]' to parameter of type 'const unsigned char *' converts between pointers to integer types with different sign [-Wpointer-sign]
-C/C++:       setLogKeyEventsFlag(brailleDisplay.keyTable, "");
-C/C++:                                                    ^~
 C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/ktb.h:65:72: note: passing argument to parameter 'flag' here
 C/C++: extern void setLogKeyEventsFlag (KeyTable *table, const unsigned char *flag);
 C/C++:                                                                        ^
@@ -131,7 +54,84 @@ C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywr
 C/C++:   putLittleEndian32(&lineCoding.dwDTERate, baud);
 C/C++:                      ^~~~~~~~~~~~~~~~~~~~
 C/C++: 1 warning generated.
-
-> Task :brailletranslate:buildNdkBuildRelease[arm64-v8a]
-> Task :brailletranslate:configureNdkBuildRelease[armeabi-v7a]
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Programs/menu.c:42:2: warning: file globbing support not available on this platform [-W#warnings]
+C/C++: #warning file globbing support not available on this platform
+C/C++:  ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/FreedomScientific/braille.c:651:13: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+C/C++:     .baud = 57600
+C/C++:             ^~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/FreedomScientific/braille.c:650:5: note: previous initialization is here
+C/C++:     SERIAL_DEFAULT_PARAMETERS,
+C/C++:     ^~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:73:11: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
+C/C++:   .baud = SERIAL_DEFAULT_BAUD, \
+C/C++:           ^~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:66:29: note: expanded from macro 'SERIAL_DEFAULT_BAUD'
+C/C++: #define SERIAL_DEFAULT_BAUD 9600
+C/C++:                             ^~~~
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/HumanWare/braille.c:965:13: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+C/C++:     .baud = 115200,
+C/C++:             ^~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/HumanWare/braille.c:964:5: note: previous initialization is here
+C/C++:     SERIAL_DEFAULT_PARAMETERS,
+C/C++:     ^~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:73:11: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
+C/C++:   .baud = SERIAL_DEFAULT_BAUD, \
+C/C++:           ^~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:66:29: note: expanded from macro 'SERIAL_DEFAULT_BAUD'
+C/C++: #define SERIAL_DEFAULT_BAUD 9600
+C/C++:                             ^~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/HumanWare/braille.c:966:15: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+C/C++:     .parity = SERIAL_PARITY_EVEN
+C/C++:               ^~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/HumanWare/braille.c:964:5: note: previous initialization is here
+C/C++:     SERIAL_DEFAULT_PARAMETERS,
+C/C++:     ^~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:76:13: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
+C/C++:   .parity = SERIAL_DEFAULT_PARITY, \
+C/C++:             ^~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:69:31: note: expanded from macro 'SERIAL_DEFAULT_PARITY'
+C/C++: #define SERIAL_DEFAULT_PARITY SERIAL_PARITY_NONE
+C/C++:                               ^~~~~~~~~~~~~~~~~~
+C/C++: 2 warnings generated.
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3337:21: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+C/C++:             .baud = brl->data->protocol->serialBaud,
+C/C++:                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3336:13: note: previous initialization is here
+C/C++:             SERIAL_DEFAULT_PARAMETERS,
+C/C++:             ^~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:73:11: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
+C/C++:   .baud = SERIAL_DEFAULT_BAUD, \
+C/C++:           ^~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:66:29: note: expanded from macro 'SERIAL_DEFAULT_BAUD'
+C/C++: #define SERIAL_DEFAULT_BAUD 9600
+C/C++:                             ^~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3338:23: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+C/C++:             .parity = brl->data->protocol->serialParity
+C/C++:                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/Baum/braille.c:3336:13: note: previous initialization is here
+C/C++:             SERIAL_DEFAULT_PARAMETERS,
+C/C++:             ^~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:76:13: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
+C/C++:   .parity = SERIAL_DEFAULT_PARITY, \
+C/C++:             ^~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:69:31: note: expanded from macro 'SERIAL_DEFAULT_PARITY'
+C/C++: #define SERIAL_DEFAULT_PARITY SERIAL_PARITY_NONE
+C/C++:                               ^~~~~~~~~~~~~~~~~~
+C/C++: 2 warnings generated.
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/BrailleMemo/braille.c:302:13: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
+C/C++:     .baud = 9600
+C/C++:             ^~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/BrailleMemo/braille.c:301:5: note: previous initialization is here
+C/C++:     SERIAL_DEFAULT_PARAMETERS,
+C/C++:     ^~~~~~~~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:73:11: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
+C/C++:   .baud = SERIAL_DEFAULT_BAUD, \
+C/C++:           ^~~~~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:66:29: note: expanded from macro 'SERIAL_DEFAULT_BAUD'
+C/C++: #define SERIAL_DEFAULT_BAUD 9600
+C/C++:                             ^~~~
+C/C++: 1 warning generated.
 ```

@@ -2,6 +2,7 @@ package com.google.android.accessibility.talkback;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.content.SharedPreferences;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
@@ -11,6 +12,7 @@ import androidx.preference.PreferenceManager;
 
 /** TalkBack service with physical phone-button shortcuts. */
 public class MasumTalkBackService extends TalkBackService {
+  private static final String TAG = "MasumPhoneButtons";
   private static final String ENABLED_KEY = "phone_button_shortcuts_enabled";
   private static final String[] ACTION_KEYS = {
     "phone_button_next",
@@ -26,8 +28,15 @@ public class MasumTalkBackService extends TalkBackService {
 
   @Override
   protected boolean onKeyEventInternal(KeyEvent event) {
-    if (handlePhoneButton(event)) {
-      return true;
+    try {
+      if (handlePhoneButton(event)) {
+        return true;
+      }
+    } catch (RuntimeException error) {
+      Log.e(
+          TAG,
+          "Phone button shortcut failed for keyCode=" + event.getKeyCode(),
+          error);
     }
     return super.onKeyEventInternal(event);
   }
@@ -57,10 +66,13 @@ public class MasumTalkBackService extends TalkBackService {
 
     for (String actionKey : ACTION_KEYS) {
       if (prefs.getInt(actionKey, KeyEvent.KEYCODE_UNKNOWN) == keyCode) {
-        if (performShortcut(actionKey)) {
+        boolean handled = performShortcut(actionKey);
+        if (handled) {
           handledKeyCode = keyCode;
+          Log.d(TAG, "Handled " + actionKey + " for keyCode=" + keyCode);
           return true;
         }
+        Log.w(TAG, "Could not perform " + actionKey + " for keyCode=" + keyCode);
         return false;
       }
     }
@@ -82,6 +94,7 @@ public class MasumTalkBackService extends TalkBackService {
         toggleSuspend();
         return true;
       default:
+        Log.w(TAG, "Unknown action: " + actionKey);
         return false;
     }
   }
@@ -89,16 +102,22 @@ public class MasumTalkBackService extends TalkBackService {
   private boolean moveAccessibilityFocus(int direction) {
     AccessibilityNodeInfo root = getRootInActiveWindow();
     if (root == null) {
+      Log.w(TAG, "No active window for focus movement");
       return false;
     }
     AccessibilityNodeInfo current = root.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
     AccessibilityNodeInfo target = (current != null ? current : root).focusSearch(direction);
-    return target != null && target.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS);
+    if (target == null) {
+      Log.w(TAG, "No focus target in direction " + direction);
+      return false;
+    }
+    return target.performAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS);
   }
 
   private boolean scrollForward() {
     AccessibilityNodeInfo root = getRootInActiveWindow();
     if (root == null) {
+      Log.w(TAG, "No active window for scrolling");
       return false;
     }
     @Nullable AccessibilityNodeInfo node = root.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
@@ -108,26 +127,37 @@ public class MasumTalkBackService extends TalkBackService {
     while (node != null && !node.isScrollable()) {
       node = node.getParent();
     }
-    return node != null && node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);
+    if (node == null) {
+      Log.w(TAG, "No scrollable container found");
+      return false;
+    }
+    return node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);
   }
 
   private boolean activateFocusedItem() {
     AccessibilityNodeInfo root = getRootInActiveWindow();
     if (root == null) {
+      Log.w(TAG, "No active window for activation");
       return false;
     }
     AccessibilityNodeInfo focused = root.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
-    return focused != null && focused.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+    if (focused == null) {
+      Log.w(TAG, "No accessibility-focused item to activate");
+      return false;
+    }
+    return focused.performAction(AccessibilityNodeInfo.ACTION_CLICK);
   }
 
   private void toggleSuspend() {
     suspended = !suspended;
     setTouchExplorationEnabled(!suspended);
+    Log.i(TAG, suspended ? "Screen reader suspended" : "Screen reader resumed");
   }
 
   private void setTouchExplorationEnabled(boolean enabled) {
     AccessibilityServiceInfo info = getServiceInfo();
     if (info == null) {
+      Log.w(TAG, "Service info unavailable; touch exploration not changed");
       return;
     }
     if (enabled) {

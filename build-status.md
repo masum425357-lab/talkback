@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `61ed918b93b5a4df51544a8fe8adac5385507ae4` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T20:00:06Z |
+| Updated (UTC) | 2026-12-22T20:00:33Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51154961988 |
 
 ## What is happening
@@ -14,7 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreference:writePhoneReleaseAarMetadata UP-TO-DATE
 > Task :materialpreferencecompose:writePhoneReleaseAarMetadata UP-TO-DATE
 > Task :utils:writePhoneReleaseAarMetadata UP-TO-DATE
 > Task :generatePhoneReleaseResValues UP-TO-DATE
@@ -134,4 +133,5 @@ Note: Recompile with -Xlint:deprecation for details.
 1 warning
 
 > Task :talkback:compilePhoneReleaseJavaWithJavac FAILED
+> Task :mergeExtDexPhoneRelease
 ```

@@ -11,7 +11,6 @@ import androidx.preference.PreferenceManager;
 
 /** TalkBack service with physical phone-button shortcuts. */
 public class MasumTalkBackService extends TalkBackService {
-  private static final String PREFS = "com.google.android.accessibility.talkback_preferences";
   private static final String ENABLED_KEY = "phone_button_shortcuts_enabled";
   private static final String[] ACTION_KEYS = {
     "phone_button_next",

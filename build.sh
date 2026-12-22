@@ -37,21 +37,37 @@ fi
 echo "#### Apply speech latency and branding hotfix"
 python3 - <<'PY'
 from pathlib import Path
+
+# Speech queue: interrupt stale utterances and prewarm the fallback engine.
 p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/SpeechController.java')
 s = p.read_text(encoding='utf-8')
 s = s.replace('public int mQueueMode = QUEUE_MODE_BIT_DEFAULT;', 'public int mQueueMode = QUEUE_MODE_INTERRUPT;')
 p.write_text(s, encoding='utf-8')
+
 p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/SpeechControllerImpl.java')
 s = p.read_text(encoding='utf-8')
 s = s.replace('this.catchIndexOutOfBounds = catchIndexOutOfBounds;', 'this.catchIndexOutOfBounds = catchIndexOutOfBounds;\n    failoverTts.primeTtsEngine();')
+if '.setFlags(AudioAttributes.FLAG_LOW_LATENCY)' not in s:
+    s = s.replace('new AudioAttributes.Builder()', 'new AudioAttributes.Builder()\n            .setFlags(AudioAttributes.FLAG_LOW_LATENCY)', 1)
 p.write_text(s, encoding='utf-8')
+
+# Event pipeline: process queued events in 16 ms slices and react sooner to focus/scroll.
 p = Path('talkback/src/main/java/com/google/android/accessibility/talkback/eventprocessor/AccessibilityEventProcessor.java')
 s = p.read_text(encoding='utf-8')
-s = s.replace('int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 3000;', 'int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 300;')
-s = s.replace('public static final long DELAY_AUTO_AFTER_STATE = 200;', 'public static final long DELAY_AUTO_AFTER_STATE = 80;')
-s = s.replace('public static final long DELAY_SELECTED_AFTER_FOCUS = 200;', 'public static final long DELAY_SELECTED_AFTER_FOCUS = 100;')
-s = s.replace('public static final long EVENT_PROCESSING_DELAY = 150;', 'public static final long EVENT_PROCESSING_DELAY = 50;')
+s = s.replace('int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 3000;', 'int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 16;')
+s = s.replace('public static final long DELAY_AUTO_AFTER_STATE = 200;', 'public static final long DELAY_AUTO_AFTER_STATE = 32;')
+s = s.replace('public static final long DELAY_SELECTED_AFTER_FOCUS = 200;', 'public static final long DELAY_SELECTED_AFTER_FOCUS = 32;')
+s = s.replace('public static final long EVENT_PROCESSING_DELAY = 150;', 'public static final long EVENT_PROCESSING_DELAY = 16;')
 p.write_text(s, encoding='utf-8')
+
+# Explicitly harden the release variant as non-debuggable.
+p = Path('build.gradle')
+s = p.read_text(encoding='utf-8')
+if 'debuggable false' not in s:
+    s = s.replace('minifyEnabled false\n            shrinkResources false', 'minifyEnabled false\n            debuggable false\n            shrinkResources false')
+p.write_text(s, encoding='utf-8')
+
+# Apply Masum Screen Reader branding.
 files = list(Path('.').rglob('values/strings*.xml')) + list(Path('.').rglob('values-bn/strings*.xml'))
 for p in files:
     s = p.read_text(encoding='utf-8')

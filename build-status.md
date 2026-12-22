@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `a61347d31f70836edb16be5a06cd950a62ef5da6` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T00:33:08Z |
+| Updated (UTC) | 2026-12-22T00:33:35Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50935751214 |
 
 ## What is happening
@@ -15,123 +15,123 @@ Gradle is still running. Latest log lines are shown below.
 ## Build log tail (last 120 lines)
 ```text
 
-openjdk version "17.0.21.1" 2026-11-17
-OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
-OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+> Task :brailledisplayanalytics:extractDeepLinksPhoneRelease
 
-Welcome to Gradle 8.13!
+> Task :brailledisplayanalytics:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.brailledisplay.analytics" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplayanalytics/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.brailledisplay.analytics" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplayanalytics/src/main/AndroidManifest.xml.
 
-Here are the highlights of this release:
- - Daemon JVM auto-provisioning
- - Enhancements for Scala plugin and JUnit testing
- - Improvements for build authors and plugin developers
+> Task :brailleime:extractDeepLinksPhoneRelease
 
-For more details see https://docs.gradle.org/8.13/release-notes.html
+> Task :brailleime:processPhoneReleaseManifest
+package="com.google.android.accessibility.brailleime" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleime/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.brailleime" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleime/src/main/AndroidManifest.xml.
 
+> Task :brailleimeanalytics:extractDeepLinksPhoneRelease
 
-------------------------------------------------------------
-Gradle 8.13
-------------------------------------------------------------
+> Task :brailleimeanalytics:processPhoneReleaseManifest
+package="com.google.android.accessibility.brailleime.analytics" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleimeanalytics/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.brailleime.analytics" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailleimeanalytics/src/main/AndroidManifest.xml.
 
-Build time:    2025-02-25 09:22:14 UTC
-Revision:      073314332697ba45c16c0a0ce1891fa6794179ff
+> Task :brailleinterfaces:extractDeepLinksPhoneRelease
 
-Kotlin:        2.0.21
-Groovy:        3.0.22
-Ant:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024
-Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
-Daemon JVM:    /usr/lib/jvm/temurin-17-jdk-amd64 (no JDK specified, using current Java home)
-OS:            Linux 7.0.0-1024-azure amd64
+> Task :brailleinterfaces:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.interfaces" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.interfaces" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/interfaces/src/main/AndroidManifest.xml.
 
-#### gradle   assemblePhoneRelease
-Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :brailletranslate:extractDeepLinksPhoneRelease
 
-> Configure project :
-WARNING: The option setting 'android.jetifier.ignorelist=proguard.jar' is experimental.
+> Task :brailletranslate:processPhoneReleaseManifest
+package="com.google.android.accessibility.braille.translate" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.braille.translate" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/translate/src/main/AndroidManifest.xml.
 
-> Configure project :braillebrltty
-Checking the license for package NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/licenses
-License for package NDK (Side by side) 21.4.7075529 accepted.
-Preparing "Install NDK (Side by side) 21.4.7075529 v.21.4.7075529".
-"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" ready.
-Installing NDK (Side by side) 21.4.7075529 in /usr/local/lib/android/sdk/ndk/21.4.7075529
-"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" complete.
-"Install NDK (Side by side) 21.4.7075529 v.21.4.7075529" finished.
+> Task :materialpreference:extractDeepLinksPhoneRelease
 
-> Task :braillecommon:preBuild UP-TO-DATE
-> Task :preBuild UP-TO-DATE
-> Task :braillecommon:prePhoneReleaseBuild UP-TO-DATE
-> Task :prePhoneReleaseBuild UP-TO-DATE
-> Task :braillecommon:mergePhoneReleaseJniLibFolders
-> Task :braillebrltty:createBrlttyKeyTablesZip
-> Task :braillebrltty:preBuild
-> Task :braillebrltty:preWearReleaseBuild
-> Task :mergePhoneReleaseJniLibFolders
-> Task :brailledisplay:preBuild UP-TO-DATE
-> Task :brailledisplay:prePhoneReleaseBuild UP-TO-DATE
-> Task :braillecommon:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailledisplay:mergePhoneReleaseJniLibFolders
-> Task :brailledisplay:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :braillecommon:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailledisplay:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailledisplayanalytics:preBuild UP-TO-DATE
-> Task :brailledisplayanalytics:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleime:preBuild UP-TO-DATE
-> Task :brailleime:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleime:mergePhoneReleaseJniLibFolders
-> Task :brailledisplayanalytics:mergePhoneReleaseJniLibFolders
-> Task :brailledisplayanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleime:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailledisplayanalytics:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleimeanalytics:preBuild UP-TO-DATE
-> Task :brailleime:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleinterfaces:preBuild UP-TO-DATE
-> Task :brailleimeanalytics:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleinterfaces:prePhoneReleaseBuild UP-TO-DATE
-> Task :brailleinterfaces:mergePhoneReleaseJniLibFolders
-> Task :brailleimeanalytics:mergePhoneReleaseJniLibFolders
-> Task :brailleimeanalytics:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleinterfaces:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :brailleimeanalytics:copyPhoneReleaseJniLibsProjectOnly
-> Task :brailleinterfaces:copyPhoneReleaseJniLibsProjectOnly
-> Task :materialflags:preBuild UP-TO-DATE
-> Task :materialflags:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialflags:mergePhoneReleaseJniLibFolders
-> Task :materialflags:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialflags:copyPhoneReleaseJniLibsProjectOnly
-> Task :materialpreference:preBuild UP-TO-DATE
-> Task :materialpreference:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialpreference:mergePhoneReleaseJniLibFolders
-> Task :materialpreference:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialpreference:copyPhoneReleaseJniLibsProjectOnly
-> Task :materialpreferencecompose:preBuild UP-TO-DATE
-> Task :materialpreferencecompose:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialpreferencecompose:mergePhoneReleaseJniLibFolders
-> Task :materialpreferencecompose:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectOnly
-> Task :talkback:preBuild UP-TO-DATE
-> Task :talkback:prePhoneReleaseBuild UP-TO-DATE
-> Task :talkback:mergePhoneReleaseJniLibFolders
-> Task :talkback:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :talkback:copyPhoneReleaseJniLibsProjectOnly
-> Task :utils:preBuild UP-TO-DATE
-> Task :utils:prePhoneReleaseBuild UP-TO-DATE
-> Task :utils:mergePhoneReleaseJniLibFolders
-> Task :utils:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :utils:copyPhoneReleaseJniLibsProjectOnly
-> Task :braillecommon:generatePhoneReleaseResValues
-> Task :braillecommon:generatePhoneReleaseResources
-> Task :brailletranslate:createTranslationTablesZip
-> Task :brailletranslate:preBuild
-> Task :brailletranslate:preWearReleaseBuild
-> Task :brailletranslate:configureNdkBuildRelease[arm64-v8a]
-> Task :braillebrltty:configureNdkBuildRelease[arm64-v8a]
-> Task :proguard:compileJava
-> Task :proguard:processResources NO-SOURCE
-> Task :proguard:classes
-> Task :proguard:jar
-> Task :braillecommon:packagePhoneReleaseResources
-> Task :brailleinterfaces:generatePhoneReleaseResValues
-> Task :brailleinterfaces:generatePhoneReleaseResources
-> Task :brailleinterfaces:packagePhoneReleaseResources
+> Task :materialpreference:processPhoneReleaseManifest
+package="com.google.android.accessibility.material.preference" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.preference" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/preference/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
+
+> Task :materialpreferencecompose:extractDeepLinksPhoneRelease
+
+> Task :materialpreferencecompose:processPhoneReleaseManifest
+package="com.google.android.accessibility.material.preference.compose" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.material.preference.compose" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml.
+/home/runner/work/talkback/talkback/material/preference/compose/src/main/AndroidManifest.xml:4:3-6:39 Warning:
+	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
+
+> Task :talkback:extractDeepLinksPhoneRelease
+
+> Task :talkback:processPhoneReleaseManifest
+package="com.google.android.accessibility.talkback" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.google.android.accessibility.talkback" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/talkback/src/main/AndroidManifest.xml.
+
+> Task :braillebrltty:preparePhoneReleaseArtProfile
+> Task :braillecommon:preparePhoneReleaseArtProfile
+> Task :brailledisplay:preparePhoneReleaseArtProfile
+> Task :brailledisplayanalytics:preparePhoneReleaseArtProfile
+> Task :brailleime:preparePhoneReleaseArtProfile
+> Task :brailleimeanalytics:preparePhoneReleaseArtProfile
+> Task :brailleinterfaces:preparePhoneReleaseArtProfile
+> Task :brailletranslate:preparePhoneReleaseArtProfile
+> Task :materialpreference:preparePhoneReleaseArtProfile
+> Task :materialpreferencecompose:preparePhoneReleaseArtProfile
+> Task :talkback:preparePhoneReleaseArtProfile
+> Task :braillebrltty:mergePhoneReleaseShaders
+> Task :braillebrltty:compilePhoneReleaseShaders NO-SOURCE
+> Task :braillebrltty:generatePhoneReleaseAssets UP-TO-DATE
+> Task :braillebrltty:mergePhoneReleaseAssets
+> Task :braillecommon:mergePhoneReleaseShaders
+> Task :braillecommon:compilePhoneReleaseShaders NO-SOURCE
+> Task :braillecommon:generatePhoneReleaseAssets UP-TO-DATE
+> Task :braillecommon:mergePhoneReleaseAssets
+> Task :brailledisplay:mergePhoneReleaseShaders
+> Task :brailledisplay:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailledisplay:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailledisplay:mergePhoneReleaseAssets
+> Task :brailledisplayanalytics:mergePhoneReleaseShaders
+> Task :brailledisplayanalytics:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailledisplayanalytics:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailledisplayanalytics:mergePhoneReleaseAssets
+> Task :brailleime:mergePhoneReleaseShaders
+> Task :brailleime:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleime:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleime:mergePhoneReleaseAssets
+> Task :brailleimeanalytics:mergePhoneReleaseShaders
+> Task :brailleimeanalytics:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleimeanalytics:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleimeanalytics:mergePhoneReleaseAssets
+> Task :brailleinterfaces:mergePhoneReleaseShaders
+> Task :brailleinterfaces:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailleinterfaces:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailleinterfaces:mergePhoneReleaseAssets
+> Task :brailletranslate:mergePhoneReleaseShaders
+> Task :brailletranslate:compilePhoneReleaseShaders NO-SOURCE
+> Task :brailletranslate:generatePhoneReleaseAssets UP-TO-DATE
+> Task :brailletranslate:mergePhoneReleaseAssets
+> Task :materialpreference:mergePhoneReleaseShaders
+> Task :materialpreference:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialpreference:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialpreference:mergePhoneReleaseAssets
+> Task :materialpreferencecompose:mergePhoneReleaseShaders
+> Task :materialpreferencecompose:compilePhoneReleaseShaders NO-SOURCE
+> Task :materialpreferencecompose:generatePhoneReleaseAssets UP-TO-DATE
+> Task :materialpreferencecompose:mergePhoneReleaseAssets
+> Task :talkback:mergePhoneReleaseShaders
+> Task :talkback:compilePhoneReleaseShaders NO-SOURCE
+> Task :talkback:generatePhoneReleaseAssets UP-TO-DATE
+> Task :talkback:mergePhoneReleaseAssets
+> Task :braillebrltty:stripPhoneReleaseDebugSymbols
+> Task :braillebrltty:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :braillebrltty:extractDeepLinksForAarPhoneRelease
+> Task :braillebrltty:prepareLintJarForPublish
 ```

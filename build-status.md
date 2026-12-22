@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `59982a8acdc4417fc298bb6ae04d1ff4adfea156` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T19:31:27Z |
+| Updated (UTC) | 2026-12-22T19:31:55Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51149107727 |
 
 ## What is happening
@@ -14,7 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :checkPhoneReleaseAarMetadata
 > Task :generatePhoneReleaseResources
 > Task :talkback:bundleLibRuntimeToDirPhoneRelease
 > Task :createPhoneReleaseCompatibleScreenManifests
@@ -134,4 +133,5 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :talkback:bundleLibRuntimeToJarPhoneRelease
 > Task :desugarPhoneReleaseFileDependencies
 > Task :mergePhoneReleaseStartupProfile
+> Task :processPhoneReleaseResources
 ```

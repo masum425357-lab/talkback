@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `e3d7ece2a1405907c5b4b618e87ade80bc4fd7d2` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T18:53:10Z |
+| Updated (UTC) | 2026-12-22T18:53:37Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51140820823 |
 
 ## What is happening
@@ -14,8 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :extractDeepLinksPhoneRelease
-> Task :braillebrltty:extractDeepLinksPhoneRelease
 
 > Task :braillebrltty:processPhoneReleaseManifest
 package="com.google.android.accessibility.braille.brltty" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
@@ -134,4 +132,6 @@ Recommendation: remove package="com.google.android.accessibility.talkback" from 
 > Task :talkback:preparePhoneReleaseArtProfile
 > Task :utils:preparePhoneReleaseArtProfile
 > Task :talkback:bundleLibRuntimeToJarPhoneRelease
+> Task :processPhoneReleaseResources
+> Task :mergeExtDexPhoneRelease
 ```

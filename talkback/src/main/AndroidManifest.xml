@@ -51,6 +51,7 @@
             android:exported="true"
             android:label="Masum Key Shortcuts"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:settingsActivity="com.google.android.accessibility.talkback.preference.MasumKeyShortcutsActivity"
             android:directBootAware="true">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -59,6 +60,12 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/masum_key_service" />
         </service>
+
+        <activity
+            android:name="com.google.android.accessibility.talkback.preference.MasumKeyShortcutsActivity"
+            android:exported="true"
+            android:label="Masum Key Shortcuts"
+            android:theme="@style/TalkBackSettings" />
 
         <service
             android:icon="@drawable/icon"
@@ -127,7 +134,6 @@
             android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="true"
             android:theme="@style/TrainingActivityTheme"
-            android:windowSoftInputMode="adjustPan"
             android:directBootAware="true">
         </activity>
 

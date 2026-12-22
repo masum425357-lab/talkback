@@ -2,136 +2,136 @@
 
 | Field | Value |
 |---|---|
-| State | running |
-| Current step | build.sh (live) |
+| State | failed |
+| Current step | build.sh |
 | Commit | `1315ce06085c487ddcee2af2696813dcc3f9fc0b` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T12:56:58Z |
+| Updated (UTC) | 2026-12-22T12:57:08Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51062096225 |
 
 ## What is happening
-Gradle is still running. Latest log lines are shown below.
+Build failed. The last 120 log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :brailleinterfaces:bundlePhoneReleaseAar
-> Task :brailleinterfaces:mapPhoneReleaseSourceSetPaths
-> Task :dexBuilderPhoneRelease
-> Task :processPhoneReleaseJavaRes
-> Task :brailleinterfaces:mergePhoneReleaseResources
-> Task :mergePhoneReleaseGlobalSynthetics
-> Task :mergePhoneReleaseJavaResource
-> Task :brailletranslate:extractDeepLinksForAarPhoneRelease
-> Task :brailletranslate:stripPhoneReleaseDebugSymbols
-> Task :materialflags:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialflags:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialflags:extractDeepLinksForAarPhoneRelease
-> Task :brailletranslate:extractPhoneReleaseAnnotations
-> Task :brailletranslate:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :brailletranslate:mergePhoneReleaseGeneratedProguardFiles
-> Task :brailletranslate:mergePhoneReleaseConsumerProguardFiles
-> Task :materialflags:extractPhoneReleaseAnnotations
-> Task :materialflags:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialflags:mergePhoneReleaseConsumerProguardFiles
-> Task :brailletranslate:prepareLintJarForPublish
-> Task :materialflags:prepareLintJarForPublish
-> Task :brailletranslate:mergePhoneReleaseJavaResource
-> Task :materialflags:mergePhoneReleaseJavaResource
-> Task :materialflags:syncPhoneReleaseLibJars
-> Task :brailletranslate:syncPhoneReleaseLibJars
-> Task :materialflags:bundlePhoneReleaseAar
-> Task :materialflags:mapPhoneReleaseSourceSetPaths
-> Task :brailletranslate:bundlePhoneReleaseAar
-> Task :brailletranslate:mapPhoneReleaseSourceSetPaths
-> Task :brailleinterfaces:verifyPhoneReleaseResources
-> Task :brailleinterfaces:assemblePhoneRelease
-> Task :materialpreference:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialpreference:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialpreference:extractDeepLinksForAarPhoneRelease
-> Task :materialpreference:extractPhoneReleaseAnnotations
-> Task :materialpreference:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialpreference:mergePhoneReleaseConsumerProguardFiles
-> Task :materialpreference:prepareLintJarForPublish
-> Task :materialpreference:mergePhoneReleaseJavaResource
-> Task :materialpreference:syncPhoneReleaseLibJars
-> Task :materialpreference:bundlePhoneReleaseAar
-> Task :materialpreference:mapPhoneReleaseSourceSetPaths
-> Task :materialflags:mergePhoneReleaseResources
-> Task :brailletranslate:mergePhoneReleaseResources
-> Task :materialpreference:mergePhoneReleaseResources
-> Task :materialflags:verifyPhoneReleaseResources
-> Task :materialflags:assemblePhoneRelease
-> Task :materialpreferencecompose:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialpreferencecompose:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialpreferencecompose:extractDeepLinksForAarPhoneRelease
-> Task :materialpreferencecompose:extractPhoneReleaseAnnotations
-> Task :materialpreferencecompose:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialpreferencecompose:mergePhoneReleaseConsumerProguardFiles
-> Task :materialpreferencecompose:prepareLintJarForPublish
-> Task :materialpreferencecompose:mergePhoneReleaseJavaResource
-> Task :brailletranslate:verifyPhoneReleaseResources
-> Task :brailletranslate:assemblePhoneRelease
-> Task :materialtheme:preBuild UP-TO-DATE
-> Task :materialtheme:prePhoneReleaseBuild UP-TO-DATE
-> Task :materialpreferencecompose:syncPhoneReleaseLibJars
-> Task :materialtheme:mergePhoneReleaseJniLibFolders
-> Task :materialtheme:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialtheme:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialtheme:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialtheme:generatePhoneReleaseResValues
-> Task :materialtheme:extractDeepLinksForAarPhoneRelease
-> Task :materialtheme:checkKotlinGradlePluginConfigurationErrors
-> Task :materialtheme:generatePhoneReleaseBuildConfig
-> Task :materialpreferencecompose:bundlePhoneReleaseAar
-> Task :materialtheme:generatePhoneReleaseResources
-> Task :materialtheme:packagePhoneReleaseResources
-> Task :materialtheme:parsePhoneReleaseLocalResources
-> Task :materialpreferencecompose:mapPhoneReleaseSourceSetPaths
-> Task :materialtheme:generatePhoneReleaseRFile
-> Task :materialpreference:verifyPhoneReleaseResources
-> Task :materialpreference:assemblePhoneRelease
-> Task :materialtheme:compilePhoneReleaseKotlin NO-SOURCE
-> Task :talkback:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :talkback:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :talkback:extractDeepLinksForAarPhoneRelease
-> Task :materialtheme:extractPhoneReleaseAnnotations
-> Task :materialtheme:mergePhoneReleaseShaders
-> Task :materialtheme:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialtheme:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialtheme:mergePhoneReleaseAssets
-> Task :materialtheme:javaPreCompilePhoneRelease
-> Task :materialtheme:compilePhoneReleaseJavaWithJavac
-> Task :materialtheme:mergePhoneReleaseGeneratedProguardFiles
-> Task :materialtheme:mergePhoneReleaseConsumerProguardFiles
-> Task :materialtheme:prepareLintJarForPublish
-> Task :materialtheme:preparePhoneReleaseArtProfile
+    	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:75)
+    	at org.gradle.internal.Either$Right.fold(Either.java:175)
+    	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+    	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+    	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+    	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+    	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+    	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+    	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+    	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+    	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+    	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+    	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+    	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+    	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+    	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+    	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:107)
+    	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:56)
+    	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:64)
+    	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:43)
+    	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:125)
+    	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:56)
+    	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+    	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+    	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+    	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+    	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+    	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+    	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+    	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:289)
+    	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+    	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+    	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+    	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+    	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+    	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+    	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+    	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+    	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+    	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+    	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:48)
+    	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:35)
+    	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:61)
+    	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:127)
+    	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+    	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:40)
+    	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+    	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+    	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+    	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+    	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+    	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+    	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+    	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+    	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+    	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+    	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+    	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+    	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+    	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+    	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+    	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+    	at java.base/java.lang.Thread.run(Thread.java:840)
+    
 
-> Task :materialtheme:processPhoneReleaseManifest
-package="com.google.android.accessibility.material.theme" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/theme/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.material.theme" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/material/theme/src/main/AndroidManifest.xml.
-/home/runner/work/talkback/talkback/material/theme/src/main/AndroidManifest.xml:4:3-6:39 Warning:
-	uses-sdk:targetSdkVersion value (34) specified in the manifest file is ignored. It is overridden by the value declared in the DSL or the variant API, or 1 if not declared/present. Current value is (26).
+> Task :utils:extractPhoneReleaseAnnotations
+Warning: com.google.android.accessibility.utils.material.ButtonIconType.IconType: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.monitor.InputModeTracker.InputMode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.StageId: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.EventTypeId: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.TalkBackHint: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.Performance.ChangeLocaleAction: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonSequence: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.google.android.accessibility.utils.volumebutton.VolumeButtonPatternDetector.ButtonsUsed: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 
-> Task :materialtheme:processPhoneReleaseJavaRes
-> Task :materialtheme:mergePhoneReleaseJavaResource
-> Task :materialtheme:syncPhoneReleaseLibJars
-> Task :materialtheme:writePhoneReleaseAarMetadata
-> Task :materialtheme:bundlePhoneReleaseAar
-> Task :materialtheme:mapPhoneReleaseSourceSetPaths
-> Task :mergeDexPhoneRelease
-> Task :materialpreferencecompose:mergePhoneReleaseResources
-> Task :materialtheme:mergePhoneReleaseResources
+> Task :utils:mergePhoneReleaseResources
 
-> Task :talkback:extractPhoneReleaseAnnotations
-Warning: com.google.android.accessibility.talkback.focusmanagement.FocusProcessorForTapAndTouchExploration.TypingMethod: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
 
-> Task :materialpreferencecompose:verifyPhoneReleaseResources
-> Task :materialpreferencecompose:assemblePhoneRelease
-> Task :talkback:mergePhoneReleaseGeneratedProguardFiles
-> Task :talkback:mergePhoneReleaseConsumerProguardFiles
-> Task :talkback:prepareLintJarForPublish
-> Task :talkback:mergePhoneReleaseJavaResource
-> Task :talkback:mapPhoneReleaseSourceSetPaths
-> Task :compilePhoneReleaseArtProfile
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':talkback:mergePhoneReleaseResources'.
+> /home/runner/work/talkback/talkback/talkback/src/main/res/values-bg/strings.xml:1:1: Error: Premature end of file.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 4m 52s
+516 actionable tasks: 516 executed
+
+#### Build took this many seconds: 294
 ```

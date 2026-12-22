@@ -38,18 +38,19 @@ echo "#### Apply speech latency and branding hotfix"
 python3 - <<'PY'
 from pathlib import Path
 p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/SpeechController.java')
-s = p.read_text()
+s = p.read_text(encoding='utf-8')
 s = s.replace('public int mQueueMode = QUEUE_MODE_BIT_DEFAULT;', 'public int mQueueMode = QUEUE_MODE_INTERRUPT;')
-p.write_text(s)
+p.write_text(s, encoding='utf-8')
 p = Path('utils/src/main/java/com/google/android/accessibility/utils/output/SpeechControllerImpl.java')
-s = p.read_text()
+s = p.read_text(encoding='utf-8')
 s = s.replace('this.catchIndexOutOfBounds = catchIndexOutOfBounds;', 'this.catchIndexOutOfBounds = catchIndexOutOfBounds;\n    failoverTts.primeTtsEngine();')
-p.write_text(s)
+p.write_text(s, encoding='utf-8')
 p = Path('talkback/src/main/java/com/google/android/accessibility/talkback/eventprocessor/AccessibilityEventProcessor.java')
-s = p.read_text()
+s = p.read_text(encoding='utf-8')
 s = s.replace('int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 3000;', 'int ACCESSIBILITY_EVENT_IDLE_STATE_MS = 300;')
-p.write_text(s)
-for p in Path('.').rglob('res/values*/strings*.xml'):
+p.write_text(s, encoding='utf-8')
+files = list(Path('.').rglob('values/strings*.xml')) + list(Path('.').rglob('values-bn/strings*.xml'))
+for p in files:
     s = p.read_text(encoding='utf-8')
     s = s.replace('TalkBack', 'Masum Screen Reader')
     s = s.replace('Talkback', 'Masum Screen Reader')

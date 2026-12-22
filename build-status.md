@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `5e1bc82da794f81c72c6ae8653c6c8ad4bc7551b` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T18:35:28Z |
+| Updated (UTC) | 2026-12-22T18:35:56Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51137145908 |
 
 ## What is happening
@@ -14,12 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-C/C++:             ^~~~~~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:76:13: note: expanded from macro 'SERIAL_DEFAULT_PARAMETERS'
-C/C++:   .parity = SERIAL_DEFAULT_PARITY, \
-C/C++:             ^~~~~~~~~~~~~~~~~~~~~
-C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Headers/serial_types.h:69:31: note: expanded from macro 'SERIAL_DEFAULT_PARITY'
-C/C++: #define SERIAL_DEFAULT_PARITY SERIAL_PARITY_NONE
 C/C++:                               ^~~~~~~~~~~~~~~~~~
 C/C++: 2 warnings generated.
 C/C++: /home/runner/work/talkback/talkback/braille/brltty/src/phone/jni/brlttywrapper/third_party/brltty/Drivers/Braille/BrailleMemo/braille.c:302:13: warning: initializer overrides prior initialization of this subobject [-Winitializer-overrides]
@@ -134,4 +128,10 @@ Note: Recompile with -Xlint:unchecked for details.
 > Task :talkback:generatePhoneReleaseRFile
 > Task :utils:bundleLibCompileToJarPhoneRelease
 > Task :utils:bundleLibRuntimeToDirPhoneRelease
+> Task :materialflags:bundleLibCompileToJarPhoneRelease
+> Task :materialflags:bundleLibRuntimeToDirPhoneRelease
+> Task :brailleinterfaces:compilePhoneReleaseJavaWithJavac
+> Task :braillebrltty:writePhoneReleaseAarMetadata
+> Task :materialflags:writePhoneReleaseAarMetadata
+> Task :brailleinterfaces:bundleLibCompileToJarPhoneRelease
 ```

@@ -2,39 +2,19 @@
 
 | Field | Value |
 |---|---|
-| State | running |
-| Current step | build.sh (live) |
+| State | succeeded |
+| Current step | completed |
 | Commit | `e9367bda376dcd33f6e7eff1ef318fe626ee7799` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T04:14:55Z |
+| Updated (UTC) | 2026-12-22T04:15:03Z |
+| APK | `./build/outputs/apk/phone/release/talkback-phone-release.apk` |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/50969405111 |
 
 ## What is happening
-Gradle is still running. Latest log lines are shown below.
+APK built successfully. Uploading artifact and creating release.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialtheme:mergePhoneReleaseJniLibFolders
-> Task :materialpreferencecompose:bundlePhoneReleaseAar
-> Task :materialtheme:mergePhoneReleaseNativeLibs NO-SOURCE
-> Task :materialtheme:stripPhoneReleaseDebugSymbols NO-SOURCE
-> Task :materialtheme:copyPhoneReleaseJniLibsProjectAndLocalJars
-> Task :materialpreferencecompose:mapPhoneReleaseSourceSetPaths
-> Task :materialtheme:generatePhoneReleaseResValues
-> Task :materialtheme:extractDeepLinksForAarPhoneRelease
-> Task :materialtheme:checkKotlinGradlePluginConfigurationErrors
-> Task :materialtheme:generatePhoneReleaseBuildConfig
-> Task :materialtheme:generatePhoneReleaseResources
-> Task :materialtheme:packagePhoneReleaseResources
-> Task :materialtheme:parsePhoneReleaseLocalResources
-> Task :materialtheme:generatePhoneReleaseRFile
-> Task :materialtheme:compilePhoneReleaseKotlin NO-SOURCE
-> Task :materialtheme:extractPhoneReleaseAnnotations
-> Task :materialtheme:mergePhoneReleaseShaders
-> Task :materialtheme:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialtheme:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialtheme:mergePhoneReleaseAssets
-> Task :materialtheme:javaPreCompilePhoneRelease
 
 > Task :talkback:compilePhoneReleaseJavaWithJavac
 /home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
@@ -134,4 +114,25 @@ Warning: com.google.android.accessibility.talkback.preference.base.KeyboardShort
 > Task :talkback:assemblePhoneRelease
 > Task :minifyPhoneReleaseWithR8
 > Task :compilePhoneReleaseArtProfile
+> Task :convertShrunkResourcesToBinaryPhoneRelease
+> Task :optimizePhoneReleaseResources
+> Task :packagePhoneRelease
+> Task :createPhoneReleaseApkListingFileRedirect
+> Task :assemblePhoneRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 24s
+517 actionable tasks: 517 executed
+
+#### find . -name *.apk
+./build/outputs/apk/phone/release/talkback-phone-release.apk
+
+#### Build took this many seconds: 327
 ```

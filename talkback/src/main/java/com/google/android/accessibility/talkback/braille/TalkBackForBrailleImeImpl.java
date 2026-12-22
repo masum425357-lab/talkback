@@ -37,9 +37,9 @@ import com.google.android.accessibility.utils.FocusFinder;
 import com.google.android.accessibility.utils.Performance;
 import com.google.android.accessibility.utils.SharedPreferencesUtils;
 import com.google.android.accessibility.utils.input.TextEventFilter.KeyboardEchoType;
+import com.google.common.collect.ImmutableSet;
 import java.util.Arrays;
 import java.util.Set;
-import java.util.stream.Collectors;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Implements TalkBack functionalities exposed to BrailleIme. */
@@ -68,7 +68,7 @@ public class TalkBackForBrailleImeImpl implements TalkBackForBrailleIme {
   @VisibleForTesting
   static final Set<Setting> VALID_GRANULARITIES =
       Arrays.stream(ArrayUtils.concat(VALID_CURSOR_GRANULARITIES, VALID_NON_CURSOR_GRANULARITIES))
-          .collect(Collectors.toUnmodifiableSet());
+          .collect(ImmutableSet.toImmutableSet());
 
   /** Provides functionality of private methods. */
   public interface TalkBackPrivateMethodProvider {

@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `61ed918b93b5a4df51544a8fe8adac5385507ae4` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T19:59:13Z |
+| Updated (UTC) | 2026-12-22T19:59:39Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51154961988 |
 
 ## What is happening
@@ -14,41 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreferencecompose:generatePhoneReleaseResValues
-> Task :materialpreferencecompose:generatePhoneReleaseResources
-> Task :materialpreferencecompose:packagePhoneReleaseResources
-> Task :materialpreferencecompose:parsePhoneReleaseLocalResources
-> Task :materialpreferencecompose:generatePhoneReleaseRFile
-> Task :materialpreference:generatePhoneReleaseRFile
-> Task :materialpreferencecompose:checkKotlinGradlePluginConfigurationErrors
-> Task :materialpreferencecompose:generatePhoneReleaseBuildConfig
-> Task :materialpreferencecompose:compilePhoneReleaseKotlin
-> Task :materialpreferencecompose:javaPreCompilePhoneRelease
-> Task :materialpreferencecompose:compilePhoneReleaseJavaWithJavac
-> Task :materialpreferencecompose:bundleLibCompileToJarPhoneRelease
-> Task :materialpreference:javaPreCompilePhoneRelease
-> Task :talkback:checkKotlinGradlePluginConfigurationErrors
-> Task :talkback:generatePhoneReleaseBuildConfig
-> Task :talkback:generatePhoneReleaseResValues
-> Task :talkback:generatePhoneReleaseResources
-> Task :talkback:packagePhoneReleaseResources
-> Task :talkback:parsePhoneReleaseLocalResources
-> Task :talkback:generatePhoneReleaseRFile
-> Task :talkback:javaPreCompilePhoneRelease
-> Task :materialpreferencecompose:bundleLibRuntimeToDirPhoneRelease
-
-> Task :utils:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-
-> Task :utils:bundleLibCompileToJarPhoneRelease
-> Task :brailleinterfaces:compilePhoneReleaseJavaWithJavac
-> Task :brailleinterfaces:bundleLibCompileToJarPhoneRelease
-> Task :materialpreference:compilePhoneReleaseKotlin NO-SOURCE
-
-> Task :materialpreference:compilePhoneReleaseJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
@@ -134,4 +99,39 @@ Note: Recompile with -Xlint:deprecation for details.
 1 warning
 
 > Task :talkback:compilePhoneReleaseJavaWithJavac FAILED
+> Task :mergePhoneReleaseResources
+
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':talkback:compilePhoneReleaseJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  /home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
+      public abstract byte[] imageBytes();
+                             ^
+  /home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/MasumTalkBackService.java:44: error: onKeyEvent(KeyEvent) in MasumTalkBackService cannot override onKeyEvent(KeyEvent) in TalkBackService
+    public boolean onKeyEvent(KeyEvent event) {
+                   ^
+    overridden method is final
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  1 error
+  1 warning
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 3m 11s
+199 actionable tasks: 199 executed
+
+#### Gradle failed with exit code 1; retrying in 30s
 ```

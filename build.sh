@@ -3,19 +3,11 @@
 ### The following environment variables must be set before executing this script
 ###   ANDROID_SDK           # path to local copy of Android SDK
 
-# For help in getting the correct version numbers of gradle, the gradle plugin,
-# and Java, see the following:
-# https://developer.android.com/build/releases/gradle-plugin#updating-gradle
-# https://docs.gradle.org/current/userguide/compatibility.html
-
 START_TIME=$SECONDS
 
 echo "pwd: $(pwd)"
 echo "ls"; ls
 
-# Use these environment variables to get more info during the build
-# GRADLE_DEBUG=--debug
-# GRADLE_STACKTRACE=--stacktrace
 echo "#### GRADLE_DEBUG: $GRADLE_DEBUG"
 echo "#### GRADLE_STACKTRACE: $GRADLE_STACKTRACE"
 
@@ -42,20 +34,8 @@ if ! gradle -version; then
   exit 1
 fi
 
-if [[ "$GRADLE_DEBUG" = "--debug" ]]; then
-  echo "#### gradle buildEnvironment"
-  gradle buildEnvironment
-  echo
-  echo "#### gradle dependencies"
-  gradle dependencies
-  echo
-  echo "#### gradle properties"
-  gradle properties
-  echo
-fi
-
-echo "#### gradle $GRADLE_DEBUG $GRADLE_STACKTRACE assembleDebug"
-gradle ${GRADLE_DEBUG} ${GRADLE_STACKTRACE} assembleDebug
+echo "#### gradle $GRADLE_DEBUG $GRADLE_STACKTRACE assemblePhoneRelease"
+gradle ${GRADLE_DEBUG} ${GRADLE_STACKTRACE} assemblePhoneRelease
 BUILD_EXIT_CODE=$?
 echo
 
@@ -68,4 +48,4 @@ fi
 DURATION=$(( SECONDS - START_TIME ))
 echo "#### Build took this many seconds: $DURATION"
 
-exit $BUILD_EXIT_CODE   ### This should be the last line in this file
+exit $BUILD_EXIT_CODE

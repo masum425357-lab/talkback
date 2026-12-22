@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `61ed918b93b5a4df51544a8fe8adac5385507ae4` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T20:00:33Z |
+| Updated (UTC) | 2026-12-22T20:01:01Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51154961988 |
 
 ## What is happening
@@ -14,40 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-> Task :materialpreferencecompose:writePhoneReleaseAarMetadata UP-TO-DATE
-> Task :utils:writePhoneReleaseAarMetadata UP-TO-DATE
-> Task :generatePhoneReleaseResValues UP-TO-DATE
-> Task :mapPhoneReleaseSourceSetPaths UP-TO-DATE
-> Task :generatePhoneReleaseResources UP-TO-DATE
-> Task :mergePhoneReleaseResources UP-TO-DATE
-> Task :createPhoneReleaseCompatibleScreenManifests
-> Task :talkback:compilePhoneReleaseKotlin UP-TO-DATE
-> Task :extractDeepLinksPhoneRelease
-> Task :braillebrltty:extractDeepLinksPhoneRelease
-
-> Task :braillebrltty:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.brltty" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.braille.brltty" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brltty/src/main/AndroidManifest.xml.
-
-> Task :braillecommon:extractDeepLinksPhoneRelease
-
-> Task :braillecommon:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.common" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/common/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.braille.common" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/common/src/main/AndroidManifest.xml.
-
-> Task :brailledisplay:extractDeepLinksPhoneRelease
-
-> Task :brailledisplay:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.brailledisplay" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplay/src/main/AndroidManifest.xml.
-Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
-Recommendation: remove package="com.google.android.accessibility.braille.brailledisplay" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplay/src/main/AndroidManifest.xml.
-
-> Task :brailledisplayanalytics:extractDeepLinksPhoneRelease
-
-> Task :brailledisplayanalytics:processPhoneReleaseManifest
-package="com.google.android.accessibility.braille.brailledisplay.analytics" found in source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplayanalytics/src/main/AndroidManifest.xml.
 Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
 Recommendation: remove package="com.google.android.accessibility.braille.brailledisplay.analytics" from the source AndroidManifest.xml: /home/runner/work/talkback/talkback/braille/brailledisplayanalytics/src/main/AndroidManifest.xml.
 
@@ -134,4 +100,38 @@ Note: Recompile with -Xlint:deprecation for details.
 
 > Task :talkback:compilePhoneReleaseJavaWithJavac FAILED
 > Task :mergeExtDexPhoneRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/talkback/talkback/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':talkback:compilePhoneReleaseJavaWithJavac'.
+> Compilation failed; see the compiler output below.
+  /home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
+      public abstract byte[] imageBytes();
+                             ^
+  /home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/MasumTalkBackService.java:44: error: onKeyEvent(KeyEvent) in MasumTalkBackService cannot override onKeyEvent(KeyEvent) in TalkBackService
+    public boolean onKeyEvent(KeyEvent event) {
+                   ^
+    overridden method is final
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  1 error
+  1 warning
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 54s
+240 actionable tasks: 56 executed, 184 up-to-date
+
+#### Gradle failed with exit code 1; retrying in 60s
 ```

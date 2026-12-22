@@ -1,6 +1,7 @@
 package com.google.android.accessibility.talkback;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
 import android.view.KeyEvent;
@@ -8,7 +9,6 @@ import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.Nullable;
-import androidx.preference.PreferenceManager;
 import com.google.android.accessibility.talkback.keyboard.KeyComboManager;
 import com.google.android.accessibility.utils.ServiceKeyEventListener;
 import java.lang.reflect.Field;
@@ -16,6 +16,7 @@ import java.lang.reflect.Field;
 /** TalkBack service with physical phone-button shortcuts. */
 public class MasumTalkBackService extends TalkBackService {
   private static final String TAG = "MasumPhoneButtons";
+  private static final String PREFS_NAME = "phone_button_shortcuts";
   private static final String ENABLED_KEY = "phone_button_shortcuts_enabled";
   private static final String[] ACTION_KEYS = {
     "phone_button_next",
@@ -95,7 +96,7 @@ public class MasumTalkBackService extends TalkBackService {
       return false;
     }
 
-    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+    SharedPreferences prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     if (!prefs.getBoolean(ENABLED_KEY, false)) {
       return false;
     }

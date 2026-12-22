@@ -1,6 +1,7 @@
 package com.google.android.accessibility.talkback.preference.base;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -12,6 +13,8 @@ import com.google.android.accessibility.talkback.R;
 
 /** Isolated settings for assigning physical phone buttons to screen-reader actions. */
 public class PhoneButtonShortcutsFragment extends TalkbackBaseFragment {
+  private static final String PREFS_NAME = "phone_button_shortcuts";
+  private static final String ENABLED_KEY = "phone_button_shortcuts_enabled";
   private static final String[] ACTION_KEYS = {
     "phone_button_next",
     "phone_button_previous",
@@ -32,6 +35,8 @@ public class PhoneButtonShortcutsFragment extends TalkbackBaseFragment {
 
   @Override
   public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
+    getPreferenceManager().setSharedPreferencesName(PREFS_NAME);
+    getPreferenceManager().setSharedPreferencesMode(Context.MODE_PRIVATE);
     super.onCreatePreferences(savedInstanceState, rootKey);
     for (String actionKey : ACTION_KEYS) {
       Preference preference = findPreference(actionKey);
@@ -96,7 +101,11 @@ public class PhoneButtonShortcutsFragment extends TalkbackBaseFragment {
         return;
       }
     }
-    prefs().edit().putInt(actionKey, keyCode).apply();
+    prefs()
+        .edit()
+        .putInt(actionKey, keyCode)
+        .putBoolean(ENABLED_KEY, true)
+        .apply();
     Preference preference = findPreference(actionKey);
     if (preference != null) {
       preference.setSummary(assignedSummary(actionKey));

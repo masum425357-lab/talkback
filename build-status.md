@@ -6,7 +6,7 @@
 | Current step | build.sh (live) |
 | Commit | `2bcef2cf7fa81d6ef87466f807be207c768ca2a8` |
 | Ref | `master` |
-| Updated (UTC) | 2026-12-22T13:03:37Z |
+| Updated (UTC) | 2026-12-22T13:04:05Z |
 | Run | https://github.com/masum425357-lab/talkback/actions/runs/51063713927 |
 
 ## What is happening
@@ -14,81 +14,6 @@ Gradle is still running. Latest log lines are shown below.
 
 ## Build log tail (last 120 lines)
 ```text
-Note: Recompile with -Xlint:deprecation for details.
-Note: /home/runner/work/talkback/talkback/utils/src/main/java/com/google/android/accessibility/utils/ArrayUtils.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-
-> Task :processPhoneReleaseManifestForPackage
-> Task :mergeExtDexPhoneRelease
-> Task :materialpreferencecompose:compilePhoneReleaseJavaWithJavac
-> Task :utils:bundleLibCompileToJarPhoneRelease
-> Task :materialpreferencecompose:bundleLibCompileToJarPhoneRelease
-> Task :materialpreference:compilePhoneReleaseKotlin NO-SOURCE
-
-> Task :materialpreference:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :materialpreference:bundleLibCompileToJarPhoneRelease
-> Task :materialpreference:bundleLibRuntimeToDirPhoneRelease
-> Task :brailleinterfaces:compilePhoneReleaseJavaWithJavac
-> Task :brailleinterfaces:bundleLibCompileToJarPhoneRelease
-> Task :utils:bundleLibRuntimeToDirPhoneRelease
-> Task :brailleinterfaces:bundleLibRuntimeToDirPhoneRelease
-> Task :materialpreferencecompose:bundleLibRuntimeToDirPhoneRelease
-> Task :brailletranslate:compilePhoneReleaseJavaWithJavac
-> Task :brailletranslate:bundleLibCompileToJarPhoneRelease
-
-> Task :braillecommon:compilePhoneReleaseJavaWithJavac
-Note: /home/runner/work/talkback/talkback/braille/common/src/phone/java/com/google/android/accessibility/braille/common/FeedbackManager.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :brailletranslate:bundleLibRuntimeToDirPhoneRelease
-> Task :braillecommon:bundleLibCompileToJarPhoneRelease
-> Task :braillecommon:bundleLibRuntimeToDirPhoneRelease
-> Task :brailledisplayanalytics:compilePhoneReleaseJavaWithJavac
-> Task :brailledisplayanalytics:bundleLibCompileToJarPhoneRelease
-> Task :brailleimeanalytics:compilePhoneReleaseJavaWithJavac
-> Task :brailleimeanalytics:bundleLibCompileToJarPhoneRelease
-
-> Task :braillebrltty:compilePhoneReleaseJavaWithJavac
-Note: /home/runner/work/talkback/talkback/braille/brltty/src/phone/java/com/google/android/accessibility/braille/brltty/BluetoothConnection.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :braillebrltty:bundleLibCompileToJarPhoneRelease
-> Task :processPhoneReleaseResources
-> Task :brailleimeanalytics:bundleLibRuntimeToDirPhoneRelease
-> Task :braillebrltty:bundleLibRuntimeToDirPhoneRelease
-> Task :brailledisplayanalytics:bundleLibRuntimeToDirPhoneRelease
-
-> Task :brailleime:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :brailleime:bundleLibCompileToJarPhoneRelease
-> Task :brailleime:bundleLibRuntimeToDirPhoneRelease
-> Task :mergePhoneReleaseArtProfile
-> Task :brailleime:bundleLibRuntimeToJarPhoneRelease
-
-> Task :brailledisplay:compilePhoneReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :brailleimeanalytics:bundleLibRuntimeToJarPhoneRelease
-> Task :braillebrltty:bundleLibRuntimeToJarPhoneRelease
-> Task :brailledisplayanalytics:bundleLibRuntimeToJarPhoneRelease
-> Task :brailletranslate:bundleLibRuntimeToJarPhoneRelease
-> Task :braillecommon:bundleLibRuntimeToJarPhoneRelease
-> Task :brailleinterfaces:bundleLibRuntimeToJarPhoneRelease
-> Task :materialpreference:bundleLibRuntimeToJarPhoneRelease
-> Task :utils:bundleLibRuntimeToJarPhoneRelease
-> Task :materialpreferencecompose:bundleLibRuntimeToJarPhoneRelease
-> Task :mergePhoneReleaseShaders
-> Task :compilePhoneReleaseShaders NO-SOURCE
-> Task :generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialpreference:compilePhoneReleaseShaders NO-SOURCE
-> Task :materialpreference:generatePhoneReleaseAssets UP-TO-DATE
-> Task :materialpreference:mergePhoneReleaseAssets
 > Task :brailledisplay:bundleLibCompileToJarPhoneRelease
 > Task :brailledisplay:bundleLibRuntimeToJarPhoneRelease
 > Task :brailledisplay:bundleLibRuntimeToDirPhoneRelease
@@ -134,4 +59,79 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :brailledisplay:stripPhoneReleaseDebugSymbols NO-SOURCE
 > Task :brailledisplay:copyPhoneReleaseJniLibsProjectAndLocalJars
 > Task :brailledisplay:extractDeepLinksForAarPhoneRelease
+
+> Task :talkback:compilePhoneReleaseKotlin
+w: file:///home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/actor/gemini/ui/ImageQnAChatController.kt:55:39 Enum argument can be null in Java, but exhaustive when contains no null branch
+
+> Task :talkback:compilePhoneReleaseJavaWithJavac
+/home/runner/work/talkback/talkback/talkback/src/main/java/com/google/android/accessibility/talkback/Feedback.java:2459: warning: [AutoValueMutable] An @AutoValue property that is a primitive array returns the original array, which can therefore be modified by the caller. If this is OK, you can suppress this warning with @SuppressWarnings("mutable"). Otherwise, you should replace the property with an immutable type, perhaps a simple wrapper around the original array.
+    public abstract byte[] imageBytes();
+                           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :braillebrltty:extractPhoneReleaseAnnotations
+> Task :braillebrltty:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailledisplay:extractPhoneReleaseAnnotations
+> Task :braillebrltty:mergePhoneReleaseConsumerProguardFiles
+> Task :brailledisplay:mergePhoneReleaseGeneratedProguardFiles
+> Task :braillecommon:extractPhoneReleaseAnnotations
+> Task :brailledisplay:mergePhoneReleaseConsumerProguardFiles
+> Task :braillecommon:mergePhoneReleaseGeneratedProguardFiles
+> Task :braillecommon:mergePhoneReleaseConsumerProguardFiles
+> Task :braillecommon:prepareLintJarForPublish
+> Task :braillebrltty:prepareLintJarForPublish
+> Task :brailledisplay:prepareLintJarForPublish
+> Task :braillebrltty:mergePhoneReleaseJavaResource
+> Task :brailledisplay:mergePhoneReleaseJavaResource
+> Task :braillecommon:mergePhoneReleaseJavaResource
+> Task :braillebrltty:syncPhoneReleaseLibJars
+> Task :braillecommon:mapPhoneReleaseSourceSetPaths
+> Task :brailledisplay:syncPhoneReleaseLibJars
+> Task :braillecommon:syncPhoneReleaseLibJars
+> Task :brailledisplay:bundlePhoneReleaseAar
+> Task :braillecommon:bundlePhoneReleaseAar
+> Task :brailledisplay:mapPhoneReleaseSourceSetPaths
+> Task :braillebrltty:bundlePhoneReleaseAar
+> Task :braillebrltty:mapPhoneReleaseSourceSetPaths
+> Task :talkback:bundleLibRuntimeToDirPhoneRelease
+> Task :braillecommon:mergePhoneReleaseResources
+> Task :braillebrltty:mergePhoneReleaseResources
+> Task :talkback:bundleLibCompileToJarPhoneRelease
+> Task :talkback:bundleLibRuntimeToJarPhoneRelease
+> Task :brailledisplay:mergePhoneReleaseResources
+> Task :talkback:processPhoneReleaseJavaRes
+> Task :compilePhoneReleaseJavaWithJavac
+> Task :dexBuilderPhoneRelease
+> Task :processPhoneReleaseJavaRes
+> Task :braillebrltty:verifyPhoneReleaseResources
+> Task :mergePhoneReleaseJavaResource
+> Task :mergePhoneReleaseGlobalSynthetics
+> Task :braillebrltty:assemblePhoneRelease
+> Task :brailledisplayanalytics:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :brailledisplayanalytics:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :brailledisplayanalytics:extractDeepLinksForAarPhoneRelease
+> Task :brailledisplayanalytics:extractPhoneReleaseAnnotations
+> Task :brailledisplayanalytics:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailledisplayanalytics:mergePhoneReleaseConsumerProguardFiles
+> Task :brailledisplayanalytics:prepareLintJarForPublish
+> Task :braillecommon:verifyPhoneReleaseResources
+> Task :braillecommon:assemblePhoneRelease
+> Task :brailleime:stripPhoneReleaseDebugSymbols NO-SOURCE
+> Task :brailleime:copyPhoneReleaseJniLibsProjectAndLocalJars
+> Task :brailledisplayanalytics:mergePhoneReleaseJavaResource
+> Task :brailleime:extractDeepLinksForAarPhoneRelease
+> Task :brailledisplayanalytics:mapPhoneReleaseSourceSetPaths
+> Task :brailledisplayanalytics:syncPhoneReleaseLibJars
+> Task :brailledisplayanalytics:bundlePhoneReleaseAar
+> Task :brailledisplay:verifyPhoneReleaseResources
+> Task :brailledisplay:assemblePhoneRelease
+> Task :brailleime:mergePhoneReleaseGeneratedProguardFiles
+> Task :brailleime:mergePhoneReleaseConsumerProguardFiles
+> Task :brailleime:prepareLintJarForPublish
+> Task :brailleime:mergePhoneReleaseJavaResource
+> Task :brailleime:mapPhoneReleaseSourceSetPaths
+> Task :brailledisplayanalytics:mergePhoneReleaseResources
+> Task :brailleime:mergePhoneReleaseResources
 ```

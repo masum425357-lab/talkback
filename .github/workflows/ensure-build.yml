@@ -1,0 +1,40 @@
+name: Ensure APK build runs
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compare latest commit with last built commit
+        id: check
+        shell: bash
+        run: |
+          latest="$(git rev-parse HEAD)"
+          built="$(grep -oE '`[0-9a-f]{40}`' build-status.md | head -1 | tr -d '`')"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "built=$built" >> "$GITHUB_OUTPUT"
+          if [ -n "$built" ] && [ "$latest" = "$built" ]; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dispatch the APK build
+        if: steps.check.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh workflow run build-release.yml --ref master
+          echo "Dispatched build for commit $(git rev-parse HEAD)."

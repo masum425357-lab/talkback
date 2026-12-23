@@ -1,0 +1,62 @@
+name: Auto-dispatch main APK build
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: auto-dispatch-main-apk
+  cancel-in-progress: true
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out master branch
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Check whether a build is needed
+        id: check
+        shell: bash
+        run: |
+          latest="$(git rev-parse HEAD)"
+          built="$(grep -oE '`[0-9a-f]{40}`' build-status.md | head -1 | tr -d '`')"
+          state="$(grep -E '^\| State \|' build-status.md | head -1 | sed -E 's/.*\| State \| ([^|]+) \|.*/\1/' | xargs)"
+
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "built=$built" >> "$GITHUB_OUTPUT"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+          if [ "$latest" = "$built" ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "reason=Latest commit is already built." >> "$GITHUB_OUTPUT"
+          elif [ "$state" = "running" ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "reason=A build is already running." >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "reason=New commit on master needs an APK build." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report decision
+        run: |
+          echo "Latest: ${{ steps.check.outputs.latest }}"
+          echo "Built: ${{ steps.check.outputs.built }}"
+          echo "State: ${{ steps.check.outputs.state }}"
+          echo "${{ steps.check.outputs.reason }}"
+
+      - name: Dispatch the main APK build
+        if: steps.check.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh workflow run build-release.yml --ref master
+          echo "Dispatched build for master commit ${{ steps.check.outputs.latest }}."

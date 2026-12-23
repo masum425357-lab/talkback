@@ -1,32 +1,44 @@
 package com.google.android.accessibility.talkback;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
+import android.content.SharedPreferences;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.annotation.Nullable;
+import androidx.preference.PreferenceManager;
 
-/** Screen-reader service exposing actions used by Masum Key Shortcuts. */
+/** TalkBack service with physical phone-button shortcuts. */
 public class MasumTalkBackService extends TalkBackService {
   private static final String TAG = "MasumPhoneButtons";
-
-  private static volatile MasumTalkBackService instance;
+  private static final String ENABLED_KEY = "phone_button_shortcuts_enabled";
+  private static final String[] ACTION_KEYS = {
+    "phone_button_next",
+    "phone_button_previous",
+    "phone_button_scroll_down",
+    "phone_button_scroll_forward",
+    "phone_button_activate",
+    "phone_button_suspend_resume"
+  };
 
   private boolean suspended;
-
-  public static MasumTalkBackService getInstance() {
-    return instance;
-  }
-
-  public boolean performExternalShortcut(String actionKey) {
-    return performShortcut(actionKey);
-  }
+  private int handledKeyCode = KeyEvent.KEYCODE_UNKNOWN;
 
   @Override
-  public void onServiceConnected() {
-    super.onServiceConnected();
-    instance = this;
+  public boolean onKeyEvent(KeyEvent event) {
+    try {
+      if (handlePhoneButton(event)) {
+        return true;
+      }
+    } catch (RuntimeException error) {
+      Log.e(
+          TAG,
+          "Phone button shortcut failed for keyCode=" + event.getKeyCode(),
+          error);
+    }
+    return super.onKeyEvent(event);
   }
 
   @Override
@@ -37,6 +49,37 @@ public class MasumTalkBackService extends TalkBackService {
     super.onAccessibilityEvent(event);
   }
 
+  private boolean handlePhoneButton(KeyEvent event) {
+    int keyCode = event.getKeyCode();
+    if (event.getAction() == KeyEvent.ACTION_UP && keyCode == handledKeyCode) {
+      handledKeyCode = KeyEvent.KEYCODE_UNKNOWN;
+      return true;
+    }
+    if (event.getAction() != KeyEvent.ACTION_DOWN || event.getRepeatCount() != 0) {
+      return false;
+    }
+
+    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+    if (!prefs.getBoolean(ENABLED_KEY, false)) {
+      return false;
+    }
+
+    Log.d(TAG, "Key down: " + KeyEvent.keyCodeToString(keyCode));
+    for (String actionKey : ACTION_KEYS) {
+      if (prefs.getInt(actionKey, KeyEvent.KEYCODE_UNKNOWN) == keyCode) {
+        boolean handled = performShortcut(actionKey);
+        if (handled) {
+          handledKeyCode = keyCode;
+          Log.d(TAG, "Handled " + actionKey + " for keyCode=" + keyCode);
+          return true;
+        }
+        Log.w(TAG, "Could not perform " + actionKey + " for keyCode=" + keyCode);
+        return false;
+      }
+    }
+    return false;
+  }
+
   private boolean performShortcut(String actionKey) {
     switch (actionKey) {
       case "phone_button_next":
@@ -44,7 +87,6 @@ public class MasumTalkBackService extends TalkBackService {
       case "phone_button_previous":
         return moveAccessibilityFocus(View.FOCUS_BACKWARD);
       case "phone_button_scroll_down":
-        return scrollBackward();
       case "phone_button_scroll_forward":
         return scrollForward();
       case "phone_button_activate":
@@ -74,14 +116,6 @@ public class MasumTalkBackService extends TalkBackService {
   }
 
   private boolean scrollForward() {
-    return scroll(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);
-  }
-
-  private boolean scrollBackward() {
-    return scroll(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD);
-  }
-
-  private boolean scroll(int scrollAction) {
     AccessibilityNodeInfo root = getRootInActiveWindow();
     if (root == null) {
       Log.w(TAG, "No active window for scrolling");
@@ -98,7 +132,7 @@ public class MasumTalkBackService extends TalkBackService {
       Log.w(TAG, "No scrollable container found");
       return false;
     }
-    return node.performAction(scrollAction);
+    return node.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);
   }
 
   private boolean activateFocusedItem() {

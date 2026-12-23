@@ -1,20 +1,13 @@
 package com.google.android.accessibility.talkback.preference;
 
-import android.os.Bundle;
-import androidx.fragment.app.FragmentActivity;
+import androidx.preference.PreferenceFragmentCompat;
 import com.google.android.accessibility.talkback.preference.base.MasumKeyShortcutsFragment;
+import com.google.android.accessibility.utils.preference.PreferencesActivity;
 
 /** Hosts the six-key shortcut settings for the Masum Key Shortcuts accessibility service. */
-public class MasumKeyShortcutsActivity extends FragmentActivity {
+public class MasumKeyShortcutsActivity extends PreferencesActivity {
   @Override
-  protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    setTitle("Masum Key Shortcuts");
-    if (savedInstanceState == null) {
-      getSupportFragmentManager()
-          .beginTransaction()
-          .replace(android.R.id.content, new MasumKeyShortcutsFragment())
-          .commit();
-    }
+  protected PreferenceFragmentCompat createPreferenceFragment() {
+    return new MasumKeyShortcutsFragment();
   }
 }

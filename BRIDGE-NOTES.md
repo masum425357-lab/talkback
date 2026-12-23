@@ -43,3 +43,11 @@ The GitHub connector has no delete-repo tool. Delete must be done in Settings ->
 - The APK build workflow is build-release.yml on master.
 - build-health.md holds older successes (e.g. 4bff750).
 - User speaks Bangla; local time Asia/Dhaka (UTC+6).
+
+## Automatic token setup — requested
+
+Whenever a trigger commit is pushed to `build-bridge` or `control`, record here that automatic token setup is still required.
+
+Current status: neither bridge can create a token automatically. `build-bridge` needs `BRIDGE_TOKEN`; `control` needs `CONTROL_TOKEN`. Until the repository owner adds one of these secrets, or enables Actions directly in `talkback`, the bridge stops before dispatching the APK build.
+
+Action item: arrange a managed GitHub App or owner-created fine-grained PAT for automatic dispatch. Never paste the token into chat.

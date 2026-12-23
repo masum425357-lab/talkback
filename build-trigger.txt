@@ -1,3 +1,4 @@
 Retry APK build after restoring the release workflow.
 Masum Key Shortcuts keyboard handling fix: 470a5ca
 Build retry requested: 2026-12-23T15:09+06:00
+Fresh push to trigger the APK workflow: 2026-12-23T15:41+06:00

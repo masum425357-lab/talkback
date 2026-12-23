@@ -1,2 +1,3 @@
 Fixed Masum Screen Reader shortcut settings merged.
-Build trigger time: 2026-12-23T12:05+06:00
+Build trigger time: 2026-12-23T12:23+06:00
+Manual build trigger after auto-dispatch setup.

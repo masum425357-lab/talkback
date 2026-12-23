@@ -9,10 +9,11 @@ import android.widget.EditText;
 import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
 import com.google.android.accessibility.talkback.R;
 
 /** Settings for assigning keys used by the separate Masum key shortcut service. */
-public class MasumKeyShortcutsFragment extends TalkbackBaseFragment {
+public class MasumKeyShortcutsFragment extends PreferenceFragmentCompat {
   private static final String PREFS_NAME = "phone_button_shortcuts";
   private static final String ENABLED_KEY = "phone_button_shortcuts_enabled";
   private static final String[] ACTION_KEYS = {
@@ -24,23 +25,19 @@ public class MasumKeyShortcutsFragment extends TalkbackBaseFragment {
     "phone_button_suspend_resume"
   };
 
-  public MasumKeyShortcutsFragment() {
-    super(R.xml.masum_key_shortcuts_preferences);
-  }
-
-  @Override
-  public CharSequence getTitle() {
-    return "Masum Key Shortcuts";
-  }
-
   @Override
   public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
     getPreferenceManager().setSharedPreferencesName(PREFS_NAME);
     getPreferenceManager().setSharedPreferencesMode(Context.MODE_PRIVATE);
-    super.onCreatePreferences(savedInstanceState, rootKey);
+    setPreferencesFromResource(R.xml.masum_key_shortcuts_preferences, rootKey);
+
     for (String actionKey : ACTION_KEYS) {
       Preference preference = findPreference(actionKey);
       if (preference != null) {
+        preference.setVisible(true);
+        preference.setEnabled(true);
+        preference.setSelectable(true);
+        preference.setIconSpaceReserved(false);
         preference.setSummary(assignedSummary(actionKey));
         preference.setOnPreferenceClickListener(
             p -> {

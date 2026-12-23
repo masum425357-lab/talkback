@@ -1,0 +1,2 @@
+Trigger build after merging Masum Key Shortcuts settings fix (PR #2).
+Merge commit: 914ea479729b5a2d9be94b63385a9923e0fa47f3

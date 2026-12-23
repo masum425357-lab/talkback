@@ -13,10 +13,10 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main branch
+      - name: Check out master branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: master
 
       - name: Compare latest commit with last built commit
         id: check
@@ -52,5 +52,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          gh workflow run build-release.yml --ref main
-          echo "Dispatched build for main commit $(git rev-parse HEAD)."
+          gh workflow run build-release.yml --ref master
+          echo "Dispatched build for master commit $(git rev-parse HEAD)."

@@ -1,4 +1,4 @@
-name: Ensure master APK build runs
+name: Ensure main APK build runs
 
 on:
   schedule:
@@ -13,14 +13,14 @@ jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
-      - name: Read latest master and last built commit
+      - name: Read latest main and last built commit
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          latest="$(gh api "repos/${GITHUB_REPOSITORY}/commits/master" --jq .sha)"
-          built="$(gh api "repos/${GITHUB_REPOSITORY}/contents/build-status.md?ref=master" -H "Accept: application/vnd.github.raw" | grep -oE '`[0-9a-f]{40}`' | head -1 | tr -d '`')"
+          latest="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
+          built="$(gh api "repos/${GITHUB_REPOSITORY}/contents/build-status.md?ref=main" -H "Accept: application/vnd.github.raw" | grep -oE '`[0-9a-f]{40}`' | head -1 | tr -d '`')"
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
           echo "built=$built" >> "$GITHUB_OUTPUT"
           if [ -n "$built" ] && [ "$latest" = "$built" ]; then
@@ -29,13 +29,13 @@ jobs:
             echo "stale=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Check for an active master build
+      - name: Check for an active main build
         id: active
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          count="$(gh run list --workflow=build-release.yml --branch master --limit 20 --json status --jq '[.[] | select(.status == "queued" or .status == "in_progress")] | length')"
+          count="$(gh run list --workflow=build-release.yml --branch main --limit 20 --json status --jq '[.[] | select(.status == "queued" or .status == "in_progress")] | length')"
           echo "count=$count" >> "$GITHUB_OUTPUT"
           if [ "$count" -gt 0 ]; then
             echo "active=true" >> "$GITHUB_OUTPUT"
@@ -43,11 +43,11 @@ jobs:
             echo "active=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Dispatch master APK build
+      - name: Dispatch main APK build
         if: steps.check.outputs.stale == 'true' && steps.active.outputs.active == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          gh workflow run build-release.yml --ref master
-          echo "Dispatched build for master commit ${{ steps.check.outputs.latest }}."
+          gh workflow run build-release.yml --ref main
+          echo "Dispatched build for main commit ${{ steps.check.outputs.latest }}."

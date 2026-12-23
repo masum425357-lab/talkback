@@ -1,0 +1,156 @@
+name: Build Masum APK (main)
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+  repository_dispatch:
+    types: [apk-build]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-split-tts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        id: checkout
+        uses: actions/checkout@v4
+
+      - name: Apply forced Bengali TTS override
+        run: python3 ci/force_bengali_tts.py
+
+      - name: Split TTS source for inspection
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          rm -f tts-part-*.md
+          split -l 200 -d -a 2 utils/src/main/java/com/google/android/accessibility/utils/output/FailoverTextToSpeech.java tts-part-
+          for f in tts-part-*; do mv "$f" "$f.md"; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tts-part-*.md
+          git commit -m "Dump TTS source parts [skip ci]" || true
+          git push || true
+
+      - name: Publish running status
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: bash ci/status.sh running 'checkout' 'Repository checked out. Preparing Java and Gradle.'
+
+      - name: Set up Java 17
+        id: java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Publish Java status
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: bash ci/status.sh running 'java' 'Java 17 is ready. Setting up Gradle next.'
+
+      - name: Set up Gradle 8.13
+        id: gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.13'
+
+      - name: Publish Gradle status
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: bash ci/status.sh running 'gradle' 'Gradle 8.13 is ready. Preparing signing key.'
+
+      - name: Create debug keystore
+        id: keystore
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Publish keystore status
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: bash ci/status.sh running 'signing' 'Debug keystore is ready. Starting the release build.'
+
+      - name: Build APK
+        id: build
+        shell: bash
+        run: |
+          set -o pipefail
+          export ANDROID_SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="$ANDROID_SDK"
+          chmod +x build.sh
+          bash ci/status.sh running 'build.sh' 'Gradle build started. The log tail below refreshes every 25 seconds.' || true
+          ( while true; do sleep 25; bash ci/status.sh running 'build.sh (live)' 'Gradle is still running. Latest log lines are shown below.' || true; done ) &
+          heartbeat=$!
+          trap 'kill "$heartbeat" 2>/dev/null || true' EXIT
+          bash build.sh 2>&1 | tee build.log
+
+      - name: Publish success status
+        if: success() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: bash ci/status.sh succeeded 'completed' 'APK built successfully. Uploading artifact and creating release.'
+
+      - name: Publish failure status
+        if: failure() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: bash ci/status.sh failed 'build.sh' 'Build failed. The last 120 log lines are shown below.'
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: warn
+
+      - name: Upload APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: masum-screen-reader-apk
+          path: '**/*.apk'
+          if-no-files-found: error
+
+      - name: Create automatic release
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}
+          name: Masum Screen Reader ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}
+          files: |
+            **/*.apk
+            LICENSE
+            NOTICE
+          generate_release_notes: true
+
+      - name: Delete previous releases
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          CURRENT_TAG="${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v1.0.{0}', github.run_number) }}"
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | while read -r tag; do
+            if [ "$tag" != "$CURRENT_TAG" ]; then
+              gh release delete "$tag" --yes --cleanup-tag
+            fi
+          done

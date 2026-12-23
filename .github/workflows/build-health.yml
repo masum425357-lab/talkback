@@ -1,0 +1,74 @@
+name: Build trigger health check
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compare latest commit with last built commit
+        id: check
+        shell: bash
+        run: |
+          latest="$(git rev-parse HEAD)"
+          built="$(grep -oE '`[0-9a-f]{40}`' build-status.md | head -1 | tr -d '`')"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "built=$built" >> "$GITHUB_OUTPUT"
+          if [ -n "$built" ] && [ "$latest" = "$built" ]; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report why the build did not start
+        if: steps.check.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST: ${{ steps.check.outputs.latest }}
+          BUILT: ${{ steps.check.outputs.built }}
+        shell: bash
+        run: |
+          TITLE="[build-health] Automatic build not triggered"
+          BODY=$(cat <<EOF
+          The latest commit on master is not the commit shown in build-status.md.
+
+          - Latest commit: \`$LATEST\`
+          - Last built commit: \`$BUILT\`
+          - Checked at: $(date -u +'%Y-%m-%dT%H:%M:%SZ')
+
+          ## Probable reason
+          A push made with GITHUB_TOKEN or a GitHub App/API token does not create a new workflow run. The commit exists, but the push event is suppressed, so the APK workflow never starts.
+
+          ## Fix
+          1. Run the workflow manually: Actions -> Build and release APK -> Run workflow -> master.
+          2. For automatic builds, push with a fine-grained PAT that has Contents: Read and write on this repository.
+          EOF
+          )
+          NUMBER=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh issue edit "$NUMBER" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: Close health issue after a successful trigger
+        if: steps.check.outputs.stale == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          TITLE="[build-health] Automatic build not triggered"
+          NUMBER=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh issue close "$NUMBER" --comment "The latest master commit is now the built commit. Automatic build triggering is healthy again."
+          fi

@@ -18,7 +18,7 @@ fi
   echo "| State | $STATE |"
   echo "| Current step | $STEP |"
   echo "| Commit | \`${GITHUB_SHA:-unknown}\` |"
-  echo "| Ref | \`${GITHUB_REF_NAME:-master}\` |"
+  echo "| Ref | \`${GITHUB_REF_NAME:-main}\` |"
   echo "| Updated (UTC) | $(date -u +%Y-%m-%dT%H:%M:%SZ) |"
   if [ -n "$APK" ]; then
     echo "| APK | \`$APK\` |"
@@ -44,8 +44,9 @@ if git diff --cached --quiet; then
 fi
 git commit -m "Build status: $STATE - $STEP [skip ci]" >/dev/null 2>&1 || true
 
+BRANCH="${GITHUB_REF_NAME:-main}"
 for i in 1 2 3; do
-  if git pull --rebase --autostash origin master >/dev/null 2>&1 && git push origin HEAD:master >/dev/null 2>&1; then
+  if git pull --rebase --autostash origin "$BRANCH" >/dev/null 2>&1 && git push origin "HEAD:$BRANCH" >/dev/null 2>&1; then
     exit 0
   fi
   sleep 5

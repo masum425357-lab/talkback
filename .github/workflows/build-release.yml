@@ -1,11 +1,12 @@
-# Retrigger for forced Bengali TTS build
 name: Build and release APK
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
+  repository_dispatch:
+    types: [apk-build]
 
 permissions:
   contents: write
@@ -27,7 +28,7 @@ jobs:
         run: python3 ci/force_bengali_tts.py
 
       - name: Split TTS source for inspection
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: |
           rm -f tts-part-*.md
@@ -40,7 +41,7 @@ jobs:
           git push || true
 
       - name: Publish running status
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: bash ci/status.sh running 'checkout' 'Repository checked out. Preparing Java and Gradle.'
 
@@ -52,7 +53,7 @@ jobs:
           java-version: '17'
 
       - name: Publish Java status
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: bash ci/status.sh running 'java' 'Java 17 is ready. Setting up Gradle next.'
 
@@ -63,7 +64,7 @@ jobs:
           gradle-version: '8.13'
 
       - name: Publish Gradle status
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: bash ci/status.sh running 'gradle' 'Gradle 8.13 is ready. Preparing signing key.'
 
@@ -85,7 +86,7 @@ jobs:
           fi
 
       - name: Publish keystore status
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         run: bash ci/status.sh running 'signing' 'Debug keystore is ready. Starting the release build.'
 
@@ -104,12 +105,12 @@ jobs:
           bash build.sh 2>&1 | tee build.log
 
       - name: Publish success status
-        if: success() && github.ref == 'refs/heads/master'
+        if: success() && github.ref == 'refs/heads/main'
         continue-on-error: true
         run: bash ci/status.sh succeeded 'completed' 'APK built successfully. Uploading artifact and creating release.'
 
       - name: Publish failure status
-        if: failure() && github.ref == 'refs/heads/master'
+        if: failure() && github.ref == 'refs/heads/main'
         continue-on-error: true
         run: bash ci/status.sh failed 'build.sh' 'Build failed. The last 120 log lines are shown below.'
 

@@ -4,3 +4,4 @@ Build retry requested: 2026-12-23T15:09+06:00
 Fresh push to trigger the APK workflow: 2026-12-23T15:41+06:00
 Masum Key Shortcuts option removed; fresh APK build requested: 2026-12-23T22:18+06:00
 External trigger check: auto-dispatch-main.yml (every 5 min) or repository_dispatch apk-build; build requested: 2026-12-23T22:43+06:00
+Manual build call requested by user: 2026-12-23T23:28+06:00

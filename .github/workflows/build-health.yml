@@ -1,75 +1,34 @@
-name: Build trigger health check
+name: Build diagnosis
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  check:
+  diagnose:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Compare latest commit with last built commit
-        id: check
-        shell: bash
-        run: |
-          latest="$(git rev-parse HEAD)"
-          built="$(grep -oE '`[0-9a-f]{40}`' build-status.md | head -1 | tr -d '`')"
-          echo "latest=$latest" >> "$GITHUB_OUTPUT"
-          echo "built=$built" >> "$GITHUB_OUTPUT"
-          if [ -n "$built" ] && [ "$latest" = "$built" ]; then
-            echo "stale=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "stale=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Write health report
+      - name: Diagnose build trigger
         env:
-          LATEST: ${{ steps.check.outputs.latest }}
-          BUILT: ${{ steps.check.outputs.built }}
-          STALE: ${{ steps.check.outputs.stale }}
-        shell: bash
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/build_diagnostics.py
+
+      - name: Commit diagnosis
         run: |
-          {
-            echo '# Build trigger health'
-            echo ''
-            echo "| Field | Value |"
-            echo "|---|---|"
-            if [ "$STALE" = "true" ]; then
-              echo "| Status | not started |"
-            else
-              echo "| Status | healthy |"
-            fi
-            echo "| Latest commit | \`$LATEST\` |"
-            echo "| Last built commit | \`$BUILT\` |"
-            echo "| Checked (UTC) | $(date -u +%Y-%m-%dT%H:%M:%SZ) |"
-            echo ''
-            if [ "$STALE" = "true" ]; then
-              echo '## Reason'
-              echo ''
-              echo 'The latest master commit is not the commit in build-status.md, so no APK workflow run has completed for it. A push made with GITHUB_TOKEN or a GitHub App/API token does not emit a new workflow run. The commit exists, but the push event is suppressed.'
-              echo ''
-              echo '## Fix'
-              echo ''
-              echo '1. Actions -> Build and release APK -> Run workflow -> master.'
-              echo '2. For automatic builds, push with a fine-grained PAT that has Contents: Read and write.'
-            else
-              echo '## Status'
-              echo ''
-              echo 'The latest master commit matches the last built commit. Automatic build triggering is healthy.'
-            fi
-          } > build-health.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add build-health.md
           if git diff --cached --quiet; then
             exit 0
           fi
-          git commit -m 'Update build trigger health [skip ci]'
+          git commit -m 'Update build diagnosis [skip ci]'
           git push

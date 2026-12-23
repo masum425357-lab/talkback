@@ -73,11 +73,6 @@
         android:title="@string/title_pref_manage_keyboard_shortcuts"
         android:fragment="com.google.android.accessibility.talkback.preference.base.TalkBackKeyboardShortcutPreferenceFragment" />
     <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
-        android:fragment="com.google.android.accessibility.talkback.preference.base.MasumKeyShortcutsFragment"
-        android:key="masum_key_shortcuts"
-        android:summary="Assign keys for next, previous, scrolling, activating and suspend/resume."
-        android:title="Masum Key Shortcuts" />
-    <com.google.android.accessibility.material.preference.AccessibilitySuitePreference
         android:fragment="com.google.android.accessibility.talkback.preference.base.GeminiSettingsFragment"
         android:key="@string/pref_gemini_settings_key"
         android:title="@string/title_pref_gemini_settings" />

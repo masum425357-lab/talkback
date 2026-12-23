@@ -51,3 +51,5 @@ jobs:
         run: |
           gh workflow run build-release.yml --ref main
           echo "Dispatched build for main commit ${{ steps.check.outputs.latest }}."
+
+# Push test: verify build-release triggers on main

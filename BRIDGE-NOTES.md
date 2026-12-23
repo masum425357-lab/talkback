@@ -46,6 +46,8 @@ The GitHub connector has no delete-repo tool. Delete must be done in Settings ->
 
 ## Automatic token setup — requested
 
+**স্বয়ংক্রিয় টোকেন ব্যবস্থা** — টোকেন ব্যবস্থাটি সম্পূর্ণ স্বয়ংক্রিয় হতে হবে; প্রতিবার ম্যানুয়ালি টোকেন বসানো যাবে না। একবার GitHub App বা fine-grained PAT সেটআপ হলে bridge নিজেই dispatch চালাবে।
+
 Whenever a trigger commit is pushed to `build-bridge` or `control`, record here that automatic token setup is still required.
 
 Current status: neither bridge can create a token automatically. `build-bridge` needs `BRIDGE_TOKEN`; `control` needs `CONTROL_TOKEN`. Until the repository owner adds one of these secrets, or enables Actions directly in `talkback`, the bridge stops before dispatching the APK build.

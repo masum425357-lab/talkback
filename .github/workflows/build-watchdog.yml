@@ -6,9 +6,9 @@ on:
     types: [completed]
   push:
     branches: [master]
-    paths-ignore: [build-status.md, build-diagnostics.md]
+    paths-ignore: [build-status.md, build-diagnostics.md, build-health.md]
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/7 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Diagnose build trigger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/build_diagnostics.py
 
       - name: Write diagnostics
         env:
@@ -60,7 +65,6 @@ jobs:
             RUN_CONCLUSION=$(gh run view "$RUN_ID" --json conclusion --jq '.conclusion' 2>/dev/null)
             RUN_CREATED=$(gh run view "$RUN_ID" --json createdAt --jq '.createdAt' 2>/dev/null)
             RUNNER_NAME=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[].runner_name // empty' 2>/dev/null | head -n 1)
-            RUNNER_LABELS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '[.jobs[].labels[]?] | unique | join(", ")' 2>/dev/null)
             STEP_INFO=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[].steps[]? | select(.status=="in_progress") | "\(.name)\t\(.started_at)"' 2>/dev/null | head -n 1)
             STEP_NAME=${STEP_INFO%%$'\t'*}
             STEP_START=${STEP_INFO#*$'\t'}
@@ -76,37 +80,28 @@ jobs:
               echo "- Diagnosis: **BUILD NOT STARTED — NO RUNNER ASSIGNED**"
               echo "- Runner assigned: no"
               echo "- Waiting in queue: ${WAIT_MIN} minutes"
-              echo "- Requested runner labels: ${RUNNER_LABELS:-unknown}"
-              echo "- GitHub does not expose the scheduler's exact reason for withholding a runner."
             elif [ "$RUN_STATUS" = "in_progress" ] && [ -z "$RUNNER_NAME" ]; then
               echo "- Diagnosis: **BUILD NOT STARTED — RUNNER STATE UNKNOWN**"
-              echo "- Job is in progress, but no runner name is reported."
             elif [ "$RUN_STATUS" = "in_progress" ] && [ -z "$STEP_NAME" ]; then
               echo "- Diagnosis: **BUILD NOT STARTED — RUNNER ASSIGNED, NO STEP STARTED**"
               echo "- Runner assigned: yes ($RUNNER_NAME)"
-              echo "- No build step has started yet."
             elif [ "$RUN_STATUS" = "in_progress" ] && [ "$STEP_NAME" = "Set up job" ]; then
               echo "- Diagnosis: **BUILD STUCK AT FIRST STEP — SET UP JOB**"
               echo "- Runner assigned: yes ($RUNNER_NAME)"
-              echo "- Current step: Set up job"
               echo "- Running for: ${STEP_MIN} minutes"
-              echo "- No later step has started."
             elif [ "$RUN_STATUS" = "in_progress" ]; then
               echo "- Diagnosis: **BUILD STUCK AT STEP — $STEP_NAME**"
               echo "- Runner assigned: yes ($RUNNER_NAME)"
-              echo "- Current step: $STEP_NAME"
               echo "- Running for: ${STEP_MIN} minutes"
             elif [ "$RUN_CONCLUSION" = "failure" ]; then
               FAILED_STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | .name as $job | .steps[]? | select(.conclusion=="failure") | "\($job) / \(.name)"' 2>/dev/null | head -n 1)
               echo "- Diagnosis: **BUILD FAILED**"
               echo "- Failed at: ${FAILED_STEP:-unknown}"
-              echo "- Error lines:"
               echo '```text'
               gh run view "$RUN_ID" --log-failed 2>&1 | grep -Ei 'error|failed|failure|exception|caused by|could not|not found|denied|timeout|fatal' | tail -n 40
               echo '```'
             elif [ "$RUN_CONCLUSION" = "cancelled" ]; then
               echo "- Diagnosis: **BUILD CANCELLED**"
-              echo "- This run was cancelled, possibly by a newer run or concurrency."
             elif [ "$RUN_CONCLUSION" = "success" ]; then
               echo "- Diagnosis: **BUILD SUCCEEDED**"
             else
@@ -120,15 +115,8 @@ jobs:
               LAST_FAILED_STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$LAST_FAILED_ID/jobs" --jq '.jobs[] | .name as $job | .steps[]? | select(.conclusion=="failure") | "\($job) / \(.name)"' 2>/dev/null | head -n 1)
               echo "- Failed run: #$LAST_FAILED_ID ($LAST_FAILED_SHA)"
               echo "- Failed at: ${LAST_FAILED_STEP:-unknown}"
-              echo ""
-              echo "### Error lines"
               echo '```text'
               gh run view "$LAST_FAILED_ID" --log-failed 2>&1 | grep -Ei 'error|failed|failure|exception|caused by|could not|not found|denied|timeout|fatal' | tail -n 40
-              echo '```'
-              echo ""
-              echo "### Log tail"
-              echo '```text'
-              gh run view "$LAST_FAILED_ID" --log-failed 2>&1 | tail -n 80
               echo '```'
             else
               echo "No failed APK run found."
@@ -139,7 +127,7 @@ jobs:
           } > build-diagnostics.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add build-diagnostics.md
+          git add build-diagnostics.md build-health.md
           git diff --cached --quiet || git commit -m "ci: update build diagnostics [skip ci]"
           git pull --rebase origin master || true
           git push origin HEAD:master || true

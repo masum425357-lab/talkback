@@ -25,29 +25,52 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Ensure build was triggered
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           LATEST=$(git rev-parse HEAD)
-          RUN_COUNT=$(gh run list --workflow build-release.yml --limit 50 --json headSha --jq --arg sha "$LATEST" '[.[] | select(.headSha == $sha)] | length')
-          ACTIVE=$(gh run list --workflow build-release.yml --limit 20 --json status --jq '[.[] | select(.status=="queued" or .status=="in_progress" or .status=="waiting" or .status=="requested" or .status=="pending")] | length')
-          if [ "$RUN_COUNT" -eq 0 ] && [ "$ACTIVE" -eq 0 ]; then
-            echo "No build run exists for $LATEST. Dispatching build-release."
+          MESSAGE=$(git log -1 --format=%s)
+          AUTHOR=$(git log -1 --format=%an)
+          CHANGED=$(git show --name-only --format= HEAD)
+          AUTO_ONLY=false
+          if [ -n "$CHANGED" ]; then
+            UNEXPECTED=$(printf '%s\n' "$CHANGED" | grep -vE '^(build-status\.md|build-health\.md|build-diagnostics\.md|tts-part-[0-9]+\.md)$' || true)
+            if [ -z "$UNEXPECTED" ]; then
+              AUTO_ONLY=true
+            fi
+          fi
+          RUN_COUNT=$(gh run list --workflow build-release.yml --limit 100 --json headSha --jq --arg sha "$LATEST" '[.[] | select(.headSha == $sha)] | length')
+          echo "Latest: $LATEST"
+          echo "Message: $MESSAGE"
+          echo "Author: $AUTHOR"
+          echo "Build runs for this commit: $RUN_COUNT"
+          echo "Automation-only commit: $AUTO_ONLY"
+          if [ "$RUN_COUNT" -gt 0 ]; then
+            echo "A build already exists for this commit. Nothing to dispatch."
+          elif printf '%s' "$MESSAGE" | grep -qiE '\[(skip ci|ci skip|no ci)\]'; then
+            echo "Skipping dispatch: commit message requests no CI."
+          elif [ "$AUTO_ONLY" = "true" ]; then
+            echo "Skipping dispatch: commit only changes automation/status files."
+          else
+            echo "No build exists for $LATEST. Dispatching build-release."
             gh workflow run build-release.yml --ref master
             sleep 20
-          else
-            echo "Build already exists for $LATEST ($RUN_COUNT run(s), $ACTIVE active)."
           fi
 
       - name: Diagnose build trigger
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 ci/build_diagnostics.py
 
       - name: Write diagnostics
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

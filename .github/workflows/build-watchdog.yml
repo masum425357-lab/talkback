@@ -46,20 +46,20 @@ jobs:
               AUTO_ONLY=true
             fi
           fi
-          RUN_COUNT=$(gh run list --workflow build-release.yml --limit 100 --json headSha --jq --arg sha "$LATEST" '[.[] | select(.headSha == $sha)] | length')
+          RUN_COUNT=$(gh run list --workflow build-release.yml --limit 100 --json headSha,status,conclusion --jq --arg sha "$LATEST" '[.[] | select(.headSha == $sha and (.conclusion != "cancelled" and .conclusion != "startup_failure"))] | length')
           echo "Latest: $LATEST"
           echo "Message: $MESSAGE"
           echo "Author: $AUTHOR"
-          echo "Build runs for this commit: $RUN_COUNT"
+          echo "Usable build runs for this commit: $RUN_COUNT"
           echo "Automation-only commit: $AUTO_ONLY"
           if [ "$RUN_COUNT" -gt 0 ]; then
-            echo "A build already exists for this commit. Nothing to dispatch."
+            echo "A usable build already exists for this commit. Nothing to dispatch."
           elif printf '%s' "$MESSAGE" | grep -qiE '\[(skip ci|ci skip|no ci)\]'; then
             echo "Skipping dispatch: commit message requests no CI."
           elif [ "$AUTO_ONLY" = "true" ]; then
             echo "Skipping dispatch: commit only changes automation/status files."
           else
-            echo "No build exists for $LATEST. Dispatching build-release."
+            echo "No usable build exists for $LATEST. Dispatching build-release."
             gh workflow run build-release.yml --ref master
             sleep 20
           fi
@@ -142,6 +142,7 @@ jobs:
               echo '```'
             elif [ "$RUN_CONCLUSION" = "cancelled" ]; then
               echo "- Diagnosis: **BUILD CANCELLED**"
+              echo "- No later run exists for this commit, so the watchdog will retry."
             elif [ "$RUN_CONCLUSION" = "success" ]; then
               echo "- Diagnosis: **BUILD SUCCEEDED**"
             else

@@ -13,7 +13,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write
   checks: read
 
 concurrency:
@@ -25,6 +25,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Ensure build was triggered
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LATEST=$(git rev-parse HEAD)
+          RUN_COUNT=$(gh run list --workflow build-release.yml --limit 50 --json headSha --jq --arg sha "$LATEST" '[.[] | select(.headSha == $sha)] | length')
+          ACTIVE=$(gh run list --workflow build-release.yml --limit 20 --json status --jq '[.[] | select(.status=="queued" or .status=="in_progress" or .status=="waiting" or .status=="requested" or .status=="pending")] | length')
+          if [ "$RUN_COUNT" -eq 0 ] && [ "$ACTIVE" -eq 0 ]; then
+            echo "No build run exists for $LATEST. Dispatching build-release."
+            gh workflow run build-release.yml --ref master
+            sleep 20
+          else
+            echo "Build already exists for $LATEST ($RUN_COUNT run(s), $ACTIVE active)."
+          fi
 
       - name: Diagnose build trigger
         env:

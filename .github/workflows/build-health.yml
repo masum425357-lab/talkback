@@ -1,0 +1,53 @@
+name: Build diagnosis
+
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: build-watchdog
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Diagnose build trigger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/build_diagnostics.py
+
+      - name: Commit diagnosis
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add build-health.md
+          if git diff --cached --quiet; then
+            echo 'No diagnosis changes to commit.'
+            exit 0
+          fi
+          git commit -m 'Update build diagnosis [skip ci]'
+          PUSHED=false
+          for attempt in 1 2 3; do
+            git pull --rebase origin master || true
+            if git push origin HEAD:master; then
+              PUSHED=true
+              break
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep 5
+          done
+          if [ "$PUSHED" != 'true' ]; then
+            echo '::error::Failed to push build diagnosis after 3 attempts'
+            exit 1
+          fi

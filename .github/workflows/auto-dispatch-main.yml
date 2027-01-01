@@ -25,31 +25,39 @@ jobs:
       - name: Check whether a build is needed
         id: check
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          latest="$(git rev-parse HEAD)"
+          latest="$(git log --format='%H %s' -n 100 | grep -vE 'Dump TTS source parts|Build status:' | head -1 | cut -d' ' -f1)"
           built="$(grep -oE '`[0-9a-f]{40}`' build-status.md | head -1 | tr -d '`')"
           state="$(grep -E '^\| State \|' build-status.md | head -1 | sed -E 's/.*\| State \| ([^|]+) \|.*/\1/' | xargs)"
+          active="$(gh run list --workflow=build-release.yml --limit 20 --json status --jq '[.[] | select(.status == "queued" or .status == "in_progress")] | length')"
 
           echo "latest=$latest" >> "$GITHUB_OUTPUT"
           echo "built=$built" >> "$GITHUB_OUTPUT"
           echo "state=$state" >> "$GITHUB_OUTPUT"
+          echo "active=$active" >> "$GITHUB_OUTPUT"
 
-          if [ "$latest" = "$built" ]; then
+          if [ -z "$latest" ]; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
-            echo "reason=Latest commit is already built." >> "$GITHUB_OUTPUT"
-          elif [ "$state" = "running" ]; then
+            echo "reason=Could not determine the latest source commit." >> "$GITHUB_OUTPUT"
+          elif [ "$latest" = "$built" ]; then
             echo "needed=false" >> "$GITHUB_OUTPUT"
-            echo "reason=A build is already running." >> "$GITHUB_OUTPUT"
+            echo "reason=Latest source commit is already built." >> "$GITHUB_OUTPUT"
+          elif [ "$state" = "running" ] || [ "$active" -gt 0 ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            echo "reason=An APK build is already active." >> "$GITHUB_OUTPUT"
           else
             echo "needed=true" >> "$GITHUB_OUTPUT"
-            echo "reason=New commit on master needs an APK build." >> "$GITHUB_OUTPUT"
+            echo "reason=New source commit on master needs an APK build." >> "$GITHUB_OUTPUT"
           fi
 
       - name: Report decision
         run: |
-          echo "Latest: ${{ steps.check.outputs.latest }}"
+          echo "Latest source: ${{ steps.check.outputs.latest }}"
           echo "Built: ${{ steps.check.outputs.built }}"
           echo "State: ${{ steps.check.outputs.state }}"
+          echo "Active builds: ${{ steps.check.outputs.active }}"
           echo "${{ steps.check.outputs.reason }}"
 
       - name: Dispatch the main APK build

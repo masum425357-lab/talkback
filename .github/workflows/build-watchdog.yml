@@ -1,0 +1,205 @@
+name: Build watchdog
+
+on:
+  workflow_run:
+    workflows: ["Build and release APK"]
+    types: [completed]
+  push:
+    branches: [master]
+    paths-ignore: [build-status.md, build-diagnostics.md, build-health.md]
+  schedule:
+    - cron: '*/7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  checks: read
+
+concurrency:
+  group: build-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Ensure build was triggered
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LATEST=$(git rev-parse HEAD)
+          MESSAGE=$(git log -1 --format=%s)
+          AUTHOR=$(git log -1 --format=%an)
+          CHANGED=$(git show --name-only --format= HEAD)
+          AUTO_ONLY=false
+          if [ -n "$CHANGED" ]; then
+            UNEXPECTED=$(printf '%s\n' "$CHANGED" | grep -vE '^(build-status\.md|build-health\.md|build-diagnostics\.md|tts-part-[0-9]+\.md)$' || true)
+            if [ -z "$UNEXPECTED" ]; then
+              AUTO_ONLY=true
+            fi
+          fi
+          RUN_COUNT=$(gh run list --workflow build-release.yml --limit 100 --json headSha,status,conclusion --jq --arg sha "$LATEST" '[.[] | select(.headSha == $sha and (.conclusion != "cancelled" and .conclusion != "startup_failure"))] | length')
+          echo "Latest: $LATEST"
+          echo "Message: $MESSAGE"
+          echo "Author: $AUTHOR"
+          echo "Usable build runs for this commit: $RUN_COUNT"
+          echo "Automation-only commit: $AUTO_ONLY"
+          if [ "$RUN_COUNT" -gt 0 ]; then
+            echo "A usable build already exists for this commit. Nothing to dispatch."
+          elif printf '%s' "$MESSAGE" | grep -qiE '\[(skip ci|ci skip|no ci)\]'; then
+            echo "Skipping dispatch: commit message requests no CI."
+          elif [ "$AUTO_ONLY" = "true" ]; then
+            echo "Skipping dispatch: commit only changes automation/status files."
+          else
+            echo "No usable build exists for $LATEST. Dispatching build-release."
+            gh workflow run build-release.yml --ref master
+            sleep 20
+          fi
+
+      - name: Diagnose build trigger
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 ci/build_diagnostics.py
+
+      - name: Write diagnostics
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          RUN_ID=$(gh run list --workflow build-release.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+          RUN_SHA=$(gh run view "$RUN_ID" --json headSha --jq '.headSha' 2>/dev/null)
+          {
+            echo "# Build diagnostics"
+            echo ""
+            echo "- checked (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- latest commit: $(git log -1 --format='%h %s (%cI)')"
+            echo "- latest build run: $RUN_ID ($RUN_SHA)"
+            echo ""
+            echo "## build-release.yml state"
+            gh api repos/$GITHUB_REPOSITORY/actions/workflows/build-release.yml --jq '"state: " + .state' 2>&1
+            echo ""
+            echo "## Latest build run jobs"
+            gh run view "$RUN_ID" --json jobs --jq '.jobs[] | "job: \(.name) - \(.status)/\(.conclusion)"' 2>&1
+            echo ""
+            echo "## Latest build run steps"
+            JOB_STEPS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | .name as $job | .steps[]? | "- \($job) / \(.name): \(.status)/\(.conclusion)"' 2>&1)
+            if [ -n "$JOB_STEPS" ]; then
+              echo "$JOB_STEPS"
+            else
+              echo "No build steps have started yet."
+            fi
+            echo ""
+            echo "## Where and why it is stuck"
+            NOW_EPOCH=$(date -u +%s)
+            RUN_STATUS=$(gh run view "$RUN_ID" --json status --jq '.status' 2>/dev/null)
+            RUN_CONCLUSION=$(gh run view "$RUN_ID" --json conclusion --jq '.conclusion' 2>/dev/null)
+            RUN_CREATED=$(gh run view "$RUN_ID" --json createdAt --jq '.createdAt' 2>/dev/null)
+            RUNNER_NAME=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[].runner_name // empty' 2>/dev/null | head -n 1)
+            STEP_INFO=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[].steps[]? | select(.status=="in_progress") | "\(.name)\t\(.started_at)"' 2>/dev/null | head -n 1)
+            STEP_NAME=${STEP_INFO%%$'\t'*}
+            STEP_START=${STEP_INFO#*$'\t'}
+            STEP_MIN=0
+            if [ -n "$STEP_START" ] && [ "$STEP_START" != "null" ]; then
+              STEP_MIN=$(( (NOW_EPOCH - $(date -d "$STEP_START" +%s)) / 60 ))
+            fi
+            if [ "$RUN_STATUS" = "queued" ]; then
+              WAIT_MIN=0
+              if [ -n "$RUN_CREATED" ] && [ "$RUN_CREATED" != "null" ]; then
+                WAIT_MIN=$(( (NOW_EPOCH - $(date -d "$RUN_CREATED" +%s)) / 60 ))
+              fi
+              echo "- Diagnosis: **BUILD NOT STARTED — NO RUNNER ASSIGNED**"
+              echo "- Runner assigned: no"
+              echo "- Waiting in queue: ${WAIT_MIN} minutes"
+            elif [ "$RUN_STATUS" = "in_progress" ] && [ -z "$RUNNER_NAME" ]; then
+              echo "- Diagnosis: **BUILD NOT STARTED — RUNNER STATE UNKNOWN**"
+            elif [ "$RUN_STATUS" = "in_progress" ] && [ -z "$STEP_NAME" ]; then
+              echo "- Diagnosis: **BUILD NOT STARTED — RUNNER ASSIGNED, NO STEP STARTED**"
+              echo "- Runner assigned: yes ($RUNNER_NAME)"
+            elif [ "$RUN_STATUS" = "in_progress" ] && [ "$STEP_NAME" = "Set up job" ]; then
+              echo "- Diagnosis: **BUILD STUCK AT FIRST STEP — SET UP JOB**"
+              echo "- Runner assigned: yes ($RUNNER_NAME)"
+              echo "- Running for: ${STEP_MIN} minutes"
+            elif [ "$RUN_STATUS" = "in_progress" ]; then
+              echo "- Diagnosis: **BUILD STUCK AT STEP — $STEP_NAME**"
+              echo "- Runner assigned: yes ($RUNNER_NAME)"
+              echo "- Running for: ${STEP_MIN} minutes"
+            elif [ "$RUN_CONCLUSION" = "failure" ]; then
+              FAILED_STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | .name as $job | .steps[]? | select(.conclusion=="failure") | "\($job) / \(.name)"' 2>/dev/null | head -n 1)
+              echo "- Diagnosis: **BUILD FAILED**"
+              echo "- Failed at: ${FAILED_STEP:-unknown}"
+              echo '```text'
+              gh run view "$RUN_ID" --log-failed 2>&1 | grep -Ei 'error|failed|failure|exception|caused by|could not|not found|denied|timeout|fatal' | tail -n 40
+              echo '```'
+            elif [ "$RUN_CONCLUSION" = "cancelled" ]; then
+              echo "- Diagnosis: **BUILD CANCELLED**"
+              echo "- No later run exists for this commit, so the watchdog will retry."
+            elif [ "$RUN_CONCLUSION" = "success" ]; then
+              echo "- Diagnosis: **BUILD SUCCEEDED**"
+            else
+              echo "- Diagnosis: **UNKNOWN** (status: ${RUN_STATUS:-unknown}/${RUN_CONCLUSION:-none})"
+            fi
+            echo ""
+            echo "## Last failed run analysis"
+            LAST_FAILED_ID=$(gh run list --workflow build-release.yml --status failure --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null)
+            if [ -n "$LAST_FAILED_ID" ] && [ "$LAST_FAILED_ID" != "null" ]; then
+              LAST_FAILED_SHA=$(gh run view "$LAST_FAILED_ID" --json headSha --jq '.headSha' 2>/dev/null)
+              LAST_FAILED_STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$LAST_FAILED_ID/jobs" --jq '.jobs[] | .name as $job | .steps[]? | select(.conclusion=="failure") | "\($job) / \(.name)"' 2>/dev/null | head -n 1)
+              echo "- Failed run: #$LAST_FAILED_ID ($LAST_FAILED_SHA)"
+              echo "- Failed at: ${LAST_FAILED_STEP:-unknown}"
+              echo '```text'
+              gh run view "$LAST_FAILED_ID" --log-failed 2>&1 | grep -Ei 'error|failed|failure|exception|caused by|could not|not found|denied|timeout|fatal' | tail -n 40
+              echo '```'
+            else
+              echo "No failed APK run found."
+            fi
+            echo ""
+            echo "## Recent build runs"
+            gh run list --workflow build-release.yml --limit 5 --json databaseId,status,conclusion,headSha,createdAt --jq '.[] | "\(.createdAt) \(.status)/\(.conclusion) \(.headSha[0:7]) #\(.databaseId)"' 2>&1
+          } > build-diagnostics.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build-diagnostics.md build-health.md
+          if git diff --cached --quiet; then
+            echo 'No diagnostic changes to commit.'
+            exit 0
+          fi
+          git commit -m "ci: update build diagnostics [skip ci]"
+          PUSHED=false
+          for attempt in 1 2 3; do
+            git pull --rebase origin master || true
+            if git push origin HEAD:master; then
+              PUSHED=true
+              break
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep 5
+          done
+          if [ "$PUSHED" != "true" ]; then
+            echo '::error::Failed to push diagnostics after 3 attempts'
+            exit 1
+          fi
+
+      - name: Send heartbeat
+        if: always()
+        env:
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
+        run: |
+          if [ -z "$HEARTBEAT_URL" ]; then
+            echo "HEARTBEAT_URL is not configured; skipping."
+            exit 0
+          fi
+          if [ "${{ job.status }}" = "success" ]; then
+            curl -fsS -m 10 --retry 3 "$HEARTBEAT_URL" || true
+          else
+            curl -fsS -m 10 --retry 3 "$HEARTBEAT_URL/fail" || true
+          fi
